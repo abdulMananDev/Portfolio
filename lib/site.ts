@@ -1,5 +1,5 @@
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://malikmanan.com"
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.malikmanan.com"
 ).replace(/\/$/, "");
 
 export const SOCIAL_LINKS = {

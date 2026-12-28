@@ -1,6 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
-import { useReducedMotion } from "framer-motion";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 type LineType = "prompt" | "output" | "accent" | "blank";
 
@@ -33,10 +32,30 @@ interface DisplayLine extends ScriptLine {
   done: boolean;
 }
 
+const FULL_SCRIPT: DisplayLine[] = SCRIPT.map((l) => ({
+  ...l,
+  display: l.text,
+  done: true,
+}));
+
+const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
+
+function subscribeReducedMotion(onChange: () => void) {
+  const query = window.matchMedia(REDUCED_MOTION);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+
 export default function Terminal() {
-  const [lines, setLines] = useState<DisplayLine[]>([]);
+  const [typed, setLines] = useState<DisplayLine[]>([]);
   const [cursorOn, setCursorOn] = useState(true);
-  const reduce = useReducedMotion();
+  // Reads false during hydration so the first render matches the server HTML.
+  const reduce = useSyncExternalStore(
+    subscribeReducedMotion,
+    () => window.matchMedia(REDUCED_MOTION).matches,
+    () => false
+  );
+  const lines = reduce ? FULL_SCRIPT : typed;
   const bodyRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -50,10 +69,7 @@ export default function Terminal() {
   }, [lines]);
 
   useEffect(() => {
-    if (reduce) {
-      setLines(SCRIPT.map((l) => ({ ...l, display: l.text, done: true })));
-      return;
-    }
+    if (reduce) return;
 
     let li = 0;
     let ci = 0;
@@ -114,7 +130,7 @@ export default function Terminal() {
         <span className="w-2.5 h-2.5 rounded-full bg-red-400/80" />
         <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80" />
         <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
-        <span className="ml-3 text-[11px] text-zinc-500 tracking-wide">
+        <span className="ml-3 text-[11px] text-zinc-400 tracking-wide">
           zsh
         </span>
       </div>

@@ -61,8 +61,7 @@ export default function About() {
           <div>
             <dl className="flex flex-col gap-4">
               {meta.map((item, i) => (
-                <Reveal key={item.label} delay={0.15 + i * 0.06} y={12}>
-                  <div className="flex items-baseline gap-6">
+                <Reveal key={item.label} delay={0.15 + i * 0.06} y={12} className="flex items-baseline gap-6">
                     <dt className="text-xs font-medium text-[var(--color-muted)] w-[90px] shrink-0">
                       {item.label}
                     </dt>
@@ -81,7 +80,6 @@ export default function About() {
                         item.value
                       )}
                     </dd>
-                  </div>
                 </Reveal>
               ))}
             </dl>

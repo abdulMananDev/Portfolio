@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Archivo, Space_Grotesk } from "next/font/google";
 import "./globals.css";
-import Script from "next/script";
 import { SITE_URL } from "@/lib/site";
+import MotionProvider from "@/components/MotionProvider";
+
 const archivo = Archivo({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
@@ -32,14 +33,12 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     url: "/",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: TITLE }],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: ["/og-image.png"],
   },
 };
 
@@ -51,9 +50,16 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`scroll-smooth ${archivo.variable} ${spaceGrotesk.variable}`}
+      data-scroll-behavior="smooth"
+      className={`${archivo.variable} ${spaceGrotesk.variable}`}
     >
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">
+        {/* Entrance animations start at opacity 0; show everything without JS */}
+        <noscript>
+          <style>{`[style*="opacity:0"]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
+        <MotionProvider>{children}</MotionProvider>
+      </body>
       {/* <script
         src="https://mcp-server-ai-powered-chat-bot.vercel.app/embed/pk_live_bc39ea942635fb2ba09d1e836a667210/loader.js"
         async

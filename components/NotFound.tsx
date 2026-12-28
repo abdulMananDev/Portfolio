@@ -1,16 +1,21 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { caseStudies } from "@/lib/case-studies";
+
+const noSubscribe = () => () => {};
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
 export default function NotFound() {
-  const reduce = useReducedMotion();
-  const pathname = usePathname();
+  // This page is prerendered once, so the requested path is only known in the browser.
+  const pathname = useSyncExternalStore(
+    noSubscribe,
+    () => window.location.pathname,
+    () => ""
+  );
   const [cursorOn, setCursorOn] = useState(true);
 
   useEffect(() => {
@@ -22,7 +27,7 @@ export default function NotFound() {
     <main className="min-h-[100dvh] flex items-center px-6">
       <div className="w-full max-w-2xl mx-auto py-20">
         <motion.div
-          initial={reduce ? false : { opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease }}
           className="flex items-center gap-2 mb-8"
@@ -34,7 +39,7 @@ export default function NotFound() {
         </motion.div>
 
         <motion.h1
-          initial={reduce ? false : { opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.75, ease, delay: 0.1 }}
           className="font-archivo text-[clamp(40px,6vw,72px)] font-bold leading-[1.0] tracking-tight text-[var(--color-fg)] mb-4"
@@ -45,7 +50,7 @@ export default function NotFound() {
         </motion.h1>
 
         <motion.p
-          initial={reduce ? false : { opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease, delay: 0.22 }}
           className="text-base md:text-lg text-[var(--color-muted)] font-light leading-relaxed max-w-md mb-10"
@@ -56,7 +61,7 @@ export default function NotFound() {
 
         {/* Terminal — mirrors the shell on the home page */}
         <motion.div
-          initial={reduce ? false : { opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease, delay: 0.34 }}
           className="rounded-xl overflow-hidden border border-zinc-200 bg-zinc-950 shadow-[0_24px_64px_-12px_rgba(0,0,0,0.22)] font-mono text-[13px] mb-10"
@@ -65,7 +70,7 @@ export default function NotFound() {
             <span className="w-2.5 h-2.5 rounded-full bg-red-400/80" />
             <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80" />
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
-            <span className="ml-3 text-[11px] text-zinc-500 tracking-wide">
+            <span className="ml-3 text-[11px] text-zinc-400 tracking-wide">
               zsh
             </span>
           </div>
@@ -116,7 +121,7 @@ export default function NotFound() {
         </motion.div>
 
         <motion.div
-          initial={reduce ? false : { opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease, delay: 0.46 }}
           className="flex flex-wrap gap-3"

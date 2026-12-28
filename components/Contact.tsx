@@ -71,7 +71,7 @@ export default function Contact() {
             ].map((t) => (
               <span
                 key={t}
-                className="text-xs font-medium px-3 py-1.5 border border-zinc-800 rounded-full text-zinc-500"
+                className="text-xs font-medium px-3 py-1.5 border border-zinc-800 rounded-full text-zinc-400"
               >
                 {t}
               </span>

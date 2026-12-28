@@ -19,7 +19,7 @@ const projects: {
   title: string;
   description: string;
   tech: string[];
-  showNo?: Boolean;
+  showNo?: boolean;
   icon: typeof Globe;
   color: string;
   iconColor: string;
@@ -46,7 +46,7 @@ const projects: {
     ],
     icon: ShieldCheck,
     color: "bg-violet-50 border-violet-200",
-    iconColor: "text-violet-600",
+    iconColor: "text-violet-700",
     badge: "Founder · Solo Full Stack",
     featured: true,
     externalLinks: [
@@ -66,10 +66,10 @@ const projects: {
     tech: ["D3.js", "Leaflet.js", "jQuery", "Bootstrap", ".NET Core"],
     icon: Globe,
     color: "bg-indigo-50 border-indigo-200",
-    iconColor: "text-indigo-600",
+    iconColor: "text-indigo-700",
     badge: "200K Rows · 6x Faster",
     privateLabel: "Client project",
-    ctaLabel: "View Case study",
+    ctaLabel: "View case study",
   },
   {
     slug: "leadvector",
@@ -80,7 +80,7 @@ const projects: {
     tech: ["Next.js", "React", "Responsive", "SEO"],
     icon: BarChart2,
     color: "bg-blue-50 border-blue-200",
-    iconColor: "text-blue-600",
+    iconColor: "text-blue-700",
     badge: "Live Production",
     showNo: true,
     externalLinks: [
@@ -98,7 +98,7 @@ const projects: {
     tech: ["React.js", "D3.js", "Leaflet.js", "REST APIs", "WCAG"],
     icon: Map,
     color: "bg-emerald-50 border-emerald-200",
-    iconColor: "text-emerald-600",
+    iconColor: "text-emerald-700",
     badge: "34 Provinces · Live",
     showNo: true,
     externalLinks: [{ label: "App", href: "https://idie.bappenas.go.id/" }],
@@ -112,7 +112,7 @@ const projects: {
     tech: ["React", "WebRTC", "RBAC", "Playwright"],
     icon: HeartHandshake,
     color: "bg-rose-50 border-rose-200",
-    iconColor: "text-rose-600",
+    iconColor: "text-rose-700",
     badge: "Mental Health · WebRTC",
   },
 ];

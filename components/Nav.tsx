@@ -15,14 +15,24 @@ export default function Nav() {
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 48);
+    handler();
     window.addEventListener("scroll", handler, { passive: true });
     return () => window.removeEventListener("scroll", handler);
   }, []);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
+        scrolled || open
           ? "bg-white/90 backdrop-blur-md border-b border-[var(--color-border)]"
           : "bg-transparent"
       }`}
@@ -60,6 +70,8 @@ export default function Nav() {
           className="md:hidden text-[var(--color-fg)]"
           onClick={() => setOpen(!open)}
           aria-label="Toggle menu"
+          aria-expanded={open}
+          aria-controls="mobile-menu"
         >
           {open ? <X size={20} /> : <Menu size={20} />}
         </button>
@@ -67,7 +79,10 @@ export default function Nav() {
 
       {/* Mobile menu */}
       {open && (
-        <div className="md:hidden bg-white border-t border-[var(--color-border)] px-6 py-6 flex flex-col gap-5">
+        <div
+          id="mobile-menu"
+          className="md:hidden bg-white border-t border-[var(--color-border)] px-6 py-6 flex flex-col gap-5"
+        >
           {links.map((l) => (
             <a
               key={l.href}

@@ -60,12 +60,16 @@ function HighlightNumbers({ text }: { text: string }) {
 
 type Job = (typeof jobs)[0];
 
-function JobCard({ job }: { job: Job }) {
+function JobCard({ job, isLast }: { job: Job; isLast: boolean }) {
   const [expanded, setExpanded] = useState(false);
   const moreBullets = job.bullets.slice(1);
 
   return (
-    <div className="relative pl-8 pb-14 border-l border-[var(--color-border)] last:border-l-transparent last:pb-0">
+    <div
+      className={`relative pl-8 border-l ${
+        isLast ? "border-l-transparent" : "pb-14 border-[var(--color-border)]"
+      }`}
+    >
       {/* Timeline dot */}
       <div
         className={`absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full border-2 ${
@@ -157,7 +161,7 @@ export default function Experience() {
         <div className="mt-14 flex flex-col gap-0">
           {jobs.map((job, i) => (
             <Reveal key={i} delay={0.08 * i}>
-              <JobCard job={job} />
+              <JobCard job={job} isLast={i === jobs.length - 1} />
             </Reveal>
           ))}
         </div>

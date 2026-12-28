@@ -1,20 +1,18 @@
 "use client";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowRight, Download } from "lucide-react";
 import Terminal from "./Terminal";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
 export default function Hero() {
-  const reduce = useReducedMotion();
-
   return (
     <section className="min-h-[100dvh] flex items-center px-6">
       <div className="w-full max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 xl:gap-20 items-center pt-20 pb-16">
         {/* Left — identity + CTAs */}
         <div>
           <motion.div
-            initial={reduce ? false : { opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease }}
             className="flex items-center gap-2 mb-8"
@@ -26,7 +24,7 @@ export default function Hero() {
           </motion.div>
 
           <motion.h1
-            initial={reduce ? false : { opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, ease, delay: 0.1 }}
             className="font-archivo text-[clamp(40px,6vw,72px)] font-bold leading-[1.0] tracking-tight text-[var(--color-fg)] mb-4"
@@ -37,7 +35,7 @@ export default function Hero() {
           </motion.h1>
 
           <motion.p
-            initial={reduce ? false : { opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease, delay: 0.22 }}
             className="text-sm font-medium text-[var(--color-muted)] tracking-wide mb-5"
@@ -46,7 +44,7 @@ export default function Hero() {
           </motion.p>
 
           <motion.p
-            initial={reduce ? false : { opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease, delay: 0.34 }}
             className="text-base md:text-lg text-[var(--color-muted)] font-light leading-relaxed max-w-md mb-10"
@@ -55,7 +53,7 @@ export default function Hero() {
           </motion.p>
 
           <motion.div
-            initial={reduce ? false : { opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease, delay: 0.46 }}
             className="flex flex-wrap gap-3"
@@ -78,7 +76,7 @@ export default function Hero() {
 
         {/* Right — terminal (desktop only) */}
         <motion.div
-          initial={reduce ? false : { opacity: 0, x: 24 }}
+          initial={{ opacity: 0, x: 24 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, ease, delay: 0.5 }}
           className="hidden lg:block"

@@ -134,6 +134,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     outcome:
       "Both surfaces ship in production. The dashboard layer is what drives engagement — users land on infographics, not raw data, and act on them.",
+    showNo: true, // no screenshots in public/projects yet
   },
   {
     slug: "indonesia-dashboard",
@@ -159,6 +160,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     outcome:
       "Live in production at idie.bappenas.go.id, used as a decision-support tool by government decision-makers across all 34 Indonesian provinces.",
+    showNo: true, // no screenshots in public/projects yet
   },
   {
     slug: "upliftarray",

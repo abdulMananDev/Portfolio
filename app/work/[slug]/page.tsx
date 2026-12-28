@@ -30,6 +30,11 @@ export async function generateMetadata({
       url: `/work/${study.slug}`,
       type: "article",
     },
+    twitter: {
+      card: "summary_large_image",
+      title: `${study.title} — Abdul Manan Malik`,
+      description: study.summary,
+    },
   };
 }
 
@@ -150,7 +155,7 @@ export default async function CaseStudyPage({
             {/* Screenshot pair */}
             {!study.showNo && (
               <Reveal>
-                <div className="h-[240px] grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <ImageSlot
                     src={`/projects/${study.slug}/screen-1.jpg`}
                     alt={`${study.title} — detail view 1`}
@@ -211,7 +216,7 @@ export default async function CaseStudyPage({
             {/* Built detail screenshot */}
             {!study?.showNo && (
               <Reveal>
-                <div className="h-[240px] relative w-full aspect-[16/9] rounded-xl overflow-hidden bg-[var(--color-muted-light)]">
+                <div className="relative w-full aspect-[27/10] rounded-xl overflow-hidden bg-[var(--color-muted-light)]">
                   <Image
                     src={`/projects/${study.slug}/screen-3.jpg`}
                     alt={`${study.title} — built detail`}
@@ -271,7 +276,7 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
 
 function ImageSlot({ src, alt }: { src: string; alt: string }) {
   return (
-    <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-[var(--color-muted-light)]">
+    <div className="relative aspect-video rounded-xl overflow-hidden bg-[var(--color-muted-light)]">
       <Image
         src={src}
         alt={alt}
