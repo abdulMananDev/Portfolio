@@ -1,20 +1,13 @@
 import type { Metadata } from "next";
-import { Archivo, Space_Grotesk } from "next/font/google";
+import { Archivo } from "next/font/google";
 import "./globals.css";
 import { SITE_URL } from "@/lib/site";
 import MotionProvider from "@/components/MotionProvider";
 
 const archivo = Archivo({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  axes: ["wdth"],
   variable: "--font-archivo",
-  display: "swap",
-});
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-grotesk",
   display: "swap",
 });
 
@@ -48,15 +41,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      data-scroll-behavior="smooth"
-      className={`${archivo.variable} ${spaceGrotesk.variable}`}
-    >
+    <html lang="en" data-scroll-behavior="smooth" className={archivo.variable}>
       <body className="antialiased">
-        {/* Entrance animations start at opacity 0; show everything without JS */}
+        {/* Entrance animations start faded; show everything without JS */}
         <noscript>
-          <style>{`[style*="opacity:0"]{opacity:1!important;transform:none!important}`}</style>
+          <style>{`[style*="opacity:"]{opacity:1!important;transform:none!important}`}</style>
         </noscript>
         <MotionProvider>{children}</MotionProvider>
       </body>

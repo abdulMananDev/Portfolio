@@ -1,107 +1,91 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { Menu, X } from "lucide-react";
 
 const links = [
-  { href: "#work", label: "Work" },
-  { href: "#skills", label: "Skills" },
-  { href: "#experience", label: "Experience" },
-  { href: "#about", label: "About" },
+  { href: "/#work", label: "Work" },
+  { href: "/#skills", label: "Skills" },
+  { href: "/#experience", label: "Experience" },
+  { href: "/#about", label: "About" },
 ];
 
 export default function Nav() {
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    const handler = () => setScrolled(window.scrollY > 48);
-    handler();
-    window.addEventListener("scroll", handler, { passive: true });
-    return () => window.removeEventListener("scroll", handler);
-  }, []);
+  const toggle = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      toggle.current?.focus();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled || open
-          ? "bg-white/90 backdrop-blur-md border-b border-[var(--color-border)]"
-          : "bg-transparent"
-      }`}
-    >
-      <nav className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-        {/* Logo */}
-        <a
-          href="#"
-          className="font-archivo font-bold text-sm tracking-tight text-[var(--color-fg)]"
-        >
-          AM<span className="text-[var(--color-accent)]">.</span>
-        </a>
-
-        {/* Desktop links */}
-        <div className="hidden md:flex items-center gap-8">
-          {links.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className="text-xs font-medium tracking-widest uppercase text-[var(--color-muted)] hover:text-[var(--color-fg)] transition-colors duration-200"
-            >
-              {l.label}
-            </a>
-          ))}
-          <a
-            href="#contact"
-            className="text-xs font-semibold tracking-wide px-4 py-2 bg-[var(--color-accent)] text-white rounded-md hover:bg-[var(--color-accent-hover)] transition-colors duration-200"
+    <header className="fixed z-50 top-4 inset-x-[clamp(12px,3vw,48px)] flex justify-end md:justify-center pointer-events-none">
+      <nav
+        aria-label="Main"
+        className="pointer-events-auto bg-ink text-white rounded-[28px] ring-1 ring-white/20 p-1.5 max-md:data-[open=true]:w-full"
+        data-open={open}
+      >
+        <div className="flex items-center justify-between gap-1">
+          <Link
+            href="/"
+            className="h-11 px-5 inline-flex items-center font-bold rounded-full"
           >
-            Hire Me
-          </a>
+            Manan<span className="sr-only">, home</span>
+          </Link>
+          <div className="hidden md:flex items-center">
+            {links.map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                className="h-11 px-4 inline-flex items-center rounded-full font-medium hover:bg-white/15 transition-colors"
+              >
+                {l.label}
+              </Link>
+            ))}
+            <Link
+              href="/#contact"
+              className="ml-1 h-11 px-5 inline-flex items-center rounded-full bg-white text-ink font-semibold hover:bg-cobalt hover:text-white transition-colors"
+            >
+              Hire me
+            </Link>
+          </div>
+          <button
+            ref={toggle}
+            type="button"
+            className="md:hidden grid place-items-center w-11 h-11 rounded-full"
+            onClick={() => setOpen(!open)}
+            aria-label="Toggle menu"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+          >
+            {open ? <X size={20} /> : <Menu size={20} />}
+          </button>
         </div>
-
-        {/* Mobile toggle */}
-        <button
-          className="md:hidden text-[var(--color-fg)]"
-          onClick={() => setOpen(!open)}
-          aria-label="Toggle menu"
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-        >
-          {open ? <X size={20} /> : <Menu size={20} />}
-        </button>
+        {open && (
+          <div
+            id="mobile-menu"
+            className="md:hidden px-5 pt-4 pb-5 flex flex-col"
+          >
+            {[...links, { href: "/#contact", label: "Hire me" }].map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                onClick={() => setOpen(false)}
+                className="py-2 text-4xl font-bold tracking-tight"
+              >
+                {l.label}
+              </Link>
+            ))}
+          </div>
+        )}
       </nav>
-
-      {/* Mobile menu */}
-      {open && (
-        <div
-          id="mobile-menu"
-          className="md:hidden bg-white border-t border-[var(--color-border)] px-6 py-6 flex flex-col gap-5"
-        >
-          {links.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              onClick={() => setOpen(false)}
-              className="text-sm font-medium text-[var(--color-fg)]"
-            >
-              {l.label}
-            </a>
-          ))}
-          <a
-            href="#contact"
-            onClick={() => setOpen(false)}
-            className="text-sm font-semibold px-4 py-2.5 bg-[var(--color-accent)] text-white rounded-md text-center"
-          >
-            Hire Me
-          </a>
-        </div>
-      )}
     </header>
   );
 }

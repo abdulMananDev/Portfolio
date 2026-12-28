@@ -7,6 +7,6 @@ export const contentType = "image/png";
 export default function Image() {
   return renderOgImage(
     "Abdul Manan Malik",
-    "Senior Front-End Developer · React · Next.js · TypeScript"
+    "Senior Front-End Developer · React · Next.js · TypeScript",
   );
 }

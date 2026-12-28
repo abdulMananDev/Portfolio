@@ -1,5 +1,6 @@
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
+import Statement from "@/components/Statement";
 import Work from "@/components/Work";
 import Skills from "@/components/Skills";
 import Experience from "@/components/Experience";
@@ -9,15 +10,18 @@ import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <main className="overflow-x-hidden">
+    <>
       <Nav />
-      <Hero />
-      <Work />
-      <Skills />
-      <Experience />
-      <About />
-      <Contact />
+      <main>
+        <Hero />
+        <Statement />
+        <Work />
+        <Skills />
+        <Experience />
+        <About />
+        <Contact />
+      </main>
       <Footer />
-    </main>
+    </>
   );
 }

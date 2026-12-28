@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Abdul Manan Malik — Senior Front-End Developer",
     short_name: "Abdul Manan Malik",
-    theme_color: "#09090B",
+    theme_color: "#1F35FF",
     background_color: "#ffffff",
     display: "standalone",
     icons: [

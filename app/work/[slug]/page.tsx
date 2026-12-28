@@ -2,8 +2,11 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { caseStudies, getCaseStudy } from "@/lib/case-studies";
+import { getProject, nextProject } from "@/lib/projects";
+import Footer from "@/components/Footer";
+import Nav from "@/components/Nav";
 import Reveal from "@/components/Reveal";
 
 export async function generateStaticParams() {
@@ -48,241 +51,143 @@ export default async function CaseStudyPage({
 
   if (!study) notFound();
 
+  const project = getProject(slug)!;
+  const next = nextProject(slug);
+
   return (
-    <div className="min-h-screen bg-[var(--color-bg)]">
-      {/* Minimal top bar */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-[var(--color-bg)]/90 backdrop-blur-md border-b border-[var(--color-border)]">
-        <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-          <Link
-            href="/"
-            className="font-archivo font-bold text-sm tracking-tight text-[var(--color-fg)]"
-          >
-            AM
-          </Link>
-          <Link
-            href="/#work"
-            className="inline-flex items-center gap-2 text-xs font-medium tracking-widest uppercase text-[var(--color-muted)] hover:text-[var(--color-fg)] transition-colors duration-200"
-          >
-            <ArrowLeft size={14} />
-            All work
-          </Link>
+    <>
+      <Nav />
+      <main>
+        <header
+          style={{ background: project.bg, color: project.fg }}
+          className="gutter pt-36 md:pt-48 pb-12 md:pb-16"
+        >
+          <h1 className="display text-[clamp(38px,9vw,168px)] text-balance mb-12 md:mb-20">
+            {study.title}
+          </h1>
+          <div className="grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] gap-8 lg:gap-20 items-end">
+            <p className="text-2xl md:text-[32px] font-medium leading-[1.25] tracking-tight max-w-[36ch]">
+              {study.summary}
+            </p>
+            <div className="text-lg leading-relaxed space-y-2">
+              <p className="font-semibold break-words">{study.meta}</p>
+              <p>{study.tags.join(", ")}</p>
+            </div>
+          </div>
+        </header>
+
+        <div className="gutter py-20 md:py-32 space-y-20 md:space-y-32">
+          <Section title="Overview">
+            <p>{study.overview}</p>
+          </Section>
+
+          {!study.showNo && (
+            <Reveal className="grid md:grid-cols-2 gap-4 md:gap-6">
+              <Shot slug={study.slug} n={1} title={study.title} />
+              <Shot slug={study.slug} n={2} title={study.title} />
+            </Reveal>
+          )}
+
+          <Section title="The problem">
+            <p>{study.problem}</p>
+          </Section>
+
+          <Section title="What I built">
+            <div className="space-y-10">
+              {study.builtBlocks.map((block, i) => (
+                <div key={i} className="space-y-4">
+                  {block.heading && (
+                    <h3 className="text-2xl font-bold tracking-tight text-ink">
+                      {block.heading}
+                    </h3>
+                  )}
+                  {block.paragraph && <p>{block.paragraph}</p>}
+                  {block.bullets && (
+                    <ul className="border-b border-rule">
+                      {block.bullets.map((bullet) => (
+                        <li key={bullet} className="border-t border-rule py-4">
+                          {bullet}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              ))}
+            </div>
+          </Section>
+
+          {!study.showNo && (
+            <Reveal>
+              <Shot slug={study.slug} n={3} title={study.title} wide />
+            </Reveal>
+          )}
+
+          <Section title="Outcome">
+            <p className="text-2xl md:text-[32px] font-medium leading-[1.3] tracking-tight text-ink">
+              {study.outcome}
+            </p>
+          </Section>
         </div>
-      </header>
 
-      <main className="pt-16">
-        {/* Hero */}
-        <section className="pt-20 pb-14 px-6 border-b border-[var(--color-border)]">
-          <div className="max-w-5xl mx-auto">
-            <Reveal>
-              <Link
-                href="/#work"
-                className="inline-flex items-center gap-2 text-sm font-medium text-[var(--color-muted)] hover:text-[var(--color-fg)] transition-colors mb-8"
-              >
-                <ArrowLeft size={15} />
-                Back to work
-              </Link>
-            </Reveal>
-
-            <Reveal delay={0.05}>
-              <p className="text-xs font-semibold tracking-widest uppercase text-[var(--color-muted)] mb-5">
-                {study.label}
-              </p>
-            </Reveal>
-
-            <Reveal delay={0.1}>
-              <h1 className="font-archivo font-bold text-[clamp(32px,5vw,60px)] text-[var(--color-fg)] leading-[1.1] tracking-tight mb-5">
-                {study.title}
-              </h1>
-            </Reveal>
-
-            <Reveal delay={0.15}>
-              <p className="text-lg text-[var(--color-secondary)] font-light leading-relaxed max-w-2xl mb-3">
-                {study.summary}
-              </p>
-            </Reveal>
-
-            <Reveal delay={0.18}>
-              <p className="text-sm text-[var(--color-muted)] font-medium mb-8">
-                {study.meta}
-              </p>
-            </Reveal>
-
-            <Reveal delay={0.22}>
-              <div className="flex flex-wrap gap-2">
-                {study.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="text-[11px] font-medium px-3 py-1.5 rounded-md bg-[var(--color-muted-light)] text-[var(--color-secondary)]"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </Reveal>
-          </div>
-        </section>
-
-        {/* Hero image slot */}
-        {/* <section className="px-6 py-12 bg-white border-b border-[var(--color-border)]">
-          <div className="max-w-5xl mx-auto">
-            <Reveal>
-              <div className="relative w-full aspect-[16/9] rounded-xl overflow-hidden bg-[var(--color-muted-light)]">
-                <Image
-                  src={`/projects/${study.slug}/hero.jpg`}
-                  alt={`${study.title} — main screenshot`}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 1024px) 100vw, 1024px"
-                />
-              </div>
-            </Reveal>
-          </div>
-        </section> */}
-
-        {/* Content */}
-        <div className="px-6 py-20">
-          <div className="max-w-3xl mx-auto space-y-20">
-            {/* Overview */}
-            <Reveal>
-              <section>
-                <SectionLabel>Overview</SectionLabel>
-                <p className="text-[var(--color-secondary)] leading-[1.8] text-base">
-                  {study.overview}
-                </p>
-              </section>
-            </Reveal>
-
-            {/* Screenshot pair */}
-            {!study.showNo && (
-              <Reveal>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <ImageSlot
-                    src={`/projects/${study.slug}/screen-1.jpg`}
-                    alt={`${study.title} — detail view 1`}
-                  />
-                  <ImageSlot
-                    src={`/projects/${study.slug}/screen-2.jpg`}
-                    alt={`${study.title} — detail view 2`}
-                  />
-                </div>
-              </Reveal>
-            )}
-
-            {/* Problem */}
-            <Reveal>
-              <section>
-                <SectionLabel>The problem</SectionLabel>
-                <p className="text-[var(--color-secondary)] leading-[1.8] text-base">
-                  {study.problem}
-                </p>
-              </section>
-            </Reveal>
-
-            {/* What I built */}
-            <Reveal>
-              <section>
-                <SectionLabel>What I built</SectionLabel>
-                <div className="space-y-8">
-                  {study.builtBlocks.map((block, i) => (
-                    <div key={i}>
-                      {block.heading && (
-                        <h3 className="font-archivo font-semibold text-[var(--color-fg)] text-base tracking-tight mb-3">
-                          {block.heading}
-                        </h3>
-                      )}
-                      {block.paragraph && (
-                        <p className="text-[var(--color-secondary)] leading-[1.8] text-base">
-                          {block.paragraph}
-                        </p>
-                      )}
-                      {block.bullets && (
-                        <ul className="space-y-3">
-                          {block.bullets.map((bullet, j) => (
-                            <li key={j} className="flex items-start gap-4">
-                              <span className="mt-2.5 shrink-0 w-1.5 h-1.5 rounded-full bg-[var(--color-accent)]" />
-                              <span className="text-[var(--color-secondary)] leading-[1.8] text-base">
-                                {bullet}
-                              </span>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </section>
-            </Reveal>
-
-            {/* Built detail screenshot */}
-            {!study?.showNo && (
-              <Reveal>
-                <div className="relative w-full aspect-[27/10] rounded-xl overflow-hidden bg-[var(--color-muted-light)]">
-                  <Image
-                    src={`/projects/${study.slug}/screen-3.jpg`}
-                    alt={`${study.title} — built detail`}
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 768px) 100vw, 768px"
-                  />
-                </div>
-              </Reveal>
-            )}
-
-            {/* Outcome */}
-            <Reveal>
-              <section>
-                <SectionLabel>Outcome</SectionLabel>
-                <p className="text-[var(--color-secondary)] leading-[1.8] text-base">
-                  {study.outcome}
-                </p>
-              </section>
-            </Reveal>
-
-            {/* Footer nav */}
-            <Reveal>
-              <div className="pt-8 border-t border-[var(--color-border)] flex items-center justify-between">
-                <Link
-                  href="/#work"
-                  className="inline-flex items-center gap-2 text-sm font-medium text-[var(--color-muted)] hover:text-[var(--color-fg)] transition-colors"
-                >
-                  <ArrowLeft size={15} />
-                  Back to all work
-                </Link>
-                <Link
-                  href="/#contact"
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-accent)] hover:underline underline-offset-4"
-                >
-                  Get in touch <ArrowUpRight size={14} />
-                </Link>
-              </div>
-            </Reveal>
-          </div>
-        </div>
+        <Link
+          href={`/work/${next.slug}`}
+          style={{ background: next.bg, color: next.fg }}
+          className="group block gutter py-20 md:py-32"
+        >
+          <span className="block text-xl font-medium mb-4">Next project</span>
+          <span className="display flex items-center justify-between gap-6 text-[clamp(38px,8vw,148px)]">
+            {next.title}
+            <ArrowRight className="shrink-0 w-[0.8em] h-[0.8em] transition-transform duration-500 group-hover:translate-x-4" />
+          </span>
+        </Link>
       </main>
-    </div>
+      <Footer />
+    </>
   );
 }
 
-function SectionLabel({ children }: { children: React.ReactNode }) {
+function Section({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
   return (
-    <div className="flex items-center gap-3 mb-5">
-      <span className="w-5 h-px bg-[var(--color-accent)]" />
-      <h2 className="font-archivo font-semibold text-[var(--color-fg)] text-xl tracking-tight">
-        {children}
-      </h2>
-    </div>
+    <Reveal>
+      <section className="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-6 lg:gap-20">
+        <h2 className="text-3xl md:text-5xl font-extrabold tracking-[-0.03em] leading-none">
+          {title}
+        </h2>
+        <div className="text-lg md:text-xl leading-relaxed text-body max-w-[64ch]">
+          {children}
+        </div>
+      </section>
+    </Reveal>
   );
 }
 
-function ImageSlot({ src, alt }: { src: string; alt: string }) {
+function Shot({
+  slug,
+  n,
+  title,
+  wide,
+}: {
+  slug: string;
+  n: number;
+  title: string;
+  wide?: boolean;
+}) {
   return (
-    <div className="relative aspect-video rounded-xl overflow-hidden bg-[var(--color-muted-light)]">
+    <div
+      className={`relative rounded-2xl overflow-hidden border border-rule ${wide ? "aspect-[27/10]" : "aspect-video"}`}
+    >
       <Image
-        src={src}
-        alt={alt}
+        src={`/projects/${slug}/screen-${n}.jpg`}
+        alt={`${title}, screenshot ${n}`}
         fill
         className="object-cover"
-        sizes="(max-width: 640px) 100vw, 50vw"
+        sizes={wide ? "100vw" : "(max-width: 768px) 100vw, 50vw"}
       />
     </div>
   );

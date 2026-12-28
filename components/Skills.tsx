@@ -69,71 +69,27 @@ const categories = [
   },
 ];
 
-const left = categories.slice(0, 3);
-const right = categories.slice(3, 6);
-const full = categories[6];
-
 export default function Skills() {
   return (
-    <section
-      id="skills"
-      className="py-28 px-6 bg-white border-y border-[var(--color-border)]"
-    >
-      <div className="max-w-5xl mx-auto">
-        <Reveal>
-          <h2 className="font-archivo text-[clamp(28px,4vw,44px)] font-bold text-[var(--color-fg)] leading-tight mb-14 tracking-tight">
-            Built for production.
-          </h2>
-        </Reveal>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-0">
-          {/* Left column */}
-          <div className="divide-y divide-[var(--color-border)] border-b border-[var(--color-border)] lg:border-b-0 lg:border-r lg:pr-10">
-            {left.map((cat, i) => (
-              <Reveal key={cat.label} delay={0.04 * i}>
-                <div className="py-7">
-                  <p className="text-xs font-medium text-[var(--color-muted)] mb-2">
-                    {cat.label}
-                  </p>
-                  <p className="text-sm text-[var(--color-fg)] leading-relaxed">
-                    {cat.tags.join(", ")}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-
-          {/* Right column */}
-          <div className="divide-y divide-[var(--color-border)] lg:pl-10">
-            {right.map((cat, i) => (
-              <Reveal key={cat.label} delay={0.04 * (i + 3)}>
-                <div className="py-7">
-                  <p className="text-xs font-medium text-[var(--color-muted)] mb-2">
-                    {cat.label}
-                  </p>
-                  <p className="text-sm text-[var(--color-fg)] leading-relaxed">
-                    {cat.tags.join(", ")}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-
-        {/* Final full-width category */}
-        <div className="border-t border-[var(--color-border)]">
-          <Reveal delay={0.04 * 6}>
-            <div className="py-7">
-              <p className="text-xs font-medium text-[var(--color-muted)] mb-2">
-                {full.label}
-              </p>
-              <p className="text-sm text-[var(--color-fg)] leading-relaxed">
-                {full.tags.join(", ")}
-              </p>
-            </div>
+    <section id="skills" className="bg-ink text-white gutter py-28 md:py-44">
+      <Reveal>
+        <h2 className="display text-[clamp(40px,7vw,112px)] mb-14 md:mb-24">
+          What I work with
+        </h2>
+      </Reveal>
+      <dl>
+        {categories.map((cat) => (
+          <Reveal
+            key={cat.label}
+            className="border-t border-white/25 py-6 md:py-8 grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-2 lg:gap-20 items-baseline"
+          >
+            <dt className="text-lg text-white/70">{cat.label}</dt>
+            <dd className="text-2xl md:text-[32px] font-medium leading-[1.25] tracking-tight">
+              {cat.tags.join(", ")}
+            </dd>
           </Reveal>
-        </div>
-      </div>
+        ))}
+      </dl>
     </section>
   );
 }

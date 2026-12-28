@@ -1,6 +1,3 @@
-"use client";
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import Reveal from "./Reveal";
 
 const jobs = [
@@ -9,7 +6,6 @@ const jobs = [
     company: "Sehr Infotech",
     location: "New Delhi",
     period: "Jun 2024 - Present",
-    current: true,
     bullets: [
       "Drove a 40% reduction in page load time via code splitting and lazy loading, cutting LCP from ~4s to under 2s.",
       "Shipped a TypeScript atomic component library that cut new-feature scaffolding by ~35% team-wide.",
@@ -21,7 +17,6 @@ const jobs = [
     company: "Alagzoo Softwares",
     location: "Remote",
     period: "May 2023 - Jun 2024",
-    current: false,
     bullets: [
       "Achieved top-3 SEO rankings within 3 months on a Next.js yacht-realtor platform via SSR and structured data markup.",
       "Improved on-time delivery by 15% directing standups, pair programming, and code reviews for a team of 3.",
@@ -33,7 +28,6 @@ const jobs = [
     company: "Alagzoo Softwares",
     location: "Remote",
     period: "Jun 2021 - Mar 2023",
-    current: false,
     bullets: [
       "~20% faster delivery across 4 concurrent projects via a shared Storybook component library.",
       "Mentored 2 junior developers on React and Redux patterns, cutting UI rework by 20% sprint over sprint.",
@@ -47,125 +41,55 @@ function HighlightNumbers({ text }: { text: string }) {
     <>
       {parts.map((part, i) =>
         i % 2 === 1 ? (
-          <strong key={i} className="font-semibold text-[var(--color-fg)]">
+          <strong key={i} className="font-bold text-ink">
             {part}
           </strong>
         ) : (
           part
-        )
+        ),
       )}
     </>
   );
 }
 
-type Job = (typeof jobs)[0];
-
-function JobCard({ job, isLast }: { job: Job; isLast: boolean }) {
-  const [expanded, setExpanded] = useState(false);
-  const moreBullets = job.bullets.slice(1);
-
+export default function Experience() {
   return (
-    <div
-      className={`relative pl-8 border-l ${
-        isLast ? "border-l-transparent" : "pb-14 border-[var(--color-border)]"
-      }`}
-    >
-      {/* Timeline dot */}
-      <div
-        className={`absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full border-2 ${
-          job.current
-            ? "bg-[var(--color-accent)] border-[var(--color-accent)]"
-            : "bg-white border-[var(--color-border)]"
-        }`}
-      />
+    <section id="experience" className="gutter py-28 md:py-44">
+      <Reveal>
+        <h2 className="display text-[clamp(40px,7vw,112px)] mb-14 md:mb-24">
+          Five years of shipping
+        </h2>
+      </Reveal>
 
-      {/* Meta */}
-      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-1">
-        <span className="font-archivo font-bold text-lg text-[var(--color-fg)]">
-          {job.title}
-        </span>
-        {job.current && (
-          <span className="text-[10px] font-semibold tracking-widest uppercase px-2 py-0.5 bg-blue-50 text-[var(--color-accent)] border border-blue-200 rounded-full">
-            Current
-          </span>
-        )}
-      </div>
-      <p className="text-sm text-[var(--color-accent)] font-medium mb-0.5">
-        {job.company} · {job.location}
-      </p>
-      <p className="text-xs text-[var(--color-muted)] font-medium tracking-wide uppercase mb-4">
-        {job.period}
-      </p>
-
-      {/* First bullet — always visible, leads with the metric */}
-      <p className="text-sm text-[var(--color-muted)] leading-relaxed font-light">
-        <HighlightNumbers text={job.bullets[0]} />
-      </p>
-
-      {/* Expandable remaining bullets */}
-      <AnimatePresence initial={false}>
-        {expanded && moreBullets.length > 0 && (
-          <motion.div
-            key="extra"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="overflow-hidden"
-          >
-            <ul className="pt-3 flex flex-col gap-2.5">
-              {moreBullets.map((b, j) => (
+      {jobs.map((job) => (
+        <Reveal key={job.period}>
+          <article className="border-t-2 border-ink py-10 md:py-14 grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-6 lg:gap-20">
+            <div>
+              <h3 className="text-2xl md:text-3xl font-bold tracking-tight leading-tight mb-3">
+                {job.title}
+              </h3>
+              <p className="text-lg text-body">
+                {job.company}, {job.location}
+              </p>
+              <p className="text-lg text-body tabular-nums">{job.period}</p>
+            </div>
+            <ul className="space-y-5 text-lg text-body leading-relaxed max-w-[62ch]">
+              {job.bullets.map((b, i) => (
                 <li
-                  key={j}
-                  className="flex gap-3 text-sm text-[var(--color-muted)] leading-relaxed font-light"
+                  key={b}
+                  className={
+                    i === 0
+                      ? "text-2xl md:text-[32px] text-ink leading-[1.25] tracking-tight font-medium pb-2"
+                      : ""
+                  }
                 >
-                  <span className="text-[var(--color-accent)] mt-1.5 shrink-0 text-[10px]">
-                    ▸
-                  </span>
-                  <span>
-                    <HighlightNumbers text={b} />
-                  </span>
+                  {i === 0 ? b : <HighlightNumbers text={b} />}
                 </li>
               ))}
             </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Toggle */}
-      {moreBullets.length > 0 && (
-        <button
-          onClick={() => setExpanded(!expanded)}
-          aria-expanded={expanded}
-          className="mt-3 text-[11px] font-medium text-[var(--color-muted)] hover:text-[var(--color-fg)] transition-colors duration-150 tracking-wide"
-        >
-          {expanded ? "Show less" : `+${moreBullets.length} more`}
-        </button>
-      )}
-    </div>
-  );
-}
-
-export default function Experience() {
-  return (
-    <section id="experience" className="py-28 px-6">
-      <div className="max-w-5xl mx-auto">
-        <Reveal>
-          <h2 className="font-archivo text-[clamp(28px,4vw,44px)] font-bold text-[var(--color-fg)] leading-tight mb-4 tracking-tight">
-            5 years. 3 companies.
-            <br />
-            Shipped every time.
-          </h2>
+          </article>
         </Reveal>
-
-        <div className="mt-14 flex flex-col gap-0">
-          {jobs.map((job, i) => (
-            <Reveal key={i} delay={0.08 * i}>
-              <JobCard job={job} isLast={i === jobs.length - 1} />
-            </Reveal>
-          ))}
-        </div>
-      </div>
+      ))}
     </section>
   );
 }

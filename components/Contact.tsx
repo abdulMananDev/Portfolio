@@ -1,83 +1,52 @@
-import { Mail, Phone, ArrowRight } from "lucide-react";
-import Reveal from "./Reveal";
+import { Mail, Phone } from "lucide-react";
+import KineticText from "./KineticText";
 import { GitHubIcon, LinkedInIcon } from "./SocialIcons";
 import { SOCIAL_LINKS } from "@/lib/site";
 
+const button =
+  "inline-flex items-center gap-2.5 h-14 px-6 rounded-full border border-white/60 text-lg font-semibold hover:bg-white hover:text-cobalt transition-colors";
+
 export default function Contact() {
   return (
-    <section id="contact" className="bg-[#09090B] text-white">
-      {/* Tight gradient entry into the dark zone */}
-      <div className="bg-gradient-to-b from-[#FAFAFA] to-[#09090B]" />
-
-      <div className="max-w-5xl mx-auto px-6 pt-6 pb-28">
-        <Reveal>
-          <h2 className="font-archivo text-[clamp(28px,4vw,52px)] font-bold leading-tight tracking-tight mb-4 text-white">
-            Let&apos;s build something
-            <br />
-            great together.
-          </h2>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <p className="text-base text-zinc-400 font-light max-w-md mb-12">
-            Open to senior frontend roles at remote-first, global companies. I
-            reply within 24 hours.
-          </p>
-        </Reveal>
-
-        <Reveal delay={0.15}>
-          <div className="flex flex-wrap gap-4">
-            <a
-              href="mailto:malikmanan97@gmail.com"
-              className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-[var(--color-accent)] text-white text-sm font-semibold rounded-md hover:bg-[var(--color-accent-hover)] transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98]"
-            >
-              <Mail size={15} />
-              malikmanan97@gmail.com
-              <ArrowRight size={14} />
-            </a>
-            <a
-              href="tel:+919596460305"
-              className="inline-flex items-center gap-2.5 px-6 py-3.5 border border-zinc-700 text-zinc-300 text-sm font-semibold rounded-md hover:border-zinc-500 hover:text-white transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98]"
-            >
-              <Phone size={15} />
-              +91 9596460305
-            </a>
-            <a
-              href={SOCIAL_LINKS.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 px-6 py-3.5 border border-zinc-700 text-zinc-300 text-sm font-semibold rounded-md hover:border-zinc-500 hover:text-white transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98]"
-            >
-              <LinkedInIcon size={15} />
-              LinkedIn
-            </a>
-            <a
-              href={SOCIAL_LINKS.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 px-6 py-3.5 border border-zinc-700 text-zinc-300 text-sm font-semibold rounded-md hover:border-zinc-500 hover:text-white transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98]"
-            >
-              <GitHubIcon size={15} />
-              GitHub
-            </a>
-          </div>
-        </Reveal>
-
-        <Reveal delay={0.2}>
-          <div className="mt-12 flex flex-wrap gap-3">
-            {[
-              "Remote, full-time",
-              "IST timezone, flexible",
-              "Available now",
-            ].map((t) => (
-              <span
-                key={t}
-                className="text-xs font-medium px-3 py-1.5 border border-zinc-800 rounded-full text-zinc-400"
-              >
-                {t}
-              </span>
-            ))}
-          </div>
-        </Reveal>
+    <section
+      id="contact"
+      className="bg-cobalt text-white gutter pt-28 md:pt-44 pb-24"
+    >
+      <h2 className="display text-[clamp(56px,15.5vw,300px)]">
+        <KineticText lines={["Let’s talk"]} />
+      </h2>
+      <div className="mt-16 md:mt-24 grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 lg:gap-20">
+        <p className="text-xl md:text-2xl leading-snug max-w-[34ch]">
+          I&apos;m available now for senior frontend roles at remote-first,
+          global companies. I reply within 24 hours.
+        </p>
+        <div className="flex flex-wrap gap-3 content-start">
+          <a
+            href="mailto:malikmanan97@gmail.com"
+            className="inline-flex items-center gap-2.5 h-14 px-6 rounded-full bg-white text-ink text-lg font-semibold hover:bg-ink hover:text-white transition-colors"
+          >
+            <Mail size={18} /> malikmanan97@gmail.com
+          </a>
+          <a href="tel:+919596460305" className={button}>
+            <Phone size={18} /> +91 9596460305
+          </a>
+          <a
+            href={SOCIAL_LINKS.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={button}
+          >
+            <LinkedInIcon size={18} /> LinkedIn
+          </a>
+          <a
+            href={SOCIAL_LINKS.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={button}
+          >
+            <GitHubIcon size={18} /> GitHub
+          </a>
+        </div>
       </div>
     </section>
   );

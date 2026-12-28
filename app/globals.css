@@ -1,18 +1,12 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-bg: #FAFAFA;
-  --color-fg: #09090B;
-  --color-primary: #18181B;
-  --color-secondary: #3F3F46;
-  --color-accent: #2563EB;
-  --color-accent-hover: #1D4ED8;
-  --color-muted: #64748B;
-  --color-muted-light: #E4E4E7;
-  --color-card: #FFFFFF;
-  --color-border: #E4E4E7;
-  --font-heading: var(--font-archivo);
-  --font-body: var(--font-grotesk);
+  --color-paper: #ffffff;
+  --color-ink: #0e0e12;
+  --color-body: #4a4a55;
+  --color-rule: #d9d9e0;
+  --color-cobalt: #1f35ff;
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -22,25 +16,75 @@
 }
 
 body {
-  background: var(--color-bg);
-  color: var(--color-fg);
-  font-family: var(--font-body);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
 ::selection {
-  background: rgba(37,99,235,0.15);
-  color: #09090B;
+  background: var(--color-ink);
+  color: #fff;
 }
 
-::-webkit-scrollbar { width: 3px; }
-::-webkit-scrollbar-track { background: #FAFAFA; }
-::-webkit-scrollbar-thumb { background: #2563EB; border-radius: 2px; }
-
-.font-archivo {
-  font-family: var(--font-archivo), system-ui, sans-serif;
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 4px;
 }
 
-.font-grotesk {
-  font-family: var(--font-grotesk), system-ui, sans-serif;
+/* Expanded heavy cut of Archivo, used for every headline */
+.display {
+  font-weight: 800;
+  font-stretch: 125%;
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+}
+
+.gutter {
+  padding-inline: clamp(20px, 4vw, 64px);
+}
+
+.link {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  transition: text-underline-offset 0.2s;
+}
+.link:hover {
+  text-underline-offset: 2px;
+}
+
+/* Hero letters rise out of a mask. Transform only, so text is never invisible to no-JS visitors for long */
+.kinetic-line {
+  display: flex;
+  overflow: clip;
+  overflow-clip-margin: 0.05em;
+  padding-block: 0.06em 0.16em;
+  margin-bottom: -0.16em;
+}
+.kinetic-line > span {
+  display: inline-block;
+  white-space: pre;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .kinetic-line > span {
+    animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--i) * 28ms);
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(115%);
+  }
+}
+
+/* Project posters stack over each other, only where a whole poster fits on screen */
+@media (min-width: 1024px) and (min-height: 700px) {
+  .poster {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+  }
 }
