@@ -12,7 +12,7 @@ export default function NightSwitch({ onPress }: { onPress?: () => void }) {
       aria-label="Dark mode"
       aria-pressed={night}
       title={night ? "Turn the lights on" : "Send the night signal"}
-      className="size-14 grid place-items-center cursor-pointer hover:bg-white hover:text-ink focus-visible:-outline-offset-4"
+      className="size-14 grid place-items-center cursor-pointer hover:text-sun focus-visible:-outline-offset-4"
       onClick={(e) => {
         onPress?.();
         toggleNight(e.currentTarget);

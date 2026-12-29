@@ -213,6 +213,16 @@
   font-size: clamp(38px, 4.6vw, 96px);
   text-wrap: wrap;
 }
+.picture {
+  flex: 1 1 0;
+  min-height: 0;
+  margin-inline: calc(var(--x) * -1);
+  overflow: clip;
+}
+.picture svg {
+  width: 100%;
+  height: 100%;
+}
 @keyframes enter {
   from {
     transform: translateX(100%);
@@ -309,6 +319,11 @@
     width: auto;
     padding: 26px var(--x) 20px;
     max-height: 62%;
+    gap: 14px;
+    font-size: 16px;
+  }
+  .picture {
+    display: none;
   }
   .panel h2 {
     font-size: 10.5vw;

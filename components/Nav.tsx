@@ -9,8 +9,7 @@ const links = [
   { href: "/#experience", label: "Experience" },
   { href: "/#about", label: "About" },
 ];
-const item =
-  "h-14 px-4 inline-flex items-center font-bold hover:bg-white hover:text-ink focus-visible:-outline-offset-4";
+const item = "nav-item";
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
@@ -57,7 +56,7 @@ export default function Nav() {
             <button
               ref={toggle}
               type="button"
-              className="h-14 px-5 font-bold bg-sun text-ink focus-visible:-outline-offset-4"
+              className="nav-item bg-sun text-ink"
               onClick={() => setOpen(!open)}
               aria-expanded={open}
               aria-controls="mobile-menu"

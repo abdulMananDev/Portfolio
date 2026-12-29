@@ -27,17 +27,44 @@ const all = (svg: SVGSVGElement, sel: string) =>
 const stroke = (d: string, color: string, delay: number, width = 13) =>
   `<path class="ink" pathLength="1" style="--d:${delay.toFixed(2)}s" d="${d}" stroke="${color}" stroke-width="${width}" fill="none"/>`;
 
-/* Sayline: tangled questions straighten out by the time they reach the bubble */
-const voices = ["#ff5a3c", "#ffc72e", "#f7b6cf", "#8ccbe6"];
-const replies = [580, 540, 588, 500, 570, 592, 470];
+/* Sayline: one question, asked five ways, comes back as one answer */
+const asks = [
+  {
+    say: "can i send it back??",
+    bg: "#ff5a3c",
+    x: -46,
+    y: 84,
+    tilt: -4,
+    to: 3,
+  },
+  { say: "REFUND???", bg: "#ffc72e", x: 14, y: 172, tilt: 3, to: 0 },
+  {
+    say: "wrong size lol help",
+    bg: "#f7b6cf",
+    x: -52,
+    y: 258,
+    tilt: -2,
+    to: 4,
+  },
+  { say: "hw do i return ths", bg: "#8ccbe6", x: -6, y: 346, tilt: 4, to: 1 },
+  { say: "returns policy?", bg: "#f4f1e6", x: -44, y: 434, tilt: -3, to: 2 },
+];
+const askWidth = (say: string) =>
+  say.length * (say === say.toUpperCase() ? 17 : 13.2) + 34;
 function voice(i: number, t: number, tangle: number) {
+  const { x: left, y, to } = asks[i];
+  const from = left + 60;
+  const end = 366;
   let d = "";
-  for (let x = -40; x <= 300; x += 10) {
-    const k = Math.max(0, Math.min(1, (318 - x) / 250));
+  for (let n = 0; n <= 40; n++) {
+    const u = n / 40;
+    const x = from + (end - from) * u;
+    const ease = u * u * (3 - 2 * u);
     const wave =
-      Math.sin(x * 0.026 + i * 2.1 + t) * 70 +
-      Math.sin(x * 0.043 - i * 1.3 - t * 0.7) * 38;
-    d += `${d ? "L" : "M"}${x} ${n1(118 + i * 42 + k * k * (3 - 2 * k) * wave * tangle)}`;
+      Math.sin(u * 9 + i * 2.1 + t) * 58 +
+      Math.sin(u * 15 - i * 1.3 - t * 0.7) * 26;
+    const line = y + (128 + to * 62 - y) * ease;
+    d += `${d ? "L" : "M"}${n1(x)} ${n1(line + Math.sin(u * Math.PI) * wave * tangle)}`;
   }
   return d;
 }
@@ -159,23 +186,45 @@ const arches = (x: number, color: string) =>
 
 export const art: Record<string, Art> = {
   sayline: {
-    alt: "Tangled lines settling into neat lines inside a speech bubble",
-    viewBox: "0 40 640 480",
+    alt: "One question asked five messy ways, tangling into a single clear answer: Yes. Returns are free for 30 days.",
+    viewBox: "-60 40 700 480",
     fit: "xMaxYMax meet",
     draw: () =>
-      `<path d="M314 60H660V430H440L378 496V430H314Z" fill="${COBALT}"/>` +
-      times(
-        7,
-        (i) =>
-          `<path class="voice" d="${voice(i, 0, 1)}" stroke="${voices[i % 4]}" stroke-width="13" fill="none"/>` +
-          stroke(`M356 ${118 + i * 42}H${replies[i]}`, "#fff", 0.2 + i * 0.07),
-      ),
+      asks
+        .map(
+          (a, i) =>
+            `<path class="voice" d="${voice(i, 0, 1)}" stroke="${a.bg}" stroke-width="13" fill="none"/>`,
+        )
+        .join("") +
+      `<path d="M350 60H660V440H466L404 506V440H350Z" fill="${COBALT}"/>` +
+      ["Yes.", "Returns", "are free", "for 30", "days."]
+        .map(
+          (line, i) =>
+            `<text x="376" y="${132 + i * 62}" font-size="56" fill="#fff" letter-spacing="-2.4">${line}</text>`,
+        )
+        .join("") +
+      asks
+        .map(
+          (a) =>
+            `<g class="ask" transform="translate(${a.x} ${a.y}) rotate(${a.tilt})"><rect y="-25" width="${n1(askWidth(a.say))}" height="50" fill="${a.bg}"/><text x="16" y="8" font-size="23" fill="#0e0e12" textLength="${n1(askWidth(a.say) - 32)}">${a.say}</text></g>`,
+        )
+        .join(""),
     play: (svg, p, t) => {
-      // The closer the pointer gets to the bubble, the calmer the questions
-      const calm = Math.max(0, Math.min(1, p.x / 340)) * p.near;
-      all(svg, ".voice").forEach((el, i) =>
-        el.setAttribute("d", voice(i, t * 0.7, 1 - calm * 0.92)),
-      );
+      // The closer the pointer gets to the answer, the calmer the questions
+      const calm = Math.max(0, Math.min(1, p.x / 360)) * p.near;
+      all(svg, ".voice").forEach((el, i) => {
+        el.setAttribute("d", voice(i, t * 0.7, 1 - calm * 0.92));
+      });
+      // The question under the pointer steps forward
+      all(svg, ".ask").forEach((el, i) => {
+        const a = asks[i];
+        const dy = p.y - a.y;
+        const lean = p.x < 260 ? Math.exp((-dy * dy) / 1500) * p.near : 0;
+        el.setAttribute(
+          "transform",
+          `translate(${n1(a.x + lean * 26)} ${n1(a.y + Math.sin(t * 1.3 + i * 1.7) * 3)}) rotate(${n1(a.tilt * (1 - lean))})`,
+        );
+      });
     },
   },
   "territory-intelligence": {

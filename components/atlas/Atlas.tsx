@@ -7,6 +7,7 @@ import { skin } from "@/lib/skin";
 import { createLand, createPaper, type Scatter } from "./gl";
 import { layoutFor } from "./islands";
 import type { Relief } from "./relief.worker";
+import ProjectArt from "../ProjectArt";
 import css from "./atlas.module.css";
 
 type Stage = "loose" | "fixed" | "sorting" | "map" | "plain";
@@ -41,6 +42,9 @@ export default function Atlas() {
   const [fps, setFps] = useState(0);
   const [focus, setFocus] = useState(-1);
   const [paused, setPaused] = useState(false);
+  // Goes up when the screen turns between wide and tall, which needs a new map
+  const [turn, setTurn] = useState(0);
+  const kept = useRef({ stage: "loose" as Stage, focus: -1, amount: START });
 
   useEffect(() => {
     const host = root.current!;
@@ -81,7 +85,9 @@ export default function Atlas() {
     };
     const goal = { x: 0, y: 0, zoom: s.zoom, tiltX: 0, tiltY: 0 };
     const mouse = { x: 9, y: 9 };
-    let now: Stage = "loose";
+    const before = { ...kept.current };
+    const sorted = before.stage === "map" || before.stage === "sorting";
+    let now: Stage = before.stage;
     let sortStart = 0;
     let landed = false;
     let wantSort = false;
@@ -94,7 +100,7 @@ export default function Atlas() {
     let timer: ReturnType<typeof setTimeout> | undefined;
 
     const go = (to: Stage) => {
-      now = to;
+      now = kept.current.stage = to;
       setStage(to);
     };
     const clearing = () => {
@@ -113,13 +119,14 @@ export default function Atlas() {
       ];
     };
     const setPieces = (v: number) => {
+      kept.current.amount = v;
       s.count = Math.round((300 * (max / 300) ** (v / 100)) / 10) * 10;
       s.size = (layout.tall ? 0.036 : 0.042) * (900 / s.count) ** 0.22;
       setCount(s.count);
       wake();
     };
     const openIsland = (k: number) => {
-      s.focus = k;
+      s.focus = kept.current.focus = k;
       setFocus(k);
       const i = layout.islands[k];
       if (!i) Object.assign(goal, { x: 0, y: 0, zoom: wholeMap() });
@@ -129,7 +136,7 @@ export default function Atlas() {
         Object.assign(goal, {
           zoom,
           x: i.x + (layout.tall ? 0 : ((w / h) * 0.36) / zoom),
-          y: i.y - (layout.tall ? 0.42 / zoom : 0),
+          y: i.y - (layout.tall ? 0.5 / zoom : 0),
         });
       }
       wake();
@@ -239,6 +246,8 @@ export default function Atlas() {
       if (e.key === "Escape" && now === "map" && s.focus >= 0) openIsland(-1);
     };
     const onResize = () => {
+      const { w, h } = size();
+      if (h > w !== layout.tall) return setTurn((n) => n + 1);
       clearing();
       openIsland(s.focus);
       s.zoom = goal.zoom;
@@ -282,7 +291,13 @@ export default function Atlas() {
       paint();
     });
 
-    setPieces(START);
+    setPieces(before.amount);
+    if (sorted) {
+      Object.assign(s, { sort: 1, rise: 1, batched: true });
+      go("map");
+      openIsland(before.focus);
+      Object.assign(s, goal);
+    } else if (before.stage === "fixed") controls.current.optimize();
     clearing();
     document.fonts.ready.then(clearing);
     seen.observe(host);
@@ -302,7 +317,7 @@ export default function Atlas() {
       host.removeEventListener("pointerleave", onLeave);
       window.removeEventListener("keydown", onKey);
     };
-  }, []);
+  }, [turn]);
 
   // Keyboard focus follows the panel: in when an island opens, back to its name after
   const lastFocus = useRef(-1);
@@ -325,8 +340,18 @@ export default function Atlas() {
       data-stage={stage}
       data-near={focus >= 0}
     >
-      <canvas ref={landCanvas} className={css.land} aria-hidden="true" />
-      <canvas ref={paperCanvas} className={css.paper} aria-hidden="true" />
+      <canvas
+        key={`land-${turn}`}
+        ref={landCanvas}
+        className={css.land}
+        aria-hidden="true"
+      />
+      <canvas
+        key={`paper-${turn}`}
+        ref={paperCanvas}
+        className={css.paper}
+        aria-hidden="true"
+      />
 
       <div
         ref={words}
@@ -441,6 +466,7 @@ export default function Atlas() {
           ref={panel}
           key={open.slug}
           tabIndex={-1}
+          data-art-area
           role="group"
           aria-label={open.title}
           className={`skin ${css.panel}`}
@@ -450,9 +476,13 @@ export default function Atlas() {
           ])}
         >
           <h2 className="display">{open.title}</h2>
+          <div className={css.picture}>
+            <ProjectArt slug={open.slug} />
+          </div>
           <div>
             <p className="font-extrabold">{open.kind}</p>
             <p>{open.role}</p>
+            <p className="mt-3 max-w-[40ch]">{open.description}</p>
             <Link href={`/work/${open.slug}`} className="btn mt-5">
               Read the case study
             </Link>

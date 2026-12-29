@@ -17,6 +17,7 @@ npm run build
 - `lib/art.ts`: the drawing for each project. `draw` makes it, `play` makes it react.
 - `lib/case-studies.ts`: case study content. New Fast Tea has its own page in `app/work/new-fast-tea`.
 - `components/atlas`: the opening screen. The landscape is worked out in a web worker and drawn with WebGL.
+- `components/Rows.tsx`: the chart of 200,000 dots under the opening screen.
 - `components/Experience.tsx`: job history.
 - `components/About.tsx`: set `photo` and `notes` at the top to show them.
 - `lib/site.ts`: site URL and social links. `NEXT_PUBLIC_SITE_URL` overrides the URL.

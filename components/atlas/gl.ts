@@ -142,8 +142,9 @@ export function createLand(canvas: HTMLCanvasElement, layout: Layout) {
       for (const [k, v] of [
         [gl.TEXTURE_MIN_FILTER, gl.LINEAR],
         [gl.TEXTURE_MAG_FILTER, gl.LINEAR],
-        [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE],
-        [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE],
+        // Mirrored, so the sea carries on past the edge of the map
+        [gl.TEXTURE_WRAP_S, gl.MIRRORED_REPEAT],
+        [gl.TEXTURE_WRAP_T, gl.MIRRORED_REPEAT],
       ])
         gl.texParameteri(gl.TEXTURE_2D, k, v);
       ready = true;

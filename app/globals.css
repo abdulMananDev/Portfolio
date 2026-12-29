@@ -57,6 +57,18 @@
   --bg: var(--n-bg);
   color: var(--n-fg);
 }
+.heat {
+  --dot: #0e0e12;
+  --dot-hot: #ffffff;
+  background: #ff4b1f;
+  color: var(--color-ink);
+}
+[data-theme="dark"] .heat {
+  --dot: #ff6a3d;
+  --dot-hot: #ffe3d6;
+  background: #3a1206;
+  color: #ffc4ae;
+}
 .sunny {
   background: var(--color-sun);
   color: var(--color-ink);
@@ -115,6 +127,26 @@ p {
 }
 .huge {
   font-size: clamp(46px, 10vw, 200px);
+}
+
+/* The menu speaks in the same wide voice as the posters */
+.nav-item {
+  height: var(--nav);
+  padding-inline: 16px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 800;
+  font-stretch: 116%;
+  letter-spacing: -0.02em;
+  text-decoration-thickness: 0.2em;
+  text-underline-offset: 0.35em;
+}
+.nav-item:hover {
+  text-decoration-line: underline;
+}
+.nav-item:focus-visible {
+  outline-offset: -4px;
 }
 
 .link {
