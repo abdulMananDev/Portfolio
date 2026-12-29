@@ -60,12 +60,16 @@
 .heat {
   --dot: #0e0e12;
   --dot-hot: #ffffff;
+  --btn: var(--color-ink);
+  --on-btn: #ff4b1f;
   background: #ff4b1f;
   color: var(--color-ink);
 }
 [data-theme="dark"] .heat {
   --dot: #ff6a3d;
   --dot-hot: #ffe3d6;
+  --btn: #ff6a3d;
+  --on-btn: #3a1206;
   background: #3a1206;
   color: #ffc4ae;
 }
@@ -127,6 +131,22 @@ p {
 }
 .huge {
   font-size: clamp(46px, 10vw, 200px);
+}
+
+/* A pitch line. Its payoff is pasted on a strip of coloured paper */
+.punch {
+  font-size: clamp(25px, 2.35vw, 48px);
+  font-weight: 850;
+  font-stretch: 118%;
+  letter-spacing: -0.04em;
+  line-height: 1.16;
+  text-wrap: balance;
+}
+.strip {
+  display: inline-block;
+  padding: 0.06em 0.2em 0.1em;
+  background: var(--btn, var(--btn-base));
+  color: var(--on-btn, var(--on-btn-base));
 }
 
 /* The menu speaks in the same wide voice as the posters */
@@ -290,6 +310,10 @@ p {
   }
   .poster-text {
     width: 33%;
+  }
+  .poster .punch {
+    width: max-content;
+    font-size: clamp(25px, min(2.75vw, 4.2svh), 56px);
   }
 }
 /* On the homepage each poster covers the last, where a whole one fits on screen */

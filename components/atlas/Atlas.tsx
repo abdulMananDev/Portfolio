@@ -8,6 +8,7 @@ import { createLand, createPaper, type Scatter } from "./gl";
 import { layoutFor } from "./islands";
 import type { Relief } from "./relief.worker";
 import ProjectArt from "../ProjectArt";
+import Punch from "../Punch";
 import css from "./atlas.module.css";
 
 type Stage = "loose" | "fixed" | "sorting" | "map" | "plain";
@@ -480,9 +481,8 @@ export default function Atlas() {
             <ProjectArt slug={open.slug} />
           </div>
           <div>
-            <p className="font-extrabold">{open.kind}</p>
-            <p>{open.role}</p>
-            <p className="mt-3 max-w-[40ch]">{open.description}</p>
+            <Punch lines={open.punch} />
+            <p className="mt-4 max-w-[40ch]">{open.description}</p>
             <Link href={`/work/${open.slug}`} className="btn mt-5">
               Read the case study
             </Link>

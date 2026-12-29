@@ -5,6 +5,8 @@ export type Project = {
   title: string;
   kind: string;
   role: string;
+  /** The pitch: a set-up, then the payoff */
+  punch: [string, string];
   /** Poster copy. Ends by explaining what the drawing counts or shows. */
   description: string;
   tech: string[];
@@ -30,8 +32,9 @@ export const projects: Project[] = [
     title: "Sayline",
     kind: "AI SaaS",
     role: "Founder, solo full stack",
+    punch: ["However they ask,", "one clear answer."],
     description:
-      "An AI chat assistant that keeps brands on-message. However a question arrives, the answer comes back in the brand’s approved voice.",
+      "An AI chat assistant that keeps every reply in the brand’s approved voice.",
     tech: ["Next.js", "TypeScript", "Supabase", "Gemini", "Upstash Redis"],
     bg: INK,
     fg: "#ffffff",
@@ -57,8 +60,9 @@ export const projects: Project[] = [
     title: "New Fast Tea",
     kind: "Food brand",
     role: "Whole UI, online brand, SEO and AI search",
+    punch: ["One batch was banned.", "Trust came back."],
     description:
-      "A food-safety advisory hit one batch and put the whole brand in doubt. I built the site that answers with signed lab reports. Seven plumes for seven dyes tested in Batch 14, none detected.",
+      "I built the site that shows the signed results. Seven dyes tested in Batch 14, none detected: one plume for each.",
     tech: ["Next.js", "TypeScript", "MDX", "Zod"],
     bg: "#0d4a35",
     fg: "#ffe3a3",
@@ -79,8 +83,9 @@ export const projects: Project[] = [
     title: "Territory Intelligence",
     kind: "Enterprise maps",
     role: "Frontend lead, client project",
+    punch: ["60 seconds to load.", "Now it’s 10."],
     description:
-      "The map took about 60 seconds to load. I got it to about 10. Sixty territories, one for each second it used to take; ten are left lit.",
+      "I sped up a sales map for enterprise teams. Sixty territories, and ten stay lit: one for each second left.",
     tech: ["D3.js", "Leaflet.js", "jQuery", "Bootstrap", ".NET Core"],
     bg: "#bfe3f2",
     fg: INK,
@@ -101,8 +106,9 @@ export const projects: Project[] = [
     title: "LeadVector AI",
     kind: "AI sales platform",
     role: "Marketing site and production app",
+    punch: ["Every arrow points to", "the lead worth calling."],
     description:
-      "Dashboards that turn AI lead scores into pictures a sales team can act on. Every arrow points to the lead worth calling.",
+      "Dashboards that turn AI lead scores into pictures a sales team can act on.",
     tech: ["Next.js", "React", "Membrane"],
     bg: "#ffc72e",
     fg: INK,
@@ -126,8 +132,9 @@ export const projects: Project[] = [
     title: "Indonesia Digital Economy",
     kind: "Government data",
     role: "Live at Bappenas",
+    punch: ["34 provinces.", "One dashboard."],
     description:
-      "A dashboard tracking the digital economy across all 34 provinces, built to WCAG 2.1 AA. One line for each province.",
+      "It tracks Indonesia’s digital economy for the government. One line for each province.",
     tech: ["React", "D3.js", "Leaflet.js", "REST APIs"],
     bg: "#c8102e",
     fg: "#ffffff",
@@ -148,8 +155,9 @@ export const projects: Project[] = [
     title: "UpliftArray",
     kind: "Student wellbeing",
     role: "Onboarding, access control, live video",
+    punch: ["Two people.", "One private call."],
     description:
-      "A campus platform where students and counselors meet over private video calls. Two people, one connection.",
+      "A campus platform where students and counselors meet over live video.",
     tech: ["React", "WebRTC", "Playwright"],
     bg: "#f7b6cf",
     fg: INK,

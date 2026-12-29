@@ -152,9 +152,12 @@ export default function Rows() {
 
   if (!works) return null;
   return (
-    <div data-needs-script className="mt-14 md:mt-20">
-      <p className="gutter font-extrabold">
-        Below: 200,000 dots, one for every row. Run across them.
+    <div data-needs-script className="mt-16 md:mt-[8vw]">
+      <p className="gutter flex flex-wrap items-end gap-x-[2vw] gap-y-2">
+        <b className="display text-[clamp(64px,13vw,270px)]">200,000</b>{" "}
+        <span className="max-w-[15ch] pb-[0.2em] text-[clamp(20px,1.9vw,36px)] font-extrabold leading-[1.08] tracking-[-0.025em]">
+          rows, one dot each. Run across them.
+        </span>
       </p>
       <canvas
         ref={ref}

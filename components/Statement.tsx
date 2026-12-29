@@ -1,18 +1,33 @@
 import Rows from "./Rows";
 
+const promises = [
+  {
+    claim: "Quick to load.",
+    proof: "One sales map went from 60 seconds to 10.",
+  },
+  { claim: "Clear to read.", proof: "34 provinces, one government dashboard." },
+  { claim: "Usable by everyone.", proof: "Built to WCAG 2.1 AA." },
+];
+
 /** What I do, shown at the scale I do it. */
 export default function Statement() {
   return (
     <section className="heat pt-24 md:pt-32 overflow-clip min-h-[100svh] flex flex-col justify-between">
       <div className="gutter">
-        <h2 className="display text-[clamp(44px,8.6vw,180px)]">
-          Real data slows most dashboards down.
+        <h2 className="display text-[clamp(42px,8.4vw,176px)]">
+          Real data slows dashboards down.{" "}
+          <span className="strip mt-[0.1em]">Not mine.</span>
         </h2>
-        <p className="mt-10 md:mt-14 md:ml-[33vw] max-w-[30em] text-[clamp(20px,1.9vw,32px)] font-semibold leading-[1.28] tracking-[-0.01em]">
-          I take interfaces with hundreds of thousands of rows, live feeds and
-          demanding users, and make them quick to load, clear to read and usable
-          by everyone.
-        </p>
+        <ul className="mt-14 md:mt-[7vw] grid md:grid-cols-3 gap-x-[3vw] gap-y-8">
+          {promises.map((p) => (
+            <li key={p.claim}>
+              <p className="display ml-0! tracking-[-0.045em]! leading-[0.95]! text-[clamp(32px,3.5vw,72px)]">
+                {p.claim}
+              </p>
+              <p className="mt-3 max-w-[26ch]">{p.proof}</p>
+            </li>
+          ))}
+        </ul>
       </div>
       <Rows />
     </section>

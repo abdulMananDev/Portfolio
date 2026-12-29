@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Project } from "@/lib/projects";
 import { skin } from "@/lib/skin";
 import ProjectArt from "./ProjectArt";
+import Punch from "./Punch";
 
 /** Titles break where they look best at poster size */
 const breaks: Record<string, string[]> = {
@@ -54,9 +55,12 @@ export default function Poster({
           </div>
         </ViewTransition>
         <div className="poster-text">
-          <p className="font-extrabold">{p.kind}</p>
-          <p>{p.role}</p>
-          <p className="mt-4">{summary ?? p.description}</p>
+          <Punch lines={p.punch} />
+          <p className="mt-5">{summary ?? p.description}</p>
+          <p className="mt-4 text-[0.86em] leading-snug">
+            <b className="font-extrabold">{p.kind}</b>
+            <span className="block">{p.role}</span>
+          </p>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
             {home && (
               <Link href={`/work/${p.slug}`} className="btn">
