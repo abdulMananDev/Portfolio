@@ -9,7 +9,7 @@ const rows = [
 
 export default function Contact() {
   return (
-    <section id="contact" className="bg-cobalt text-white pt-28 md:pt-40">
+    <section id="contact" className="bg-(--contact) text-white pt-28 md:pt-40">
       <h2 className="gutter display text-[clamp(60px,17.4vw,360px)]">
         Let&rsquo;s talk
       </h2>

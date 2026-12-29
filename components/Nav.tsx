@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import NightSwitch from "./NightSwitch";
 
 const links = [
   { href: "/#work", label: "Work" },
@@ -43,6 +44,7 @@ export default function Nav() {
                 {l.label}
               </Link>
             ))}
+            <NightSwitch />
             <Link
               href="/#contact"
               className={`${item} px-6 bg-sun text-ink focus-visible:outline-ink`}
@@ -50,16 +52,19 @@ export default function Nav() {
               Hire me
             </Link>
           </div>
-          <button
-            ref={toggle}
-            type="button"
-            className="md:hidden h-14 px-5 font-bold bg-sun text-ink focus-visible:-outline-offset-4"
-            onClick={() => setOpen(!open)}
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-          >
-            {open ? "Close" : "Menu"}
-          </button>
+          <div className="flex md:hidden">
+            <NightSwitch onPress={() => setOpen(false)} />
+            <button
+              ref={toggle}
+              type="button"
+              className="h-14 px-5 font-bold bg-sun text-ink focus-visible:-outline-offset-4"
+              onClick={() => setOpen(!open)}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+            >
+              {open ? "Close" : "Menu"}
+            </button>
+          </div>
         </div>
         {open && (
           <div

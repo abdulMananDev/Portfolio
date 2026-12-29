@@ -2,6 +2,7 @@ import { ViewTransition } from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Project } from "@/lib/projects";
+import { skin } from "@/lib/skin";
 import ProjectArt from "./ProjectArt";
 
 /** Titles break where they look best at poster size */
@@ -29,14 +30,11 @@ export default function Poster({
     <ViewTransition name={`poster-${p.slug}`} share="morph" default="none">
       <article
         data-art-area
-        className="poster"
+        className="poster skin"
         style={
           {
-            background: p.bg,
-            color: p.fg,
+            ...skin([p.bg, p.fg], p.night.bg, [p.accent, p.onAccent]),
             "--lines": lines.length,
-            "--btn": p.accent,
-            "--on-btn": p.onAccent,
           } as React.CSSProperties
         }
       >

@@ -14,8 +14,10 @@ export type Art = {
   play: (svg: SVGSVGElement, p: Pointer, t: number) => void;
 };
 
-const INK = "#0e0e12";
-const COBALT = "#1f35ff";
+// Set in globals.css, so drawings change with day and night
+const INK = "currentColor";
+const COBALT = "var(--art-blue)";
+const RED = "var(--art-red)";
 const n1 = (v: number) => v.toFixed(1);
 const times = (n: number, f: (i: number) => string) =>
   Array.from({ length: n }, (_, i) => f(i)).join("");
@@ -188,7 +190,7 @@ export const art: Record<string, Art> = {
             `<path class="cell${START.near.includes(i) ? " lit" : ""}" d="M${poly.map((v) => v.map(n1).join(" ")).join("L")}Z"/>`,
         )
         .join("") +
-      `<text x="${n1(START.x)}" y="${n1(START.y + 44)}" text-anchor="middle" font-size="124" fill="${INK}">10</text>`,
+      `<text x="${n1(START.x)}" y="${n1(START.y + 44)}" text-anchor="middle" font-size="124" fill="#0e0e12">10</text>`,
     play: (svg, p) => {
       const now = p.near > 0.5 ? lit(p.x, p.y) : START;
       const key = [...now.near].sort((a, b) => a - b).join();
@@ -267,10 +269,10 @@ export const art: Record<string, Art> = {
     viewBox: "30 40 580 470",
     fit: "xMidYMax meet",
     draw: () =>
-      arches(196, "#c8102e") +
-      `<path d="M280 520V500A164 164 0 0 1 608 500V520Z" fill="#f7b6cf"/>` +
+      arches(196, RED) +
+      `<path d="M280 520V500A164 164 0 0 1 608 500V520Z" fill="var(--bg)"/>` +
       arches(444, COBALT) +
-      `<circle cx="196" cy="262" r="62" fill="#c8102e"/><circle cx="444" cy="262" r="62" fill="${COBALT}"/>` +
+      `<circle cx="196" cy="262" r="62" fill="${RED}"/><circle cx="444" cy="262" r="62" fill="${COBALT}"/>` +
       times(3, (i) =>
         stroke(
           `M${274 - i * 16} ${196 - i * 44}Q320 ${150 - i * 52} ${366 + i * 16} ${196 - i * 44}`,

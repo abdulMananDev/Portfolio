@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo } from "next/font/google";
 import "./globals.css";
+import { NIGHT_SCRIPT } from "@/lib/night";
 import { SITE_URL } from "@/lib/site";
 
 const archivo = Archivo({
@@ -43,8 +44,22 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={archivo.variable}>
-      <body className="antialiased">{children}</body>
+    // The script below may add data-theme before React starts
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={archivo.variable}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: NIGHT_SCRIPT }} />
+      </head>
+      <body className="antialiased">
+        <noscript>
+          <style>{`[data-needs-script]{display:none!important}`}</style>
+        </noscript>
+        {children}
+      </body>
       {/* <script
         src="https://mcp-server-ai-powered-chat-bot.vercel.app/embed/pk_live_bc39ea942635fb2ba09d1e836a667210/loader.js"
         async

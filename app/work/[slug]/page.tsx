@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { caseStudies, getCaseStudy } from "@/lib/case-studies";
 import { getProject } from "@/lib/projects";
+import { skin } from "@/lib/skin";
 import { workMetadata } from "@/lib/site";
 import Footer from "@/components/Footer";
 import Nav from "@/components/Nav";
@@ -32,9 +33,9 @@ export default async function CaseStudyPage({ params }: Props) {
   const project = getProject(slug);
   if (!study || !project) notFound();
 
-  const ground = { background: project.bg, color: project.fg };
-  const accent = { background: project.accent, color: project.onAccent };
-  const deep = { background: project.deep, color: project.onDeep };
+  const ground = skin([project.bg, project.fg], project.night.bg);
+  const accent = skin([project.accent, project.onAccent], project.night.accent);
+  const deep = skin([project.deep, project.onDeep], project.night.deep);
 
   return (
     <>
@@ -45,7 +46,7 @@ export default async function CaseStudyPage({ params }: Props) {
         {/* Calm: what it is */}
         <section
           style={deep}
-          className="gutter min-h-[86svh] grid items-center py-28"
+          className="skin gutter min-h-[86svh] grid items-center py-28"
         >
           <div className="md:ml-[33vw] max-w-[27em] text-[clamp(20px,2.1vw,36px)] leading-[1.32]">
             <h2 className="sr-only">Overview</h2>
@@ -60,7 +61,7 @@ export default async function CaseStudyPage({ params }: Props) {
         {/* Loud: what was wrong */}
         <section
           style={accent}
-          className="gutter pt-24 md:pt-36 pb-24 md:pb-40"
+          className="skin gutter pt-24 md:pt-36 pb-24 md:pb-40"
         >
           <Reveal>
             <h2 className="display huge">{study.problemTitle}</h2>
@@ -71,7 +72,7 @@ export default async function CaseStudyPage({ params }: Props) {
         </section>
 
         {study.shot && (
-          <div style={ground} className="overflow-clip pt-20 md:pt-32">
+          <div style={ground} className="skin overflow-clip pt-20 md:pt-32">
             <Image
               src={study.shot.src}
               alt={study.shot.alt}
@@ -84,7 +85,7 @@ export default async function CaseStudyPage({ params }: Props) {
         )}
 
         {/* Calm: how it was solved */}
-        <section style={ground} className="gutter py-24 md:py-44">
+        <section style={ground} className="skin gutter py-24 md:py-44">
           <Reveal>
             <h2 className="display huge">What I built</h2>
           </Reveal>
@@ -113,7 +114,10 @@ export default async function CaseStudyPage({ params }: Props) {
         </section>
 
         {/* Loud: how it ended */}
-        <section style={deep} className="gutter pt-24 md:pt-36 pb-24 md:pb-40">
+        <section
+          style={deep}
+          className="skin gutter pt-24 md:pt-36 pb-24 md:pb-40"
+        >
           <Reveal>
             <h2 className="display huge">{study.outcomeTitle}</h2>
           </Reveal>

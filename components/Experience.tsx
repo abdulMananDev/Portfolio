@@ -39,7 +39,7 @@ export default function Experience() {
   return (
     <section
       id="experience"
-      className="bg-sun text-ink gutter pt-28 md:pt-44 pb-16 md:pb-24"
+      className="sunny gutter pt-28 md:pt-44 pb-16 md:pb-24"
     >
       <Reveal>
         <h2 className="display huge">Five years of shipping</h2>

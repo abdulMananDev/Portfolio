@@ -17,7 +17,7 @@ export default function NotFound() {
   return (
     <>
       <Nav />
-      <main className="min-h-[100svh] bg-sun text-ink gutter pt-24 pb-10 flex flex-col justify-between gap-14 overflow-clip">
+      <main className="min-h-[100svh] sunny gutter pt-24 pb-10 flex flex-col justify-between gap-14 overflow-clip">
         <h1 className="display text-[clamp(72px,21vw,430px)]">
           Dead <span className="block">link</span>
         </h1>

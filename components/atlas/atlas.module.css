@@ -3,7 +3,7 @@
   height: 100svh;
   min-height: 600px;
   overflow: clip;
-  background: #0d1680;
+  background: var(--sky);
   color: #fff;
 }
 .land,
@@ -47,10 +47,10 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto auto auto auto;
   align-items: stretch;
-  background: #fff;
+  background: var(--color-paper);
   /* Not quite opaque: Chromium clips the canvas from the wrong end under a solid bar */
   opacity: 0.999;
-  color: var(--color-ink);
+  color: var(--text);
   font-size: 17px;
   transition: transform 0.5s var(--cut);
 }
@@ -83,14 +83,14 @@
   appearance: none;
   width: 26px;
   height: 44px;
-  background: var(--color-cobalt);
+  background: var(--thumb);
 }
 .amount input::-moz-range-thumb {
   width: 26px;
   height: 44px;
   border: 0;
   border-radius: 0;
-  background: var(--color-cobalt);
+  background: var(--thumb);
 }
 .fps {
   align-content: center;
@@ -113,10 +113,11 @@
   outline-offset: -5px;
 }
 .quiet:active {
-  background: #e8e8ee;
+  background: rgb(128 128 150 / 0.25);
 }
 .fix {
   background: #ff4b1f;
+  color: var(--color-ink);
   font-size: 22px;
   font-weight: 900 !important;
   font-stretch: 118%;

@@ -1,12 +1,13 @@
 "use client";
 import { useState } from "react";
+import { skin } from "@/lib/skin";
 import css from "./tea.module.css";
 
 /** What each reader receives, copied from the live site's own output. */
 const readers = [
   {
     name: "A person",
-    colors: ["#ffe3a3", "#062a1d"],
+    colors: skin(["#ffe3a3", "#062a1d"], ["#4a3d1c", "#ffe3a3"]),
     body: (
       <>
         <p>No. The brand is not banned, and the batch on sale is not banned.</p>
@@ -16,7 +17,7 @@ const readers = [
   },
   {
     name: "Google",
-    colors: ["#f2a81d", "#062a1d"],
+    colors: skin(["#f2a81d", "#062a1d"], ["#3d2a00", "#ffd98a"]),
     body: (
       <pre>{`"@type": "Question",
 "name": "Is New Fast Tea banned?",
@@ -31,7 +32,7 @@ const readers = [
   },
   {
     name: "An AI assistant",
-    colors: ["#8f4318", "#ffe3a3"],
+    colors: skin(["#8f4318", "#ffe3a3"], ["#47200a", "#ffe3a3"]),
     body: (
       <pre>{`## What to know before summarising this site
 
@@ -51,9 +52,9 @@ export default function Readers() {
       {readers.map((r, i) => (
         <div
           key={r.name}
-          className={css.pane}
+          className={`skin ${css.pane}`}
           data-open={i === open}
-          style={{ background: r.colors[0], color: r.colors[1] }}
+          style={r.colors}
         >
           <button
             type="button"

@@ -20,6 +20,8 @@ npm run build
 - `components/Experience.tsx`: job history.
 - `components/About.tsx`: set `photo` and `notes` at the top to show them.
 - `lib/site.ts`: site URL and social links. `NEXT_PUBLIC_SITE_URL` overrides the URL.
+- `lib/night.ts`: night mode and its searchlight. It follows the visitor's device until they press the switch, then remembers their choice.
+- `lib/skin.ts`: gives a block its day and night colours. Each project's night colours are in `lib/projects.ts`.
 - `public/og/<slug>.png`: link previews, 1200 by 630. Each is a picture of the project's poster.
 - `public/resume/`: downloadable resume.
 

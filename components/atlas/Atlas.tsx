@@ -1,7 +1,9 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { isNight, onNightChange } from "@/lib/night";
 import { projects } from "@/lib/projects";
+import { skin } from "@/lib/skin";
 import { createLand, createPaper, type Scatter } from "./gl";
 import { layoutFor } from "./islands";
 import type { Relief } from "./relief.worker";
@@ -66,6 +68,7 @@ export default function Atlas() {
       rise: 0,
       focus: -1,
       sharp: 1,
+      night: +isNight(),
       t: 3,
       count: 0,
       size: 0,
@@ -273,6 +276,12 @@ export default function Atlas() {
       },
     };
 
+    // Painted at once, so the page change captures the right sky
+    const unwatch = onNightChange(() => {
+      s.night = +isNight();
+      paint();
+    });
+
     setPieces(START);
     clearing();
     document.fonts.ready.then(clearing);
@@ -285,6 +294,7 @@ export default function Atlas() {
       cancelAnimationFrame(frame);
       visible = false;
       clearTimeout(timer);
+      unwatch();
       worker.terminate();
       seen.disconnect();
       resized.disconnect();
@@ -416,7 +426,8 @@ export default function Atlas() {
             <button
               type="button"
               aria-expanded={k === focus}
-              style={{ background: p.bg, color: p.fg }}
+              className="skin"
+              style={skin([p.bg, p.fg], p.night.bg)}
               onClick={() => controls.current?.open(k)}
             >
               {p.title}
@@ -432,15 +443,11 @@ export default function Atlas() {
           tabIndex={-1}
           role="group"
           aria-label={open.title}
-          className={css.panel}
-          style={
-            {
-              background: open.bg,
-              color: open.fg,
-              "--btn": open.accent,
-              "--on-btn": open.onAccent,
-            } as React.CSSProperties
-          }
+          className={`skin ${css.panel}`}
+          style={skin([open.bg, open.fg], open.night.bg, [
+            open.accent,
+            open.onAccent,
+          ])}
         >
           <h2 className="display">{open.title}</h2>
           <div>

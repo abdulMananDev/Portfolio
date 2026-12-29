@@ -4,8 +4,16 @@
   --gold: #f2a81d;
   --brown: #8f4318;
   --steam: #ffe3a3;
+  --on-gold: var(--dark);
   background: var(--green);
   color: var(--steam);
+}
+:global([data-theme="dark"]) .page {
+  --green: #06281c;
+  --dark: #031710;
+  --gold: #3d2a00;
+  --brown: #47200a;
+  --on-gold: #ffd98a;
 }
 .page img {
   display: block;
@@ -30,7 +38,7 @@
 
 .ask {
   background: var(--gold);
-  color: var(--dark);
+  color: var(--on-gold);
   padding: clamp(40px, 4.5vw, 80px) var(--x);
 }
 .ask h2 {
@@ -159,7 +167,7 @@
 
 .find {
   background: var(--gold);
-  color: var(--dark);
+  color: var(--on-gold);
   padding: clamp(80px, 10vw, 170px) 0 0 var(--x);
   overflow: clip;
 }

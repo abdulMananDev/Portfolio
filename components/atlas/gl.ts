@@ -63,6 +63,8 @@ export type View = {
   focus: number;
   /** Drops below 1 when the device can't keep up */
   sharp: number;
+  /** 0 = day, 1 = night */
+  night: number;
 };
 
 /** The paper landscape: 17 sheets, each casting a shadow on the one below. */
@@ -73,12 +75,13 @@ export function createLand(canvas: HTMLCanvasElement, layout: Layout) {
     gl,
     `out vec2 uv;void main(){vec2 v=vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.;uv=v;gl_Position=vec4(v,0.,1.);}`,
     `in vec2 uv;out vec4 o;
-    uniform sampler2D map;uniform vec2 cam,tilt,bnd;uniform float zoom,asp,rise,focus;
+    uniform sampler2D map;uniform vec2 cam,tilt,bnd;uniform float zoom,asp,rise,focus,night;
     const float N=17.,SEA=7.;
     float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
     float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
     float H(vec2 p){float h=textureLod(map,p/bnd*.5+.5,0.).r;float low=min(h,.36);return (low+(h-low)*rise)*N;}
-    vec3 sea(float t){return t<.5?mix(vec3(.035,.05,.34),vec3(.09,.16,.86),t*2.):mix(vec3(.09,.16,.86),vec3(.42,.68,.95),(t-.5)*2.);}
+    vec3 deep(float t){return t<.5?mix(vec3(.008,.012,.07),vec3(.02,.05,.24),t*2.):mix(vec3(.02,.05,.24),vec3(.13,.24,.50),(t-.5)*2.);}
+    vec3 sea(float t){if(night>.5)return deep(t);return t<.5?mix(vec3(.035,.05,.34),vec3(.09,.16,.86),t*2.):mix(vec3(.09,.16,.86),vec3(.42,.68,.95),(t-.5)*2.);}
     vec3 land(vec2 p,float t){
       vec2 c[${COUNT}]=${list(
         "vec2",
@@ -99,6 +102,8 @@ export function createLand(canvas: HTMLCanvasElement, layout: Layout) {
       float b=9.;int k=0;for(int i=0;i<${COUNT};i++){float d=length(p-c[i])/r[i];if(d<b){b=d;k=i;}}
       vec3 q=mix(lo[k],hi[k],pow(t,.8));
       if(focus>=0.&&float(k)!=focus)q=mix(q,vec3(.10,.17,.72)*(.6+t),.72);
+      // after dark each island glows from its summit
+      if(night>.5)q*=mix(.22,1.18,pow(t,.75));
       return q;}
     void main(){
       vec2 p0=uv*vec2(asp,1.)/zoom+cam;vec3 col=vec3(0.);float left=1.;vec2 L=normalize(vec2(-.7,.8));
@@ -160,6 +165,7 @@ export function createLand(canvas: HTMLCanvasElement, layout: Layout) {
         s.tiltY,
         s.rise,
         s.focus,
+        s.night,
       ]
         .map((v) => v.toFixed(4))
         .join();
@@ -173,6 +179,7 @@ export function createLand(canvas: HTMLCanvasElement, layout: Layout) {
       gl.uniform1f(u("asp"), w / h);
       gl.uniform1f(u("rise"), s.rise);
       gl.uniform1f(u("focus"), s.focus);
+      gl.uniform1f(u("night"), s.night);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     },
   };
@@ -202,7 +209,7 @@ export function createPaper(canvas: HTMLCanvasElement, max: number) {
   const u = createProgram(
     gl,
     `layout(location=0) in vec4 a;layout(location=1) in vec4 b;
-    uniform float t,asp,zoom,size,sort;uniform vec2 cam,mouse,hole,holeR;
+    uniform float t,asp,zoom,size,sort,night;uniform vec2 cam,mouse,hole,holeR;
     out vec2 q;out vec3 tint;flat out float shape;out float lit,fade,lift;flat out vec2 spin;
     void main(){
       vec3 pal[7]=vec3[7](${["#1f35ff", "#ffc72e", "#ff4b1f", "#c8102e", "#f7b6cf", "#13785a", "#ffffff"].map(vec3).join()});
@@ -218,7 +225,7 @@ export function createPaper(canvas: HTMLCanvasElement, max: number) {
       lift=.35+s2*.65+push*2.2+sin(k*3.1416)*4.;
       float ang=a.w*6.283+(s1-.5)*t*.12+push*2.+k*5.;float tl=.72+.28*sin(a.z*50.+t*(.25+s1*.4)+push*3.);
       lit=.80+.24*tl+(s2-.5)*.12;spin=vec2(cos(ang),sin(ang));shape=floor(a.w*3.999);
-      tint=pal[int(fract(a.z*91.7)*6.999)];
+      tint=pal[int(fract(a.z*91.7)*6.999)]*mix(1.,.62,night);
       fade=1.-smoothstep(.82,1.,k);
       float r=size*(.62+a.z*.85)*(1.+lift*.05)*mix(1.,.3,k);
       q=v*1.75;vec2 o=q*r;o.y*=mix(tl,1.,.35);gl_Position=vec4((c.x+o.x)/asp,c.y+o.y,0.,1.);}`,
@@ -264,7 +271,7 @@ export function createPaper(canvas: HTMLCanvasElement, max: number) {
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
       if (s.sort >= 1) return;
-      for (const name of ["t", "zoom", "size", "sort"] as const)
+      for (const name of ["t", "zoom", "size", "sort", "night"] as const)
         gl.uniform1f(u(name), s[name]);
       gl.uniform1f(u("asp"), w / h);
       gl.uniform2f(u("cam"), s.x, s.y);

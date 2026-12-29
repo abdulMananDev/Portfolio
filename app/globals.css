@@ -6,10 +6,11 @@
  *   Shadows  none in the interface; only the paper atlas casts them
  *   Colour   one project owns the whole screen
  *   Type     one family, very wide and very big, or plain and readable
+ *   Night    the same posters after dark, each in a deeper version of itself
  *   Motion   one curve: quick to start, firm to stop, nothing bounces
  */
 @theme inline {
-  --color-paper: #ffffff;
+  --color-paper: var(--paper);
   --color-ink: #0e0e12;
   --color-cobalt: #1f35ff;
   --color-sun: #ffc72e;
@@ -21,6 +22,55 @@
   --cut: cubic-bezier(0.2, 0.9, 0.1, 1);
   --x: clamp(18px, 2.8vw, 48px);
   --nav: 56px;
+
+  --paper: #ffffff;
+  --text: var(--color-ink);
+  --contact: #1f35ff;
+  --sky: #0d1680;
+  --thumb: #1f35ff;
+  --art-blue: #1f35ff;
+  --art-red: #c8102e;
+  --beam: #fff0a3;
+  --btn-base: var(--color-ink);
+  --on-btn-base: #ffffff;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #10121f;
+  --text: #f4f1e6;
+  --contact: #0b1466;
+  --sky: #050824;
+  --thumb: #ffc72e;
+  --art-blue: #6476ff;
+  --art-red: #ff5468;
+  --btn-base: var(--color-sun);
+  --on-btn-base: var(--color-ink);
+}
+
+/* A block with its own day and night colours, set by lib/skin.ts */
+.skin {
+  --bg: var(--d-bg);
+  background: var(--bg);
+  color: var(--d-fg);
+}
+[data-theme="dark"] .skin {
+  --bg: var(--n-bg);
+  color: var(--n-fg);
+}
+.sunny {
+  background: var(--color-sun);
+  color: var(--color-ink);
+}
+[data-theme="dark"] .sunny {
+  background: #2e2200;
+  color: #ffd35c;
+}
+[data-theme="dark"] main img {
+  filter: brightness(0.82);
+}
+[data-theme="dark"] .day-only,
+:root:not([data-theme="dark"]) .night-only {
+  display: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -31,7 +81,7 @@
 
 body {
   background: var(--color-paper);
-  color: var(--color-ink);
+  color: var(--text);
   font: 500 clamp(17px, 1.4vw, 22px) / 1.45 var(--font-sans);
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
@@ -84,8 +134,8 @@ p {
   min-height: 54px;
   padding: 0 24px;
   font-weight: 750;
-  background: var(--btn, var(--color-ink));
-  color: var(--on-btn, #fff);
+  background: var(--btn, var(--btn-base));
+  color: var(--on-btn, var(--on-btn-base));
   cursor: pointer;
   transition: transform 0.12s var(--cut);
 }
@@ -132,6 +182,13 @@ p {
 }
 .art .cell:nth-child(3n) {
   fill: #a5d8ee;
+}
+[data-theme="dark"] .art .cell:not(.lit) {
+  fill: #17506e;
+  stroke: #0b2f42;
+}
+[data-theme="dark"] .art .cell:nth-child(3n):not(.lit) {
+  fill: #1f6486;
 }
 .art .cell.lit {
   fill: #ff4b1f;
@@ -220,6 +277,75 @@ p {
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation-duration: 0.2s;
+}
+
+/* Night signal: a searchlight swings in, then night spreads from its disc */
+.signal {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow: clip;
+  pointer-events: none;
+  background: rgb(5 8 36 / 0.72);
+  view-transition-name: signal;
+  animation: signal-dim 0.2s;
+}
+.signal-swing {
+  animation: signal-swing 0.42s var(--cut);
+}
+.signal-beam {
+  fill: var(--beam);
+  opacity: 0.38;
+}
+.signal-disc {
+  fill: var(--beam);
+}
+.signal-mark {
+  fill: var(--color-ink);
+}
+@keyframes signal-dim {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes signal-swing {
+  from {
+    transform: rotate(-38deg);
+  }
+}
+@keyframes night-spread {
+  from {
+    clip-path: circle(var(--sr) at var(--sx) var(--sy));
+  }
+  to {
+    clip-path: circle(var(--far) at var(--sx) var(--sy));
+  }
+}
+@keyframes signal-out {
+  to {
+    opacity: 0;
+  }
+}
+[data-signal]::view-transition-old(root),
+[data-signal]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+[data-signal="on"]::view-transition-new(root) {
+  animation: night-spread 0.65s cubic-bezier(0.6, 0, 0.2, 1) both;
+}
+[data-signal="off"]::view-transition-old(root) {
+  z-index: 1;
+  animation: night-spread 0.55s cubic-bezier(0.6, 0, 0.2, 1) reverse both;
+}
+[data-signal]::view-transition-group(signal) {
+  z-index: 2;
+}
+[data-signal]::view-transition-group(nav) {
+  z-index: 3;
+}
+[data-signal]::view-transition-old(signal) {
+  animation: signal-out 0.35s 0.2s both;
 }
 
 @media (prefers-reduced-motion: reduce) {
