@@ -1,12 +1,26 @@
 @import "tailwindcss";
 
+/*
+ * House rules
+ *   Corners  sharp everywhere, like cut paper
+ *   Shadows  none in the interface; only the paper atlas casts them
+ *   Colour   one project owns the whole screen
+ *   Type     one family, very wide and very big, or plain and readable
+ *   Motion   one curve: quick to start, firm to stop, nothing bounces
+ */
 @theme inline {
   --color-paper: #ffffff;
   --color-ink: #0e0e12;
-  --color-body: #4a4a55;
-  --color-rule: #d9d9e0;
   --color-cobalt: #1f35ff;
+  --color-sun: #ffc72e;
   --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --ease-cut: cubic-bezier(0.2, 0.9, 0.1, 1);
+}
+
+:root {
+  --cut: cubic-bezier(0.2, 0.9, 0.1, 1);
+  --x: clamp(18px, 2.8vw, 48px);
+  --nav: 56px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -18,73 +32,204 @@
 body {
   background: var(--color-paper);
   color: var(--color-ink);
-  font-family: var(--font-sans);
+  font: 500 clamp(17px, 1.4vw, 22px) / 1.45 var(--font-sans);
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
 
 ::selection {
-  background: var(--color-ink);
-  color: #fff;
+  background: var(--color-sun);
+  color: var(--color-ink);
 }
 
 :focus-visible {
-  outline: 3px solid currentColor;
-  outline-offset: 4px;
-  border-radius: 4px;
+  outline: 4px solid currentColor;
+  outline-offset: 3px;
 }
 
-/* Expanded heavy cut of Archivo, used for every headline */
-.display {
-  font-weight: 800;
-  font-stretch: 125%;
-  letter-spacing: -0.045em;
-  line-height: 0.92;
+p {
+  text-wrap: pretty;
 }
 
 .gutter {
-  padding-inline: clamp(20px, 4vw, 64px);
+  padding-inline: var(--x);
+}
+
+.display {
+  font-weight: 900;
+  font-stretch: 125%;
+  letter-spacing: -0.05em;
+  line-height: 0.86;
+  margin-left: -0.045em;
+  text-wrap: balance;
+}
+.huge {
+  font-size: clamp(46px, 10vw, 200px);
 }
 
 .link {
   text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 6px;
-  transition: text-underline-offset 0.2s;
+  text-decoration-thickness: 0.12em;
+  text-underline-offset: 0.22em;
 }
 .link:hover {
-  text-underline-offset: 2px;
+  text-decoration-thickness: 0.28em;
 }
 
-/* Hero letters rise out of a mask. Transform only, so text is never invisible to no-JS visitors for long */
-.kinetic-line {
+/* Buttons: flat blocks that answer a press at once */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: 54px;
+  padding: 0 24px;
+  font-weight: 750;
+  background: var(--btn, var(--color-ink));
+  color: var(--on-btn, #fff);
+  cursor: pointer;
+  transition: transform 0.12s var(--cut);
+}
+.btn:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 0.14em;
+  text-underline-offset: 0.2em;
+}
+.btn:active {
+  transform: translateY(3px);
+}
+
+/* Sections slide out from behind a straight cut. Only armed by script, below the fold */
+.cut {
+  transition:
+    clip-path 0.7s var(--cut),
+    transform 0.7s var(--cut);
+}
+.cut.waiting {
+  clip-path: inset(0 -5% 100% -5%);
+  transform: translateY(70px);
+}
+
+/* Project drawings */
+.art {
+  display: block;
+  overflow: visible;
+}
+.art text {
+  font-weight: 850;
+  font-stretch: 112%;
+}
+.art .ink {
+  stroke-dasharray: 1;
+  transition: stroke-dashoffset 1s var(--cut) var(--d);
+}
+.art.undrawn .ink {
+  stroke-dashoffset: 1.02;
+}
+.art .cell {
+  fill: #8ccbe6;
+  stroke: #bfe3f2;
+  stroke-width: 9;
+}
+.art .cell:nth-child(3n) {
+  fill: #a5d8ee;
+}
+.art .cell.lit {
+  fill: #ff4b1f;
+  stroke: #ff4b1f;
+  stroke-width: 3;
+}
+.art .cell:not(.lit) {
+  transition: fill 0.25s;
+}
+
+/* Poster: shared by the homepage and the top of every case study */
+.poster {
+  position: relative;
   display: flex;
+  flex-direction: column;
+  min-height: 100svh;
   overflow: clip;
-  overflow-clip-margin: 0.05em;
-  padding-block: 0.06em 0.16em;
-  margin-bottom: -0.16em;
+  padding: calc(var(--nav) + 18px) var(--x) 28px;
 }
-.kinetic-line > span {
-  display: inline-block;
-  white-space: pre;
+.poster-title {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(42px, 13vw, 96px);
 }
-@media (prefers-reduced-motion: no-preference) {
-  .kinetic-line > span {
-    animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
-    animation-delay: calc(var(--i) * 28ms);
-  }
+.poster-art {
+  flex: 1 1 260px;
+  min-height: 260px;
+  margin: 22px calc(var(--x) * -1) 22px;
 }
-@keyframes rise {
-  from {
-    transform: translateY(115%);
-  }
+.poster-art {
+  overflow: clip;
+  overflow-clip-margin: 40px;
 }
-
-/* Project posters stack over each other, only where a whole poster fits on screen */
-@media (min-width: 1024px) and (min-height: 700px) {
+.poster-art .art {
+  width: 100%;
+  height: 100%;
+  max-height: 52svh;
+}
+.poster-text {
+  position: relative;
+  z-index: 1;
+  max-width: 44ch;
+}
+@media (min-width: 900px) {
   .poster {
+    padding-top: calc(var(--nav) + 2vw);
+    padding-bottom: var(--x);
+    justify-content: space-between;
+    min-height: max(100svh, 640px);
+  }
+  .poster-title {
+    font-size: min(9.6vw, 19svh);
+  }
+  .poster-art {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 60%;
+    height: calc(
+      100% - var(--nav) - 3vw - min(9.6vw, 19svh) * var(--lines) * 0.86 - 2.5vw
+    );
+    margin: 0;
+    min-height: 0;
+  }
+  .poster-art .art {
+    max-height: none;
+  }
+  .poster-text {
+    width: 33%;
+  }
+}
+/* On the homepage each poster covers the last, where a whole one fits on screen */
+@media (min-width: 900px) and (min-height: 640px) {
+  .stack {
     position: sticky;
     top: 0;
     height: 100vh;
+  }
+}
+
+/* Page changes: the poster grows into its case study */
+::view-transition-group(.morph) {
+  animation-duration: 0.55s;
+  animation-timing-function: cubic-bezier(0.2, 0.9, 0.1, 1);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+    transition: none !important;
   }
 }

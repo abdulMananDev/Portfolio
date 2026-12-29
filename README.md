@@ -1,6 +1,6 @@
 # Portfolio
 
-Source for [malikmanan.com](https://www.malikmanan.com), built with Next.js, TypeScript, Tailwind CSS and Framer Motion.
+Source for [malikmanan.com](https://www.malikmanan.com), built with Next.js, TypeScript, Tailwind CSS and WebGL.
 
 ## Development
 
@@ -13,9 +13,18 @@ npm run build
 
 ## Where things live
 
-- `lib/case-studies.ts`: case study content. Screenshots go in `public/projects/<slug>/` as `screen-1.jpg` to `screen-3.jpg`; keep `showNo: true` until they exist.
-- `lib/projects.ts`: homepage project posters, their colours and links.
-- `components/PointField.tsx`: the WebGL point globe in the hero.
+- `lib/projects.ts`: the six projects, their colours, poster copy and links. Everything else reads from here.
+- `lib/art.ts`: the drawing for each project. `draw` makes it, `play` makes it react.
+- `lib/case-studies.ts`: case study content. New Fast Tea has its own page in `app/work/new-fast-tea`.
+- `components/atlas`: the opening screen. The landscape is worked out in a web worker and drawn with WebGL.
 - `components/Experience.tsx`: job history.
+- `components/About.tsx`: set `photo` and `notes` at the top to show them.
 - `lib/site.ts`: site URL and social links. `NEXT_PUBLIC_SITE_URL` overrides the URL.
+- `public/og/<slug>.png`: link previews, 1200 by 630. Each is a picture of the project's poster.
 - `public/resume/`: downloadable resume.
+
+The design rules (corners, shadows, colour, type, motion) are at the top of `app/globals.css`.
+
+## Adding a project
+
+Add it to `lib/projects.ts`, draw it in `lib/art.ts`, place its island in `components/atlas/islands.ts`, write it up in `lib/case-studies.ts`, and save its link preview.

@@ -1,32 +1,46 @@
 "use client";
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 
-interface RevealProps {
-  children: React.ReactNode;
-  delay?: number;
-  className?: string;
-  y?: number;
-}
-
+/** Slides its content out from a straight cut when it scrolls into view. */
 export default function Reveal({
   children,
-  delay = 0,
   className = "",
-  y = 24,
-}: RevealProps) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "0px 0px -60px 0px" });
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    // Content already on screen stays put, and without script nothing is ever hidden
+    if (!el || el.getBoundingClientRect().top < window.innerHeight) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    el.classList.add("waiting");
+    // Measured on the parent, because a clipped element never counts as visible
+    const seen = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting && e.boundingClientRect.top > 0) return;
+        el.classList.remove("waiting");
+        seen.disconnect();
+      },
+      { rootMargin: "0px 0px -8% 0px" },
+    );
+    const mark = document.createElement("i");
+    mark.setAttribute("aria-hidden", "true");
+    mark.style.cssText = "display:block;height:1px;margin-bottom:-1px";
+    el.before(mark);
+    seen.observe(mark);
+    return () => {
+      seen.disconnect();
+      mark.remove();
+      el.classList.remove("waiting");
+    };
+  }, []);
 
   return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1], delay }}
-      className={className}
-    >
+    <div ref={ref} className={`cut ${className}`}>
       {children}
-    </motion.div>
+    </div>
   );
 }

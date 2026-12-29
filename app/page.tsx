@@ -1,5 +1,5 @@
+import Atlas from "@/components/atlas/Atlas";
 import Nav from "@/components/Nav";
-import Hero from "@/components/Hero";
 import Statement from "@/components/Statement";
 import Work from "@/components/Work";
 import Skills from "@/components/Skills";
@@ -13,7 +13,7 @@ export default function Home() {
     <>
       <Nav />
       <main>
-        <Hero />
+        <Atlas />
         <Statement />
         <Work />
         <Skills />

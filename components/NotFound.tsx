@@ -2,7 +2,6 @@
 import { useSyncExternalStore } from "react";
 import Link from "next/link";
 import { projects } from "@/lib/projects";
-import KineticText from "./KineticText";
 import Nav from "./Nav";
 
 const noSubscribe = () => () => {};
@@ -18,28 +17,31 @@ export default function NotFound() {
   return (
     <>
       <Nav />
-      <main className="min-h-[100svh] bg-cobalt text-white gutter pt-32 pb-10 flex flex-col justify-between gap-16">
-        <h1 className="display text-[clamp(56px,14vw,270px)]">
-          <KineticText lines={["Dead link"]} />
+      <main className="min-h-[100svh] bg-sun text-ink gutter pt-24 pb-10 flex flex-col justify-between gap-14 overflow-clip">
+        <h1 className="display text-[clamp(72px,21vw,430px)]">
+          Dead <span className="block">link</span>
         </h1>
-        <div className="grid lg:grid-cols-2 gap-10 text-xl md:text-2xl leading-snug">
-          <p className="max-w-[34ch] break-words">
-            There&apos;s nothing at {pathname || "this address"}. It moved, or
-            it never shipped.{" "}
-            <Link href="/" className="link font-semibold">
+        <div className="grid lg:grid-cols-[33vw_minmax(0,1fr)] gap-10 lg:gap-0">
+          <div>
+            <p className="max-w-[30ch] break-words">
+              There&apos;s nothing at {pathname || "this address"}. It moved, or
+              it never shipped.
+            </p>
+            <Link href="/" className="btn mt-6">
               Go home
             </Link>
-          </p>
-          <ul className="space-y-3 font-semibold">
-            {projects
-              .filter((p) => p.caseStudy)
-              .map((p) => (
-                <li key={p.slug}>
-                  <Link href={`/work/${p.slug}`} className="link">
-                    {p.title}
-                  </Link>
-                </li>
-              ))}
+          </div>
+          <ul className="flex flex-wrap gap-x-8 gap-y-1 font-extrabold text-[clamp(20px,2.4vw,42px)] leading-tight tracking-[-0.02em]">
+            {projects.map((p) => (
+              <li key={p.slug}>
+                <Link
+                  href={`/work/${p.slug}`}
+                  className="link inline-block py-1"
+                >
+                  {p.title}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
       </main>

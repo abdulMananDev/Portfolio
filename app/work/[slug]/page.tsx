@@ -1,194 +1,130 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { caseStudies, getCaseStudy } from "@/lib/case-studies";
-import { getProject, nextProject } from "@/lib/projects";
+import { getProject } from "@/lib/projects";
+import { workMetadata } from "@/lib/site";
 import Footer from "@/components/Footer";
 import Nav from "@/components/Nav";
+import NextPoster from "@/components/NextPoster";
+import Poster from "@/components/Poster";
 import Reveal from "@/components/Reveal";
 
-export async function generateStaticParams() {
+export const dynamicParams = false;
+
+type Props = { params: Promise<{ slug: string }> };
+
+export function generateStaticParams() {
   return caseStudies.map((cs) => ({ slug: cs.slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const study = getCaseStudy(slug);
-  if (!study) return {};
-  return {
-    title: `${study.title} — Abdul Manan Malik`,
-    description: study.summary,
-    alternates: {
-      canonical: `/work/${study.slug}`,
-    },
-    openGraph: {
-      title: `${study.title} — Abdul Manan Malik`,
-      description: study.summary,
-      url: `/work/${study.slug}`,
-      type: "article",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: `${study.title} — Abdul Manan Malik`,
-      description: study.summary,
-    },
-  };
+  const project = getProject(slug);
+  if (!study || !project) return {};
+  return workMetadata(slug, project.title, study.summary);
 }
 
-export default async function CaseStudyPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function CaseStudyPage({ params }: Props) {
   const { slug } = await params;
   const study = getCaseStudy(slug);
+  const project = getProject(slug);
+  if (!study || !project) notFound();
 
-  if (!study) notFound();
-
-  const project = getProject(slug)!;
-  const next = nextProject(slug);
+  const ground = { background: project.bg, color: project.fg };
+  const accent = { background: project.accent, color: project.onAccent };
+  const deep = { background: project.deep, color: project.onDeep };
 
   return (
     <>
       <Nav />
       <main>
-        <header
-          style={{ background: project.bg, color: project.fg }}
-          className="gutter pt-36 md:pt-48 pb-12 md:pb-16"
+        <Poster project={project} as="h1" summary={study.summary} />
+
+        {/* Calm: what it is */}
+        <section
+          style={deep}
+          className="gutter min-h-[86svh] grid items-center py-28"
         >
-          <h1 className="display text-[clamp(38px,9vw,168px)] text-balance mb-12 md:mb-20">
-            {study.title}
-          </h1>
-          <div className="grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] gap-8 lg:gap-20 items-end">
-            <p className="text-2xl md:text-[32px] font-medium leading-[1.25] tracking-tight max-w-[36ch]">
-              {study.summary}
-            </p>
-            <div className="text-lg leading-relaxed space-y-2">
-              <p className="font-semibold break-words">{study.meta}</p>
-              <p>{study.tags.join(", ")}</p>
-            </div>
-          </div>
-        </header>
-
-        <div className="gutter py-20 md:py-32 space-y-20 md:space-y-32">
-          <Section title="Overview">
+          <div className="md:ml-[33vw] max-w-[27em] text-[clamp(20px,2.1vw,36px)] leading-[1.32]">
+            <h2 className="sr-only">Overview</h2>
             <p>{study.overview}</p>
-          </Section>
+            <p className="mt-8 text-[0.72em]">
+              Built with {project.tech.slice(0, -1).join(", ")} and{" "}
+              {project.tech.at(-1)}.
+            </p>
+          </div>
+        </section>
 
-          {!study.showNo && (
-            <Reveal className="grid md:grid-cols-2 gap-4 md:gap-6">
-              <Shot slug={study.slug} n={1} title={study.title} />
-              <Shot slug={study.slug} n={2} title={study.title} />
-            </Reveal>
-          )}
+        {/* Loud: what was wrong */}
+        <section
+          style={accent}
+          className="gutter pt-24 md:pt-36 pb-24 md:pb-40"
+        >
+          <Reveal>
+            <h2 className="display huge">{study.problemTitle}</h2>
+          </Reveal>
+          <p className="mt-12 md:mt-24 md:ml-[50vw] max-w-[42ch]">
+            {study.problem}
+          </p>
+        </section>
 
-          <Section title="The problem">
-            <p>{study.problem}</p>
-          </Section>
+        {study.shot && (
+          <div style={ground} className="overflow-clip pt-20 md:pt-32">
+            <Image
+              src={study.shot.src}
+              alt={study.shot.alt}
+              width={study.shot.width}
+              height={study.shot.height}
+              sizes="(max-width: 900px) 120vw, 88vw"
+              className="block max-w-none h-auto w-[120vw] md:w-[88vw] ml-[14vw]"
+            />
+          </div>
+        )}
 
-          <Section title="What I built">
-            <div className="space-y-10">
-              {study.builtBlocks.map((block, i) => (
-                <div key={i} className="space-y-4">
-                  {block.heading && (
-                    <h3 className="text-2xl font-bold tracking-tight text-ink">
-                      {block.heading}
-                    </h3>
-                  )}
+        {/* Calm: how it was solved */}
+        <section style={ground} className="gutter py-24 md:py-44">
+          <Reveal>
+            <h2 className="display huge">What I built</h2>
+          </Reveal>
+          <div className="mt-14 md:mt-28 grid gap-14 md:gap-20">
+            {study.builtBlocks.map((block, i) => (
+              <div
+                key={i}
+                className="grid md:grid-cols-[33vw_minmax(0,1fr)] gap-4 md:gap-0"
+              >
+                <h3 className="md:pr-12 text-[clamp(24px,2.4vw,42px)] font-extrabold leading-[1.05] tracking-[-0.03em] text-balance">
+                  {block.heading ?? "The work"}
+                </h3>
+                <div className="grid gap-5 max-w-[52ch]">
                   {block.paragraph && <p>{block.paragraph}</p>}
                   {block.bullets && (
-                    <ul className="border-b border-rule">
-                      {block.bullets.map((bullet) => (
-                        <li key={bullet} className="border-t border-rule py-4">
-                          {bullet}
-                        </li>
+                    <ul className="grid gap-5">
+                      {block.bullets.map((b) => (
+                        <li key={b}>{b}</li>
                       ))}
                     </ul>
                   )}
                 </div>
-              ))}
-            </div>
-          </Section>
+              </div>
+            ))}
+          </div>
+        </section>
 
-          {!study.showNo && (
-            <Reveal>
-              <Shot slug={study.slug} n={3} title={study.title} wide />
-            </Reveal>
-          )}
+        {/* Loud: how it ended */}
+        <section style={deep} className="gutter pt-24 md:pt-36 pb-24 md:pb-40">
+          <Reveal>
+            <h2 className="display huge">{study.outcomeTitle}</h2>
+          </Reveal>
+          <p className="mt-12 md:mt-24 md:ml-[50vw] max-w-[42ch]">
+            {study.outcome}
+          </p>
+        </section>
 
-          <Section title="Outcome">
-            <p className="text-2xl md:text-[32px] font-medium leading-[1.3] tracking-tight text-ink">
-              {study.outcome}
-            </p>
-          </Section>
-        </div>
-
-        <Link
-          href={`/work/${next.slug}`}
-          style={{ background: next.bg, color: next.fg }}
-          className="group block gutter py-20 md:py-32"
-        >
-          <span className="block text-xl font-medium mb-4">Next project</span>
-          <span className="display flex items-center justify-between gap-6 text-[clamp(38px,8vw,148px)]">
-            {next.title}
-            <ArrowRight className="shrink-0 w-[0.8em] h-[0.8em] transition-transform duration-500 group-hover:translate-x-4" />
-          </span>
-        </Link>
+        <NextPoster after={slug} />
       </main>
       <Footer />
     </>
-  );
-}
-
-function Section({
-  title,
-  children,
-}: {
-  title: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <Reveal>
-      <section className="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-6 lg:gap-20">
-        <h2 className="text-3xl md:text-5xl font-extrabold tracking-[-0.03em] leading-none">
-          {title}
-        </h2>
-        <div className="text-lg md:text-xl leading-relaxed text-body max-w-[64ch]">
-          {children}
-        </div>
-      </section>
-    </Reveal>
-  );
-}
-
-function Shot({
-  slug,
-  n,
-  title,
-  wide,
-}: {
-  slug: string;
-  n: number;
-  title: string;
-  wide?: boolean;
-}) {
-  return (
-    <div
-      className={`relative rounded-2xl overflow-hidden border border-rule ${wide ? "aspect-[27/10]" : "aspect-video"}`}
-    >
-      <Image
-        src={`/projects/${slug}/screen-${n}.jpg`}
-        alt={`${title}, screenshot ${n}`}
-        fill
-        className="object-cover"
-        sizes={wide ? "100vw" : "(max-width: 768px) 100vw, 50vw"}
-      />
-    </div>
   );
 }

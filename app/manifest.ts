@@ -2,9 +2,9 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Abdul Manan Malik — Senior Front-End Developer",
+    name: "Abdul Manan Malik, Senior Front-End Developer",
     short_name: "Abdul Manan Malik",
-    theme_color: "#1F35FF",
+    theme_color: "#0e0e12",
     background_color: "#ffffff",
     display: "standalone",
     icons: [

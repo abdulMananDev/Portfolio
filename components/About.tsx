@@ -1,5 +1,14 @@
+import Image, { type StaticImageData } from "next/image";
 import Reveal from "./Reveal";
 import { SOCIAL_LINKS } from "@/lib/site";
+
+/**
+ * Still to come from Manan. Both stay hidden until they are filled in:
+ *   photo  import it from "@/public/manan.jpg" and assign it here
+ *   notes  two or three true things that are not on the resume
+ */
+const photo = null as StaticImageData | null;
+const notes: string[] = [];
 
 const meta = [
   { label: "Location", value: "Delhi, India, remote-ready" },
@@ -25,46 +34,34 @@ const meta = [
 
 export default function About() {
   return (
-    <section id="about" className="scroll-mt-32 gutter pb-28 md:pb-44">
+    <section
+      id="about"
+      className="bg-ink text-white gutter py-28 md:py-44 overflow-clip"
+    >
       <Reveal>
-        <h2 className="display text-[clamp(40px,7vw,112px)] mb-14 md:mb-24">
-          Based in Delhi, built for remote
-        </h2>
+        <h2 className="display huge">Based in Delhi, built for remote</h2>
       </Reveal>
-      <div className="grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] gap-16 lg:gap-20">
-        <Reveal className="space-y-6 text-xl md:text-2xl leading-relaxed max-w-[56ch]">
-          <p>
-            I&apos;m a senior front-end developer with 5+ years of experience
-            turning complex requirements into clean, fast and maintainable web
-            applications.
-          </p>
-          <p>
-            My niche is where data visualization meets performance engineering.
-            I&apos;ve built government dashboards for Indonesia, multilingual
-            SaaS platforms for international markets, and component libraries
-            used by teams of 10+.
-          </p>
-          <p>
-            I work best in collaborative, remote-first teams where shipping fast
-            and iterating faster is the norm.
-          </p>
-        </Reveal>
-        <dl className="text-lg">
+      {photo && (
+        <Image
+          src={photo}
+          alt="Abdul Manan Malik"
+          sizes="(max-width: 900px) 100vw, 66vw"
+          className="mt-16 md:mt-28 md:ml-[33vw] w-screen max-w-none h-auto"
+        />
+      )}
+      <div className="mt-14 md:mt-28 grid lg:grid-cols-[33vw_minmax(0,1fr)] gap-14 lg:gap-0">
+        <dl className="lg:pr-10 grid gap-4 content-start text-base">
           {meta.map((item) => (
-            <Reveal
-              key={item.label}
-              y={12}
-              className="border-t border-rule py-4 grid grid-cols-[110px_minmax(0,1fr)] gap-4"
-            >
-              <dt className="text-body">{item.label}</dt>
-              <dd className="font-medium break-words">
+            <div key={item.label}>
+              <dt className="font-extrabold">{item.label}</dt>
+              <dd className="break-words">
                 {item.href ? (
                   <a
                     href={item.href}
                     {...(item.href.startsWith("http")
                       ? { target: "_blank", rel: "noopener noreferrer" }
                       : {})}
-                    className="link"
+                    className="link inline-block py-1"
                   >
                     {item.value}
                   </a>
@@ -72,9 +69,29 @@ export default function About() {
                   item.value
                 )}
               </dd>
-            </Reveal>
+            </div>
           ))}
         </dl>
+        <div className="grid gap-7 max-w-[30em] text-[clamp(20px,2vw,34px)] leading-[1.3]">
+          <p>
+            I take complicated requirements and turn them into web apps that are
+            clean, fast and easy to maintain. I&apos;ve done it for more than
+            five years.
+          </p>
+          <p>
+            I&apos;m at my best where data visualization meets performance.
+            I&apos;ve built government dashboards for Indonesia, multilingual
+            products for international markets, and component libraries used by
+            teams of 10 or more.
+          </p>
+          <p>
+            I like small, remote-first teams that ship early and improve
+            quickly.
+          </p>
+          {notes.map((n) => (
+            <p key={n}>{n}</p>
+          ))}
+        </div>
       </div>
     </section>
   );

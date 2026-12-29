@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
 
 const links = [
   { href: "/#work", label: "Work" },
@@ -9,6 +8,8 @@ const links = [
   { href: "/#experience", label: "Experience" },
   { href: "/#about", label: "About" },
 ];
+const item =
+  "h-14 px-4 inline-flex items-center font-bold hover:bg-white hover:text-ink focus-visible:-outline-offset-4";
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
@@ -26,32 +27,25 @@ export default function Nav() {
   }, [open]);
 
   return (
-    <header className="fixed z-50 top-4 inset-x-[clamp(12px,3vw,48px)] flex justify-end md:justify-center pointer-events-none">
-      <nav
-        aria-label="Main"
-        className="pointer-events-auto bg-ink text-white rounded-[28px] ring-1 ring-white/20 p-1.5 max-md:data-[open=true]:w-full"
-        data-open={open}
-      >
-        <div className="flex items-center justify-between gap-1">
-          <Link
-            href="/"
-            className="h-11 px-5 inline-flex items-center font-bold rounded-full"
-          >
-            Manan<span className="sr-only">, home</span>
+    <header
+      className="fixed z-50 top-0 right-0 max-md:data-[open=true]:left-0 text-base"
+      data-open={open}
+      style={{ viewTransitionName: "nav" }}
+    >
+      <nav aria-label="Main" className="bg-ink text-white">
+        <div className="flex items-center justify-between">
+          <Link href="/" className={`${item} px-5`}>
+            Abdul Manan Malik<span className="sr-only">, home</span>
           </Link>
-          <div className="hidden md:flex items-center">
+          <div className="hidden md:flex">
             {links.map((l) => (
-              <Link
-                key={l.href}
-                href={l.href}
-                className="h-11 px-4 inline-flex items-center rounded-full font-medium hover:bg-white/15 transition-colors"
-              >
+              <Link key={l.href} href={l.href} className={item}>
                 {l.label}
               </Link>
             ))}
             <Link
               href="/#contact"
-              className="ml-1 h-11 px-5 inline-flex items-center rounded-full bg-white text-ink font-semibold hover:bg-cobalt hover:text-white transition-colors"
+              className={`${item} px-6 bg-sun text-ink focus-visible:outline-ink`}
             >
               Hire me
             </Link>
@@ -59,26 +53,25 @@ export default function Nav() {
           <button
             ref={toggle}
             type="button"
-            className="md:hidden grid place-items-center w-11 h-11 rounded-full"
+            className="md:hidden h-14 px-5 font-bold bg-sun text-ink focus-visible:-outline-offset-4"
             onClick={() => setOpen(!open)}
-            aria-label="Toggle menu"
             aria-expanded={open}
             aria-controls="mobile-menu"
           >
-            {open ? <X size={20} /> : <Menu size={20} />}
+            {open ? "Close" : "Menu"}
           </button>
         </div>
         {open && (
           <div
             id="mobile-menu"
-            className="md:hidden px-5 pt-4 pb-5 flex flex-col"
+            className="md:hidden h-[calc(100svh-56px)] px-5 pt-6 flex flex-col gap-1"
           >
             {[...links, { href: "/#contact", label: "Hire me" }].map((l) => (
               <Link
                 key={l.href}
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className="py-2 text-4xl font-bold tracking-tight"
+                className="display text-[13vw] py-2 focus-visible:-outline-offset-4"
               >
                 {l.label}
               </Link>

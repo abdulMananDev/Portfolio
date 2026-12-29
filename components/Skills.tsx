@@ -71,23 +71,16 @@ const categories = [
 
 export default function Skills() {
   return (
-    <section id="skills" className="bg-ink text-white gutter py-28 md:py-44">
+    <section id="skills" className="relative bg-paper gutter py-28 md:py-48">
       <Reveal>
-        <h2 className="display text-[clamp(40px,7vw,112px)] mb-14 md:mb-24">
-          What I work with
-        </h2>
+        <h2 className="display huge">What I work with</h2>
       </Reveal>
-      <dl>
+      <dl className="mt-14 md:mt-28 md:ml-[33vw] grid gap-8 md:gap-11">
         {categories.map((cat) => (
-          <Reveal
-            key={cat.label}
-            className="border-t border-white/25 py-6 md:py-8 grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-2 lg:gap-20 items-baseline"
-          >
-            <dt className="text-lg text-white/70">{cat.label}</dt>
-            <dd className="text-2xl md:text-[32px] font-medium leading-[1.25] tracking-tight">
-              {cat.tags.join(", ")}
-            </dd>
-          </Reveal>
+          <div key={cat.label}>
+            <dt className="font-extrabold text-[1.25em]">{cat.label}</dt>
+            <dd className="mt-1 max-w-[46ch]">{cat.tags.join(", ")}</dd>
+          </div>
         ))}
       </dl>
     </section>
