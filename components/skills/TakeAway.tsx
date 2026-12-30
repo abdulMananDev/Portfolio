@@ -11,7 +11,11 @@ import css from "./skills.module.css";
 export default function TakeAway({ heading }: { heading: React.ReactNode }) {
   const [off, setOff] = useState<Set<SkillId>>(new Set());
   const [last, setLast] = useState(skills[0]);
-  const gone = off.has(last.id);
+  // An empty page hides whatever else is missing, so the note explains that first
+  const said = off.has("react") ? skills[0] : last;
+  // The section wears the newest missing skill, and goes blue when all are back
+  const newest = [...off].at(-1);
+  const worn = skills.find((s) => s.id === newest) ?? skills[0];
 
   const flip = (id: SkillId) => {
     const next = new Set(off);
@@ -24,7 +28,7 @@ export default function TakeAway({ heading }: { heading: React.ReactNode }) {
     <section
       id="skills"
       className={`skin gutter py-28 md:py-40 overflow-clip ${css.section}`}
-      style={skin(last.day, last.night)}
+      style={skin(worn.day, worn.night)}
     >
       {heading}
       <div data-needs-script className={css.play}>
@@ -51,15 +55,15 @@ export default function TakeAway({ heading }: { heading: React.ReactNode }) {
             <p className="punch" aria-live="polite">
               {off.size === skills.length
                 ? "All seven are gone. Switch one back on."
-                : gone
-                  ? last.off
-                  : last.on}
+                : off.has(said.id)
+                  ? said.off
+                  : said.on}
             </p>
             <p>
-              {last.seen.length > 0 && (
+              {said.seen.length > 0 && (
                 <>
                   See it in{" "}
-                  {last.seen.map((slug, i) => (
+                  {said.seen.map((slug, i) => (
                     <span key={slug}>
                       {i > 0 && " and "}
                       <Link href={`/work/${slug}`} className="link">
@@ -75,7 +79,10 @@ export default function TakeAway({ heading }: { heading: React.ReactNode }) {
                 <button
                   type="button"
                   className={`link ${css.reset}`}
-                  onClick={() => setOff(new Set())}
+                  onClick={() => {
+                    setOff(new Set());
+                    setLast(skills[0]);
+                  }}
                 >
                   Put everything back
                 </button>
@@ -86,8 +93,8 @@ export default function TakeAway({ heading }: { heading: React.ReactNode }) {
       </div>
       <dl className={css.cards}>
         {[...skills, daily].map((s) => {
-          // The section wears the picked skill's colours, so its card swaps them
-          const flipped = s.id === last.id;
+          // The section wears one skill's colours, so its card swaps them
+          const flipped = s.id === worn.id;
           const pair = (p: readonly [string, string]) =>
             flipped ? ([p[1], p[0]] as const) : p;
           return (
