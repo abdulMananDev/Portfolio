@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import { skin } from "@/lib/skin";
 import { clock, compare, FROM, TO } from "../hours/time";
 import { useMinute } from "../hours/useMinute";
+import Kite from "./Kite";
 import Skyline from "./Skyline";
 import css from "./footer.module.css";
 
@@ -45,18 +46,7 @@ export default function DelhiNow() {
     >
       {dark && <div className={css.stars} aria-hidden />}
       <div className={css.orb} aria-hidden />
-      {!dark && (
-        <svg viewBox="0 0 200 200" className={css.kite} aria-hidden>
-          <path d="M60 4L108 60L60 128L12 60Z" fill="#c8102e" />
-          <path d="M60 4L108 60H12Z" fill="#ffc72e" />
-          <path
-            d="M60 128L78 160L66 176L92 200"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="3"
-          />
-        </svg>
-      )}
+      {!dark && <Kite className={css.kite} />}
       <div className={`gutter ${css.words}`}>
         <p className="display">
           {minute ? (
