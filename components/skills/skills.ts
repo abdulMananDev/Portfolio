@@ -1,0 +1,110 @@
+export type SkillId =
+  "react" | "design" | "data" | "speed" | "access" | "testing" | "live";
+
+type Pair = readonly [background: string, text: string];
+
+export type Skill = {
+  id: SkillId;
+  name: string;
+  /** Straight from the resume in public/resume. Add nothing that is not there. */
+  tools: string[];
+  /** What it does, and what the screen loses without it */
+  on: string;
+  off: string;
+  /** Case studies that show it */
+  seen: string[];
+  day: Pair;
+  night: Pair;
+};
+
+const INK = "#0e0e12";
+
+export const skills: Skill[] = [
+  {
+    id: "react",
+    name: "React and Next.js",
+    tools: [
+      "React",
+      "Next.js (SSR)",
+      "TypeScript",
+      "JavaScript (ES6+)",
+      "Redux Toolkit",
+      "RTK Query",
+      "Context API",
+    ],
+    on: "Makes the screen answer. Press Online or Shop and the numbers follow.",
+    off: "Press Online or Shop. Nothing happens.",
+    seen: ["leadvector", "indonesia-dashboard"],
+    day: ["#1f35ff", "#ffffff"],
+    night: ["#0b1466", "#ffffff"],
+  },
+  {
+    id: "design",
+    name: "CSS and design",
+    tools: [
+      "HTML5",
+      "CSS3",
+      "Material UI",
+      "Ant Design",
+      "Atomic Design",
+      "Responsive Design",
+    ],
+    on: "Shows people where to look first.",
+    off: "It still works. Nobody wants to use it.",
+    seen: ["new-fast-tea", "leadvector"],
+    day: ["#f7b6cf", INK],
+    night: ["#4a1230", "#ffd3e4"],
+  },
+  {
+    id: "data",
+    name: "Charts and maps",
+    tools: ["D3.js", "Leaflet.js", "Recharts", "Chart.js", "react-simple-maps"],
+    on: "You can see the weekend is busiest without reading a number.",
+    off: "The same orders, as numbers. Which day was busiest?",
+    seen: ["indonesia-dashboard", "territory-intelligence"],
+    day: ["#bfe3f2", INK],
+    night: ["#0b2f42", "#d3eefa"],
+  },
+  {
+    id: "speed",
+    name: "Speed",
+    tools: ["Web Workers", "Code Splitting", "Lazy Loading", "Core Web Vitals"],
+    on: "Everything is there when you arrive.",
+    off: "Everything arrives late and pushes the rest around. Press Online and wait again.",
+    seen: ["territory-intelligence"],
+    day: ["#ff4b1f", INK],
+    night: ["#3a1206", "#ffc4ae"],
+  },
+  {
+    id: "access",
+    name: "Accessibility",
+    tools: ["WCAG", "axe-core"],
+    on: "Everyone can read it, and it works from the keyboard.",
+    off: "The words fade and the keyboard outline is gone. Many people are now locked out.",
+    seen: ["indonesia-dashboard"],
+    day: ["#0d4a35", "#ffe3a3"],
+    night: ["#06281c", "#ffe3a3"],
+  },
+  {
+    id: "testing",
+    name: "Testing",
+    tools: ["Jest", "React Testing Library", "Playwright"],
+    on: "Mistakes are caught before your customers see them.",
+    off: "The total is broken and Wednesday came twice. A customer finds it first.",
+    seen: [],
+    day: ["#c8102e", "#ffffff"],
+    night: ["#5c0514", "#ffffff"],
+  },
+  {
+    id: "live",
+    name: "Live data",
+    tools: ["WebRTC", "REST APIs", "Membrane"],
+    on: "New orders show up as they come in.",
+    off: "The screen is stuck on yesterday.",
+    seen: ["upliftarray", "leadvector"],
+    day: [INK, "#ffffff"],
+    night: ["#050507", "#ffffff"],
+  },
+];
+
+export const alsoUsed = ["Git", "GitHub", "Jira", "Agile/Scrum"];

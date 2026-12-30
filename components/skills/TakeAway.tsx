@@ -1,0 +1,97 @@
+"use client";
+import Link from "next/link";
+import { useState } from "react";
+import { getProject } from "@/lib/projects";
+import { skin } from "@/lib/skin";
+import Screen from "./Screen";
+import { alsoUsed, type SkillId, skills } from "./skills";
+import css from "./skills.module.css";
+
+export default function TakeAway({ heading }: { heading: React.ReactNode }) {
+  const [off, setOff] = useState<Set<SkillId>>(new Set());
+  const [last, setLast] = useState(skills[0]);
+  const gone = off.has(last.id);
+
+  const flip = (id: SkillId) => {
+    const next = new Set(off);
+    if (!next.delete(id)) next.add(id);
+    setOff(next);
+    setLast(skills.find((s) => s.id === id)!);
+  };
+
+  return (
+    <section
+      id="skills"
+      className={`skin gutter py-28 md:py-40 overflow-clip ${css.section}`}
+      style={skin(last.day, last.night)}
+    >
+      {heading}
+      <div data-needs-script className={css.play}>
+        <div className={css.switches} role="group" aria-label="Skills">
+          {skills.map((s) => (
+            <button
+              key={s.id}
+              type="button"
+              role="switch"
+              aria-checked={!off.has(s.id)}
+              onClick={() => flip(s.id)}
+            >
+              <span>{s.name}</span>
+              <i aria-hidden />
+            </button>
+          ))}
+        </div>
+        <div>
+          <Screen off={off} />
+          <div className={css.note}>
+            <p className="punch" aria-live="polite">
+              {off.size === skills.length
+                ? "All seven are gone. Switch one back on."
+                : gone
+                  ? last.off
+                  : last.on}
+            </p>
+            <p>
+              {last.seen.length > 0 && (
+                <>
+                  See it in{" "}
+                  {last.seen.map((slug, i) => (
+                    <span key={slug}>
+                      {i > 0 && " and "}
+                      <Link href={`/work/${slug}`} className="link">
+                        {getProject(slug)!.title}
+                      </Link>
+                    </span>
+                  ))}
+                  .{" "}
+                </>
+              )}
+              The orders are made up.
+              {off.size > 0 && (
+                <button
+                  type="button"
+                  className={`link ${css.reset}`}
+                  onClick={() => setOff(new Set())}
+                >
+                  Put everything back
+                </button>
+              )}
+            </p>
+          </div>
+        </div>
+      </div>
+      <dl className={css.tools}>
+        {skills.map((s) => (
+          <div key={s.id}>
+            <dt>{s.name}</dt>
+            <dd>{s.tools.join(", ")}</dd>
+          </div>
+        ))}
+        <div>
+          <dt>Every day</dt>
+          <dd>{alsoUsed.join(", ")}</dd>
+        </div>
+      </dl>
+    </section>
+  );
+}
