@@ -18,7 +18,8 @@ const facts = [
   { big: "8.4", small: "GPA, B.Tech in Computer Science" },
   {
     big: "Q1 2022",
-    small: "Best Front-End Developer award, recognized by clients and auditors",
+    small:
+      "Best Front-End Developer at Alagzoo Softwares, recognized by clients and auditors",
   },
 ];
 
