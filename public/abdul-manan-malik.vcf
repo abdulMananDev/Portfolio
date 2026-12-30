@@ -1,0 +1,12 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Malik;Abdul Manan;;;
+FN:Abdul Manan Malik
+TITLE:Senior Front-End Developer
+EMAIL;TYPE=INTERNET:malikmanan97@gmail.com
+URL:https://www.malikmanan.com
+X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/in/abdul-manan-malik-81163b1b2/
+X-SOCIALPROFILE;TYPE=github:https://github.com/abdulMananDev
+ADR;TYPE=WORK:;;;Delhi;;;India
+NOTE:Works remotely\, any time from 7am to 11pm in Delhi (UTC+5:30).
+END:VCARD

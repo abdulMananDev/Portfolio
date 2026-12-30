@@ -1,0 +1,235 @@
+.contact {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: var(--contact);
+  color: #ffffff;
+  --sea-0: color-mix(in oklab, var(--contact), #ffffff 7%);
+  --sea-1: color-mix(in oklab, var(--contact), #000000 10%);
+  --sea-2: color-mix(in oklab, var(--contact), #000000 22%);
+  --sea-3: color-mix(in oklab, var(--contact), #000000 34%);
+}
+
+.sea {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.sea svg {
+  position: absolute;
+  left: var(--px);
+  top: var(--py);
+  width: calc(var(--size) * 1vw + 120px);
+  translate: -50% -50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .sea svg {
+      animation: drift linear both;
+      animation-timeline: view();
+    }
+  }
+}
+@keyframes drift {
+  from {
+    transform: translateY(var(--drift));
+  }
+  to {
+    transform: translateY(calc(var(--drift) * -1));
+  }
+}
+
+.table {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24vw;
+  gap: 44px 6vw;
+  margin-top: clamp(40px, 5vw, 100px);
+  /* The last card hangs lower, by a share of its width */
+  padding-bottom: calc(9vw + 56px);
+}
+.table > .deck {
+  grid-row: 1 / 3;
+}
+
+/* A hand of cards, fanned out from the bottom left corner */
+.deck {
+  position: relative;
+  aspect-ratio: 1.68;
+  perspective: 1600px;
+}
+.slot {
+  position: absolute;
+  inset: 0;
+  z-index: var(--top);
+  transform: rotate(calc(var(--rank) * 1.6deg));
+  transform-origin: 0 100%;
+  transition: transform 0.55s var(--cut);
+}
+.slot:not([data-front]) {
+  cursor: pointer;
+}
+.slot:not([data-front]):hover {
+  translate: 0 -14px;
+}
+.card {
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 36%;
+  overflow: clip;
+  transition: transform 0.18s ease-out;
+}
+.slot:not([data-front]) .card {
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .slot[data-front] .card {
+    transform: rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg));
+  }
+  /* Pulled up out of the hand, then laid on top of it */
+  .slot[data-front][data-pulled] {
+    animation: pull 0.75s var(--cut);
+  }
+}
+@keyframes pull {
+  0% {
+    z-index: var(--from);
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
+  }
+  45% {
+    z-index: var(--from);
+    translate: 0 -58%;
+  }
+  45.01% {
+    z-index: 9;
+    translate: 0 -58%;
+    animation-timing-function: var(--cut);
+  }
+  100% {
+    z-index: 9;
+    translate: 0 0;
+  }
+}
+
+.words {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  padding: clamp(22px, 2.8vw, 56px);
+}
+.name {
+  font-size: clamp(38px, 4.7vw, 100px);
+}
+.role {
+  margin-top: 0.8em;
+  font-weight: 800;
+}
+.email {
+  display: inline-block;
+  padding-block: 4px;
+  font-size: clamp(min(20px, 5.2vw), 2vw, 42px);
+  font-weight: 850;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 22px;
+  margin-top: 14px;
+}
+.social {
+  padding-block: 10px;
+  font-weight: 800;
+}
+.place {
+  margin-top: 12px;
+}
+.picture {
+  position: relative;
+}
+.picture svg {
+  position: absolute;
+  inset: 8% 8% 8% 0;
+  width: 92%;
+  height: 84%;
+}
+
+.side {
+  align-self: start;
+}
+.actions {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  margin-top: 28px;
+}
+.picker {
+  align-self: end;
+}
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-block: 12px 14px;
+}
+/* Tiny cards: the project's colour with a mark in its accent */
+.swatches button {
+  width: calc((100% - 50px) / 6);
+  max-width: 62px;
+  height: 44px;
+  cursor: pointer;
+  background: linear-gradient(currentColor 0 0) right 7px bottom 7px / 13px 13px
+    no-repeat var(--bg);
+}
+.swatches button[aria-pressed="true"] {
+  outline: 4px solid #ffffff;
+  outline-offset: 0;
+}
+.swatches button:focus-visible {
+  outline: 4px solid #ffc72e;
+  outline-offset: 4px;
+}
+
+@media (max-width: 899px) {
+  .table {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    margin-top: 104px;
+    padding-bottom: 80px;
+  }
+  .table > .deck {
+    grid-row: auto;
+  }
+  /* Upright, with the other cards peeking out above */
+  .deck {
+    aspect-ratio: auto;
+    height: 560px;
+    max-width: 480px;
+  }
+  .slot {
+    transform: translateY(calc(var(--rank) * -14px))
+      scale(calc(1 - var(--rank) * 0.035));
+    transform-origin: 50% 0;
+  }
+  .card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  .row {
+    column-gap: 16px;
+  }
+  .row :global(.btn) {
+    padding-inline: 16px;
+  }
+  .picture {
+    order: -1;
+  }
+  .picture svg {
+    inset: 22px 22px 0;
+    width: calc(100% - 44px);
+    height: calc(100% - 22px);
+  }
+}
