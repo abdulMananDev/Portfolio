@@ -1,6 +1,7 @@
+import type { CSSProperties } from "react";
 import Image, { type StaticImageData } from "next/image";
 import Reveal from "./Reveal";
-import { SOCIAL_LINKS } from "@/lib/site";
+import Hours from "./hours/Hours";
 
 /**
  * Still to come from Manan. Both stay hidden until they are filled in:
@@ -10,25 +11,14 @@ import { SOCIAL_LINKS } from "@/lib/site";
 const photo = null as StaticImageData | null;
 const notes: string[] = [];
 
-const meta = [
-  { label: "Location", value: "Delhi, India, remote-ready" },
-  { label: "Timezone", value: "IST (UTC+5:30), flexible" },
-  { label: "Education", value: "B.Tech CS, GPA 8.4" },
+const strip = { "--btn": "#ffc72e", "--on-btn": "#0e0e12" } as CSSProperties;
+
+const facts = [
+  { big: "5+", small: "years of front-end work, all of it remote" },
+  { big: "8.4", small: "GPA, B.Tech in Computer Science" },
   {
-    label: "Email",
-    value: "malikmanan97@gmail.com",
-    href: "mailto:malikmanan97@gmail.com",
-  },
-  {
-    label: "LinkedIn",
-    value: "abdul-manan-malik",
-    href: SOCIAL_LINKS.linkedin,
-  },
-  { label: "GitHub", value: "abdulMananDev", href: SOCIAL_LINKS.github },
-  {
-    label: "Award",
-    value:
-      "Best Front-End Developer, Q1 2022, recognized by clients and auditors",
+    big: "Q1 2022",
+    small: "Best Front-End Developer award, recognized by clients and auditors",
   },
 ];
 
@@ -39,8 +29,20 @@ export default function About() {
       className="bg-ink text-white gutter py-28 md:py-44 overflow-clip"
     >
       <Reveal>
-        <h2 className="display huge">Based in Delhi, built for remote</h2>
+        <h2 className="display text-[min(9.4vw,200px)]" style={strip}>
+          <span className="block">Based in Delhi, </span>
+          <span className="strip whitespace-nowrap mt-[0.1em] ml-[0.045em]">
+            built for remote
+          </span>
+        </h2>
       </Reveal>
+      <p className="punch mt-10 md:mt-16 max-w-[27em]">
+        I can work any time from 7am to 11pm in Delhi. Here is how much of your
+        day that covers.
+      </p>
+      <div className="mt-16 md:mt-28">
+        <Hours />
+      </div>
       {photo && (
         <Image
           src={photo}
@@ -49,50 +51,34 @@ export default function About() {
           className="mt-16 md:mt-28 md:ml-[33vw] w-screen max-w-none h-auto"
         />
       )}
-      <div className="mt-14 md:mt-28 grid lg:grid-cols-[33vw_minmax(0,1fr)] gap-14 lg:gap-0">
-        <dl className="lg:pr-10 grid gap-4 content-start text-base">
-          {meta.map((item) => (
-            <div key={item.label}>
-              <dt className="font-extrabold">{item.label}</dt>
-              <dd className="break-words">
-                {item.href ? (
-                  <a
-                    href={item.href}
-                    {...(item.href.startsWith("http")
-                      ? { target: "_blank", rel: "noopener noreferrer" }
-                      : {})}
-                    className="link inline-block py-1"
-                  >
-                    {item.value}
-                  </a>
-                ) : (
-                  item.value
-                )}
-              </dd>
-            </div>
-          ))}
-        </dl>
-        <div className="grid gap-7 max-w-[30em] text-[clamp(20px,2vw,34px)] leading-[1.3]">
-          <p>
-            I take complicated requirements and turn them into web apps that are
-            clean, fast and easy to maintain. I&apos;ve done it for more than
-            five years.
+      <div className="mt-24 md:mt-44">
+        <p className="punch max-w-[27em]">
+          I turn complicated requirements into web apps that are clean, fast and
+          easy to maintain.
+        </p>
+        {notes.map((n) => (
+          <p key={n} className="mt-6 max-w-[48ch]">
+            {n}
           </p>
-          <p>
-            I&apos;m at my best where data visualization meets performance.
-            I&apos;ve built government dashboards for Indonesia, multilingual
-            products for international markets, and component libraries used by
-            teams of 10 or more.
-          </p>
-          <p>
-            I like small, remote-first teams that ship early and improve
-            quickly.
-          </p>
-          {notes.map((n) => (
-            <p key={n}>{n}</p>
-          ))}
-        </div>
+        ))}
+        <a
+          href="mailto:malikmanan97@gmail.com"
+          className="btn mt-8"
+          style={strip}
+        >
+          Email me
+        </a>
       </div>
+      <ul className="mt-16 md:mt-24 grid md:grid-cols-3 gap-x-[3vw] gap-y-8">
+        {facts.map((f) => (
+          <li key={f.small}>
+            <b className="display block whitespace-nowrap text-[clamp(44px,5.4vw,112px)]">
+              {f.big}
+            </b>
+            <span className="mt-3 block max-w-[28ch]">{f.small}</span>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

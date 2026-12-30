@@ -1,0 +1,217 @@
+/* Your day is yellow, mine is blue and the hours we share are pink */
+.tool,
+.unset {
+  --you: #ffc72e;
+  --me: #1f35ff;
+  --both: #f7b6cf;
+  --lane: clamp(64px, 8.5vw, 150px);
+  --gap: clamp(18px, 2.4vw, 44px);
+}
+[data-theme="dark"] .tool,
+[data-theme="dark"] .unset {
+  --you: #8a6800;
+  --me: #2a3bd0;
+  --both: #a35f7d;
+}
+.unset {
+  visibility: hidden;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px 40px;
+}
+.pick {
+  position: relative;
+  display: block;
+  width: min(100%, 460px);
+}
+.pick > span {
+  font-weight: 800;
+}
+.pick select {
+  appearance: none;
+  width: 100%;
+  padding: 4px 1.2em 10px 0;
+  background: linear-gradient(currentColor 0 0) left bottom / 100% 4px no-repeat;
+  color: inherit;
+  font-size: clamp(28px, 3.4vw, 64px);
+  font-weight: 900;
+  font-stretch: 118%;
+  letter-spacing: -0.045em;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.pick::after {
+  content: "";
+  position: absolute;
+  right: 4px;
+  bottom: clamp(24px, 2.5vw, 44px);
+  border: solid transparent;
+  border-width: 11px 10px 0;
+  border-top-color: currentColor;
+  pointer-events: none;
+}
+.pick option {
+  background: #ffffff;
+  color: #0e0e12;
+  font-size: 17px;
+  font-weight: 500;
+}
+.total {
+  display: flex;
+  align-items: end;
+  gap: 0.6em;
+  font-variant-numeric: tabular-nums;
+}
+.total b {
+  font-size: clamp(96px, 14vw, 280px);
+  line-height: 0.72;
+  color: var(--both);
+}
+[data-theme="dark"] .total b {
+  color: #f7b6cf;
+}
+.total span {
+  font-size: clamp(20px, 2.2vw, 40px);
+  font-weight: 850;
+  font-stretch: 118%;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.chart {
+  margin-top: clamp(64px, 7vw, 120px);
+}
+.name {
+  font-variant-numeric: tabular-nums;
+}
+.lanes {
+  position: relative;
+  height: calc(var(--lane) * 2 + var(--gap));
+  margin-top: 46px;
+  /* One thin line for every hour */
+  background: repeating-linear-gradient(
+    90deg,
+    rgb(255 255 255 / 0.22) 0 1px,
+    transparent 1px calc((100% - 1px) / 24)
+  );
+}
+.ticks {
+  display: flex;
+  justify-content: space-between;
+  margin-block: 12px 16px;
+  font-size: 15px;
+}
+/* Equal boxes would push the labels off their lines */
+.ticks span {
+  width: 0;
+  display: flex;
+  justify-content: center;
+}
+.ticks span:first-child {
+  justify-content: start;
+}
+.ticks span:last-child {
+  justify-content: end;
+}
+.you,
+.me,
+.both,
+.now {
+  position: absolute;
+  left: calc(var(--a) * 100%);
+  width: calc(var(--w) * 100%);
+}
+.you,
+.me,
+.both {
+  height: var(--lane);
+  transition:
+    left 0.45s var(--cut),
+    width 0.45s var(--cut);
+}
+.chart[data-dragging] :is(.you, .me, .both) {
+  transition: none;
+}
+.you {
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: var(--you);
+  color: #0e0e12;
+  font-weight: 800;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+[data-theme="dark"] .you {
+  color: #ffffff;
+}
+.you:active {
+  cursor: grabbing;
+}
+.me {
+  bottom: 0;
+  background: var(--me);
+}
+/* Drops out of the visitor's day and fills the same hours of mine */
+.both {
+  bottom: 0;
+  height: calc(var(--lane) + var(--gap));
+  background: var(--both);
+}
+.now {
+  top: -34px;
+  bottom: -8px;
+  border-left: 4px solid #ffffff;
+  pointer-events: none;
+}
+.now span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 1px 9px 2px;
+  background: #ffffff;
+  color: #0e0e12;
+  font-size: 15px;
+  font-weight: 800;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.now span[data-late] {
+  left: auto;
+  right: 0;
+}
+
+.foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 25vw;
+  gap: 12px 4vw;
+  margin-top: clamp(28px, 3vw, 52px);
+  font-variant-numeric: tabular-nums;
+}
+.foot p {
+  max-width: 48ch;
+}
+.foot button {
+  display: block;
+  padding-block: 10px;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+}
+
+@media (max-width: 899px) {
+  .foot {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .drag {
+    display: none;
+  }
+}
