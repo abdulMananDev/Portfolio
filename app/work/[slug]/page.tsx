@@ -1,10 +1,10 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import Image from "next/image";
 import { caseStudies, getCaseStudy } from "@/lib/case-studies";
 import { getProject } from "@/lib/projects";
 import { skin } from "@/lib/skin";
 import { workMetadata } from "@/lib/site";
+import TryMap from "@/components/map/TryMap";
 import Footer from "@/components/Footer";
 import Nav from "@/components/Nav";
 import NextPoster from "@/components/NextPoster";
@@ -71,17 +71,10 @@ export default async function CaseStudyPage({ params }: Props) {
           </p>
         </section>
 
-        {study.shot && (
-          <div style={ground} className="skin overflow-clip pt-20 md:pt-32">
-            <Image
-              src={study.shot.src}
-              alt={study.shot.alt}
-              width={study.shot.width}
-              height={study.shot.height}
-              sizes="(max-width: 900px) 120vw, 88vw"
-              className="block max-w-none h-auto w-[120vw] md:w-[88vw] ml-[14vw]"
-            />
-          </div>
+        {slug === "territory-intelligence" && (
+          <section style={ground} className="skin overflow-clip pt-24 md:pt-40">
+            <TryMap />
+          </section>
         )}
 
         {/* Calm: how it was solved */}

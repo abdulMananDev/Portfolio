@@ -1,0 +1,207 @@
+.title {
+  font-size: clamp(min(46px, 12.4vw), 7vw, 180px);
+  white-space: nowrap;
+}
+.place {
+  margin-top: clamp(36px, 5vw, 90px);
+  min-height: calc(min(44vw, 76svh) + 100px);
+}
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px 32px;
+}
+.count {
+  font-variant-numeric: tabular-nums;
+}
+.count b {
+  font-size: clamp(28px, 3.4vw, 64px);
+  font-weight: 900;
+  font-stretch: 118%;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+}
+
+.pair {
+  display: flex;
+  flex-wrap: wrap;
+}
+.pair button {
+  min-height: 48px;
+  padding: 0 18px;
+  font-weight: 750;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 3px currentColor;
+}
+.pair button + button {
+  margin-left: -3px;
+}
+.pair button[aria-pressed="true"] {
+  background: var(--btn-base);
+  color: var(--on-btn-base);
+  box-shadow: none;
+}
+.pair button:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 0.14em;
+  text-underline-offset: 0.2em;
+}
+
+.table {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 25vw;
+  gap: 3vw;
+  padding-right: var(--x);
+}
+.sheet {
+  position: relative;
+}
+.sheet canvas {
+  display: block;
+  width: 100%;
+  height: min(44vw, 76svh);
+  touch-action: pan-y;
+  cursor: grab;
+}
+.sheet canvas:active {
+  cursor: grabbing;
+}
+.sheet canvas:focus-visible {
+  outline-offset: -4px;
+}
+.zoom {
+  position: absolute;
+  left: var(--x);
+  bottom: 0;
+  display: flex;
+}
+.zoom button {
+  min-width: 48px;
+  height: 48px;
+  padding: 0 16px;
+  background: var(--btn-base);
+  color: var(--on-btn-base);
+  font-weight: 750;
+  cursor: pointer;
+}
+.zoom button:not(.whole) {
+  font-size: 26px;
+  font-weight: 900;
+}
+.zoom button:hover {
+  text-decoration: underline;
+}
+.zoom button:focus-visible {
+  outline-color: var(--on-btn-base);
+  outline-offset: -7px;
+}
+
+.side {
+  display: grid;
+  align-content: center;
+  gap: clamp(28px, 3.5vw, 64px);
+}
+.side .pair {
+  margin-top: 10px;
+}
+.side .pair button {
+  padding: 0 14px;
+}
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  min-height: 30px;
+  margin-top: 14px;
+  font-size: 16px;
+}
+.key span:empty {
+  display: none;
+}
+.swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.swatch i {
+  width: 20px;
+  height: 20px;
+}
+.pick select {
+  appearance: none;
+  width: 100%;
+  padding: 6px 1.2em 8px 0;
+  background: linear-gradient(currentColor 0 0) left bottom / 100% 4px no-repeat;
+  color: inherit;
+  font-size: clamp(26px, 2.7vw, 52px);
+  font-weight: 900;
+  font-stretch: 118%;
+  letter-spacing: -0.045em;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.pick {
+  position: relative;
+  display: block;
+  margin-bottom: 14px;
+}
+.pick::after {
+  content: "";
+  position: absolute;
+  right: 4px;
+  top: 45%;
+  border: solid transparent;
+  border-width: 10px 9px 0;
+  border-top-color: currentColor;
+  pointer-events: none;
+}
+.pick option {
+  background: var(--color-paper);
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 500;
+}
+.bars {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+}
+.bars > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  font-size: 16px;
+}
+.bars dd {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.bars > div::after {
+  content: "";
+  transform: scaleX(var(--part));
+  grid-column: 1/-1;
+  height: 18px;
+  margin-top: 4px;
+  background: currentColor;
+  transform-origin: left;
+  transition: transform 0.4s var(--cut);
+}
+
+@media (max-width: 899px) {
+  .place {
+    min-height: 900px;
+  }
+  .table {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding: 0;
+  }
+  .sheet canvas {
+    height: 88vw;
+  }
+  .side {
+    padding-inline: var(--x);
+  }
+}

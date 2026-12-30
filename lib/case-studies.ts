@@ -14,8 +14,6 @@ export type CaseStudy = {
   problem: string;
   builtBlocks: BuiltBlock[];
   outcome: string;
-  /** Shown running off the edge of the screen */
-  shot?: { src: string; alt: string; width: number; height: number };
 };
 
 export const caseStudies: CaseStudy[] = [
@@ -58,12 +56,6 @@ export const caseStudies: CaseStudy[] = [
     slug: "territory-intelligence",
     problemTitle: "The map froze the browser",
     outcomeTitle: "From 60 seconds to 10.",
-    shot: {
-      src: "/projects/territory-intelligence/screen-2.jpg",
-      alt: "Thematic map of the United States with account pins coloured by type",
-      width: 1303,
-      height: 726,
-    },
     summary:
       "Enterprise sales-optimization suite with interactive maps, custom analytics composition and territory modeling on 200k+ row datasets.",
     overview:
