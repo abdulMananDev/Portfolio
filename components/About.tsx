@@ -13,7 +13,7 @@ const notes: string[] = [];
 const meta = [
   { label: "Location", value: "Delhi, India, remote-ready" },
   { label: "Timezone", value: "IST (UTC+5:30), flexible" },
-  { label: "Education", value: "B.Tech CS, GPA 8.45" },
+  { label: "Education", value: "B.Tech CS, GPA 8.4" },
   {
     label: "Email",
     value: "malikmanan97@gmail.com",

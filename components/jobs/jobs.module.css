@@ -1,0 +1,113 @@
+.under {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+}
+
+.race {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(12px, 2vw, 36px);
+}
+.lane p {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-weight: 800;
+}
+.clock b {
+  font-size: clamp(34px, 6vw, 120px);
+  font-weight: 900;
+  font-stretch: 125%;
+  letter-spacing: -0.05em;
+  line-height: 0.8;
+  font-variant-numeric: tabular-nums;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 3px;
+}
+.tiles i {
+  aspect-ratio: 1.25;
+  background: currentColor;
+  opacity: 0.13;
+}
+.tiles i[data-on] {
+  opacity: 1;
+}
+.lane:last-child i[data-on] {
+  background: var(--btn);
+}
+
+.visits {
+  display: grid;
+  grid-template-columns: repeat(27, 1fr);
+  gap: clamp(4px, 0.7vw, 14px);
+}
+.visits i {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: currentColor;
+}
+.visits i[data-new] {
+  background: var(--art-blue);
+  transition:
+    transform 0.5s var(--cut) var(--d),
+    opacity 0.1s var(--d);
+}
+.early i[data-new] {
+  transform: translateY(-420%);
+  opacity: 0;
+}
+
+.board p {
+  margin-bottom: 14px;
+  font-size: clamp(20px, 2.2vw, 40px);
+  font-weight: 850;
+  font-stretch: 118%;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+.sections {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(5px, 0.6vw, 12px);
+}
+.sections > div {
+  padding: 9%;
+  background: #0e0e12;
+  color: #ffffff;
+  transition:
+    background 0.3s var(--d),
+    color 0.3s var(--d);
+}
+.board[data-second="true"] .sections > div {
+  background: #ffb3bd;
+  color: #8f0a20;
+}
+.sections svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 700px) {
+  .race {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .tiles {
+    grid-template-columns: repeat(15, 1fr);
+  }
+  .visits {
+    grid-template-columns: repeat(15, 1fr);
+  }
+  .sections {
+    grid-template-columns: 1fr 1fr;
+  }
+}
