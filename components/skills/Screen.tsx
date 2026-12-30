@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import type { SkillId } from "./skills";
+import StateMap from "./StateMap";
 import css from "./skills.module.css";
 
 /** Made-up orders for one week */
@@ -8,7 +9,14 @@ const online = [18, 24, 21, 30, 38, 52, 44];
 const shop = [12, 9, 14, 16, 22, 35, 31];
 const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const channels = ["All", "Online", "Shop"] as const;
-const places = ["Pune", "Leeds", "Austin", "Jakarta", "Berlin", "Delhi"];
+const places = [
+  ["Austin", "Texas"],
+  ["Seattle", "Washington"],
+  ["Chicago", "Illinois"],
+  ["Denver", "Colorado"],
+  ["Atlanta", "Georgia"],
+  ["Phoenix", "Arizona"],
+];
 /** The same week by the hour, for when there is no chart */
 const hours = Array.from({ length: 84 }, (_, i) => {
   const d = Math.floor(i / 12);
@@ -17,7 +25,7 @@ const hours = Array.from({ length: 84 }, (_, i) => {
     Math.round(((online[d] + shop[d]) / 12) * (1 + Math.sin(i * 2.4) * 0.7)),
   );
 });
-const PIECES = 4;
+const PIECES = 5;
 
 const calm = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -63,6 +71,7 @@ export default function Screen({ off }: { off: Set<SkillId> }) {
   });
   const most = Math.max(...rows);
   const total = rows.reduce((a, b) => a + b, 0);
+  const [city, state] = places[extra % places.length];
   const broken = off.has("testing");
 
   if (off.size === 7)
@@ -77,6 +86,7 @@ export default function Screen({ off }: { off: Set<SkillId> }) {
 
   // Without design, the page drops every class and falls back to the browser
   const raw = off.has("design");
+  const dayName = (i: number) => (broken && i === 3 ? "Wed" : days[i]);
   const c = (name: string) => (raw ? undefined : name);
 
   return (
@@ -100,39 +110,77 @@ export default function Screen({ off }: { off: Set<SkillId> }) {
         </div>
       </div>
 
-      {here(3) && (
-        <p className={c(css.sum)}>
-          <b>{broken ? "NaN" : total}</b> orders
-        </p>
-      )}
-
-      {here(2) &&
-        (off.has("data") ? (
-          <p className={c(css.numbers)}>{hours.join(" ")}</p>
-        ) : (
-          <ul className={c(css.bars)}>
-            {rows.map((n, i) => {
-              const day = broken && i === 3 ? "Wed" : days[i];
-              return raw ? (
-                <li key={days[i]}>
-                  {day}: {n}
-                </li>
-              ) : (
+      <div className={c(`${css.body} ${off.has("data") ? css.wall : ""}`)}>
+        <div className={c(css.left)}>
+          {here(3) && (
+            <p className={c(css.sum)}>
+              <b>{broken ? "NaN" : total}</b> orders
+            </p>
+          )}
+          {here(2) && !off.has("data") && !raw && (
+            <ul className={css.bars}>
+              {rows.map((n, i) => (
                 <li key={days[i]}>
                   <b>{n}</b>
                   <i style={{ height: `${(n / most) * 100}%` }} />
-                  <span>{day}</span>
+                  <span>{dayName(i)}</span>
                 </li>
-              );
-            })}
-          </ul>
-        ))}
+              ))}
+            </ul>
+          )}
+        </div>
+        {/* A chart needs no CSS to draw, only to look good */}
+        {here(2) && !off.has("data") && raw && (
+          <svg
+            viewBox="0 0 700 440"
+            width="46%"
+            role="img"
+            aria-label="Orders by day"
+          >
+            {rows.map((n, i) => (
+              <g key={days[i]}>
+                <rect
+                  x={i * 100 + 8}
+                  y={390 - (n / most) * 340}
+                  width={84}
+                  height={(n / most) * 340}
+                />
+                <text
+                  x={i * 100 + 50}
+                  y={380 - (n / most) * 340}
+                  textAnchor="middle"
+                  fontSize={28}
+                >
+                  {n}
+                </text>
+                <text
+                  x={i * 100 + 50}
+                  y={424}
+                  textAnchor="middle"
+                  fontSize={28}
+                >
+                  {dayName(i)}
+                </text>
+              </g>
+            ))}
+          </svg>
+        )}
+        {here(4) && !off.has("data") && (
+          <StateMap
+            className={c(css.map)}
+            plain={raw}
+            shift={channels.indexOf(channel)}
+            lit={live ? state : undefined}
+          />
+        )}
+        {here(2) && off.has("data") && (
+          <p className={c(css.numbers)}>{hours.join(" ")}</p>
+        )}
+      </div>
 
-      {here(4) ? (
+      {here(5) ? (
         <p className={c(css.feed)} data-live={live || undefined}>
-          {live
-            ? `New order from ${places[extra % places.length]}`
-            : "Last updated yesterday"}
+          {live ? `New order from ${city}` : "Last updated yesterday"}
         </p>
       ) : (
         <p className={c(css.feed)}>Loading…</p>

@@ -50,7 +50,7 @@ export const skills: Skill[] = [
       "Responsive Design",
     ],
     on: "Shows people where to look first.",
-    off: "It still works. Nobody wants to use it.",
+    off: "It still works, chart and all. Nobody wants to use it.",
     seen: ["new-fast-tea", "leadvector"],
     day: ["#f7b6cf", INK],
     night: ["#4a1230", "#ffd3e4"],
@@ -59,8 +59,8 @@ export const skills: Skill[] = [
     id: "data",
     name: "Charts and maps",
     tools: ["D3.js", "Leaflet.js", "Recharts", "Chart.js", "react-simple-maps"],
-    on: "You can see the weekend is busiest without reading a number.",
-    off: "The same orders, as numbers. Which day was busiest?",
+    on: "You can see the weekend is busiest and where the orders come from.",
+    off: "The same orders, as numbers. Which day was busiest? Which state?",
     seen: ["indonesia-dashboard", "territory-intelligence"],
     day: ["#bfe3f2", INK],
     night: ["#0b2f42", "#d3eefa"],
@@ -107,4 +107,10 @@ export const skills: Skill[] = [
   },
 ];
 
-export const alsoUsed = ["Git", "GitHub", "Jira", "Agile/Scrum"];
+export const daily = {
+  id: "daily",
+  name: "Every day",
+  tools: ["Git", "GitHub", "Jira", "Agile/Scrum"],
+  day: ["#ffc72e", INK] as Pair,
+  night: ["#332500", "#ffd35c"] as Pair,
+};

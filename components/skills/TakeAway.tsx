@@ -3,8 +3,9 @@ import Link from "next/link";
 import { useState } from "react";
 import { getProject } from "@/lib/projects";
 import { skin } from "@/lib/skin";
+import { icons } from "./icons";
 import Screen from "./Screen";
-import { alsoUsed, type SkillId, skills } from "./skills";
+import { daily, type SkillId, skills } from "./skills";
 import css from "./skills.module.css";
 
 export default function TakeAway({ heading }: { heading: React.ReactNode }) {
@@ -37,7 +38,10 @@ export default function TakeAway({ heading }: { heading: React.ReactNode }) {
               onClick={() => flip(s.id)}
             >
               <span>{s.name}</span>
-              <i aria-hidden />
+              <i aria-hidden>
+                <b>On</b>
+                <b>Off</b>
+              </i>
             </button>
           ))}
         </div>
@@ -80,17 +84,30 @@ export default function TakeAway({ heading }: { heading: React.ReactNode }) {
           </div>
         </div>
       </div>
-      <dl className={css.tools}>
-        {skills.map((s) => (
-          <div key={s.id}>
-            <dt>{s.name}</dt>
-            <dd>{s.tools.join(", ")}</dd>
-          </div>
-        ))}
-        <div>
-          <dt>Every day</dt>
-          <dd>{alsoUsed.join(", ")}</dd>
-        </div>
+      <dl className={css.cards}>
+        {[...skills, daily].map((s) => {
+          // The section wears the picked skill's colours, so its card swaps them
+          const flipped = s.id === last.id;
+          const pair = (p: readonly [string, string]) =>
+            flipped ? ([p[1], p[0]] as const) : p;
+          return (
+            <div
+              key={s.id}
+              className="skin"
+              style={skin(pair(s.day), pair(s.night))}
+            >
+              <dt>
+                {s.name}
+                <svg viewBox="0 0 64 64" aria-hidden>
+                  {icons[s.id]}
+                </svg>
+              </dt>
+              {s.tools.map((t) => (
+                <dd key={t}>{t}</dd>
+              ))}
+            </div>
+          );
+        })}
       </dl>
     </section>
   );
