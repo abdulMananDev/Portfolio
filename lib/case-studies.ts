@@ -72,9 +72,13 @@ export const caseStudies: CaseStudy[] = [
       "Rendering a 200,000-row dataset on an interactive map locked the browser for roughly a minute. For a sales tool used daily by enterprise teams, that wasn't usable. It was a tool people avoided. The challenge wasn't just speed; it was making the data feel responsive at scale, on a legacy jQuery + Bootstrap stack where modern rendering optimizations don't come for free.",
     builtBlocks: [
       {
-        heading: "Load only what's on screen",
-        paragraph:
-          "Cut map render time from ~60s to ~10s by rendering only ~600 markers per zoom level and progressively loading the next batch as the user zooms. Each zoom only adds what's new.",
+        heading: "No single fix",
+        bullets: [
+          "Fewer markers: the map draws about 600 at each zoom level and adds the next batch as you zoom in.",
+          "Web Workers: the heavy calculations moved off the main thread, so the page no longer froze while they ran.",
+          "Smaller responses: I trimmed the data the API sends.",
+          "Connections: I cleared an HTTP/1.1 bottleneck that was holding requests in a queue.",
+        ],
       },
       {
         heading: "Three products, one codebase",
@@ -94,7 +98,7 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     outcome:
-      "The 60s → 10s improvement made the map a daily-use tool instead of an avoided one. The three-product architecture let one codebase serve different user workflows without forking: optimization for analysts, visualization for managers, lead routing for sales ops.",
+      "Going from 60 seconds to 10 made the map a daily-use tool instead of an avoided one. The three-product architecture let one codebase serve different user workflows without forking: optimization for analysts, visualization for managers, lead routing for sales ops.",
   },
   {
     slug: "leadvector",
