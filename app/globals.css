@@ -135,18 +135,33 @@ p {
 
 /* A pitch line. Its payoff is pasted on a strip of coloured paper */
 .punch {
-  font-size: clamp(25px, 2.35vw, 48px);
+  font-size: clamp(min(25px, 6.4vw), 2.35vw, 48px);
   font-weight: 850;
   font-stretch: 118%;
   letter-spacing: -0.04em;
   line-height: 1.16;
   text-wrap: balance;
 }
+/* Only the paper leans. The words stay upright, so they are easy to read */
 .strip {
+  --paper-strip: var(--btn, var(--btn-base));
+  position: relative;
+  isolation: isolate;
   display: inline-block;
-  padding: 0.06em 0.2em 0.1em;
-  background: var(--btn, var(--btn-base));
+  padding: 0.14em 0.36em 0.2em;
+  margin-left: 0.07em;
   color: var(--on-btn, var(--on-btn-base));
+}
+.punch .strip {
+  margin-top: 0.16em;
+}
+.strip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--paper-strip);
+  transform: skewX(-9deg);
 }
 
 /* The menu speaks in the same wide voice as the posters */

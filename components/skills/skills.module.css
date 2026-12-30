@@ -2,12 +2,12 @@
   transition: background-color 0.35s var(--cut);
 }
 .heading {
-  font-size: clamp(min(40px, 9.4vw), 7.4vw, 170px);
+  font-size: clamp(min(38px, 8.7vw), 7.4vw, 170px);
 }
 /* The strip swaps the section's two colours, whichever skill is picked */
 .heading .strip {
+  --paper-strip: currentColor;
   color: inherit;
-  background: currentColor;
 }
 .strip span {
   color: var(--bg);
