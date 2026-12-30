@@ -6,7 +6,6 @@ import {
   type PointerEvent,
   useRef,
   useState,
-  useSyncExternalStore,
 } from "react";
 import {
   cities,
@@ -21,6 +20,7 @@ import {
   total,
   visitorZone,
 } from "./time";
+import { useMinute } from "./useMinute";
 import css from "./hours.module.css";
 
 const EARLIEST = 6;
@@ -30,20 +30,13 @@ const starts = Array.from(
   (_, i) => EARLIEST + i / 2,
 );
 
-const everyMinute = (fn: () => void) => {
-  const id = setInterval(fn, 5000);
-  return () => clearInterval(id);
-};
-const thisMinute = () => Math.floor(Date.now() / 60000);
-
 const place = ([a, b]: Span) =>
   ({ "--a": a / 24, "--w": (b - a) / 24 }) as CSSProperties;
 const list = (spans: Span[], to: (h: number) => number = (h) => h) =>
   spans.map(([a, b]) => `${clock(to(a))} to ${clock(to(b))}`).join(" and ");
 
 export default function Hours() {
-  // Zero on the server, where the visitor's clock is unknown
-  const minute = useSyncExternalStore(everyMinute, thisMinute, () => 0);
+  const minute = useMinute();
   const [picked, setPicked] = useState<string>();
   const [start, setStart] = useState(9);
   const [dragging, setDragging] = useState(false);

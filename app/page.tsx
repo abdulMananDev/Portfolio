@@ -6,7 +6,7 @@ import Skills from "@/components/skills/Skills";
 import Experience from "@/components/Experience";
 import About from "@/components/About";
 import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
+import Footer from "@/components/footer/Footer";
 
 export default function Home() {
   return (

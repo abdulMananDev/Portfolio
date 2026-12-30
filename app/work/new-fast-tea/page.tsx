@@ -2,7 +2,7 @@ import Image from "next/image";
 import DyeBands from "@/components/tea/DyeBands";
 import Readers from "@/components/tea/Readers";
 import css from "@/components/tea/tea.module.css";
-import Footer from "@/components/Footer";
+import Footer from "@/components/footer/Footer";
 import Nav from "@/components/Nav";
 import NextPoster from "@/components/NextPoster";
 import Poster from "@/components/Poster";

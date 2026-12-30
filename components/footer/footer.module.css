@@ -1,0 +1,122 @@
+.sky {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  height: clamp(400px, 42vw, 960px);
+  transition: background-color 1s;
+}
+.words {
+  position: relative;
+  padding-top: clamp(36px, 4vw, 90px);
+}
+.words p:first-child {
+  font-size: clamp(54px, 9vw, 200px);
+  font-variant-numeric: tabular-nums;
+}
+.status {
+  margin-top: 1em;
+  max-width: 24ch;
+  font-size: clamp(18px, 1.7vw, 36px);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+/* Crosses the right half of the sky, so it never sits behind the words */
+.orb {
+  --size: clamp(76px, 10vw, 220px);
+  position: absolute;
+  z-index: -1;
+  left: calc(50% + var(--across) * 42%);
+  bottom: calc(14% + var(--up) * 48%);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: #ffc72e;
+}
+.sky[data-dark] .orb {
+  background: #fff0c2;
+}
+.stars {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  opacity: 0.75;
+}
+.stars::before,
+.stars::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 4px;
+  height: 4px;
+  color: #ffffff;
+  box-shadow:
+    46vw 5vw,
+    53vw 14vw,
+    58vw 3vw,
+    64vw 9vw,
+    69vw 17vw,
+    73vw 4vw,
+    79vw 12vw,
+    86vw 3vw,
+    91vw 15vw,
+    96vw 7vw;
+}
+.stars::after {
+  width: 3px;
+  height: 3px;
+  translate: -3vw 5vw;
+}
+
+.kite {
+  position: absolute;
+  z-index: -1;
+  left: 57%;
+  top: 28%;
+  width: clamp(54px, 6vw, 130px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .kite {
+    animation: sway 7s ease-in-out infinite alternate;
+  }
+}
+@keyframes sway {
+  from {
+    transform: translate(-14px, 8px) rotate(-9deg);
+  }
+  to {
+    transform: translate(16px, -10px) rotate(7deg);
+  }
+}
+
+.city {
+  position: absolute;
+  inset: auto 0 -1px;
+  width: 100%;
+  height: 50%;
+  fill: #0e0e12;
+}
+.city [data-lamps] {
+  fill: none;
+}
+.sky[data-dark] .city [data-lamps] {
+  fill: #ffc72e;
+}
+
+@media (max-width: 899px) {
+  .sky {
+    height: 500px;
+  }
+  .orb {
+    left: calc(8% + var(--across) * 66%);
+    bottom: calc(12% + var(--up) * 28%);
+  }
+  .kite {
+    left: 79%;
+    top: 38%;
+  }
+  .city {
+    height: 34%;
+  }
+}

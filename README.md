@@ -23,6 +23,7 @@ npm run build
 - `components/Experience.tsx`: job history, taken from the resume. The demos are in `components/jobs`.
 - `components/hours`: the working-hours tool in About. Manan's hours are at the top of `time.ts`.
 - `components/card`: the business cards and island background in Contact. `public/abdul-manan-malik.vcf` is the contact visitors save.
+- `components/footer`: Delhi's skyline. The sky, sun and moon follow the real time there.
 - `components/About.tsx`: set `photo` and `notes` at the top to show them.
 - `lib/site.ts`: site URL and social links. `NEXT_PUBLIC_SITE_URL` overrides the URL.
 - `lib/night.ts`: night mode and its searchlight. It follows the visitor's device until they press the switch, then remembers their choice.

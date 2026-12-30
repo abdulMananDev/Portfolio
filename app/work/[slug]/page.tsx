@@ -5,7 +5,7 @@ import { getProject } from "@/lib/projects";
 import { skin } from "@/lib/skin";
 import { workMetadata } from "@/lib/site";
 import TryMap from "@/components/map/TryMap";
-import Footer from "@/components/Footer";
+import Footer from "@/components/footer/Footer";
 import Nav from "@/components/Nav";
 import NextPoster from "@/components/NextPoster";
 import Poster from "@/components/Poster";
