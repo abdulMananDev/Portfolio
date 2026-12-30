@@ -120,3 +120,10 @@
     height: 34%;
   }
 }
+
+.built {
+  --btn: #ffc72e;
+  --on-btn: #0e0e12;
+  max-width: none;
+  font-size: clamp(min(25px, 6.2vw), 3.4vw, 76px);
+}
