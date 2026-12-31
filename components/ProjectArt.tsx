@@ -24,9 +24,7 @@ export default function ProjectArt({
     let frame = 0;
     let time = 0;
     let last = 0;
-
-    if (svg.getBoundingClientRect().top > window.innerHeight)
-      svg.classList.add("undrawn");
+    let first = true;
 
     const tick = (now: number) => {
       const dt = Math.min(now - last, 60) / 1000;
@@ -41,6 +39,11 @@ export default function ProjectArt({
     };
     const seen = new IntersectionObserver(([e]) => {
       cancelAnimationFrame(frame);
+      // No width means the section is not laid out yet, so it is further down
+      const { top, width } = e.boundingClientRect;
+      if (first && (!width || top > window.innerHeight))
+        svg.classList.add("undrawn");
+      first = false;
       if (!e.isIntersecting) return;
       svg.classList.remove("undrawn");
       last = performance.now();

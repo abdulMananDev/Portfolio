@@ -1,12 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
+import { EARLY_SCRIPT } from "@/lib/early";
 import { NIGHT_SCRIPT } from "@/lib/night";
 import { SITE_URL } from "@/lib/site";
 
-const archivo = Archivo({
-  subsets: ["latin"],
-  axes: ["wdth"],
+// Archivo, cut down to the letters, weights and widths this site uses
+const archivo = localFont({
+  src: "./fonts/archivo.woff2",
+  weight: "400 900",
+  declarations: [{ prop: "font-stretch", value: "100% 125%" }],
   variable: "--font-archivo",
   display: "swap",
 });
@@ -44,7 +47,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    // The script below may add data-theme before React starts
+    // The script below may add data-theme and data-early before React starts
     <html
       lang="en"
       data-scroll-behavior="smooth"
@@ -53,6 +56,7 @@ export default function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: NIGHT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: EARLY_SCRIPT }} />
       </head>
       <body className="antialiased">
         <noscript>

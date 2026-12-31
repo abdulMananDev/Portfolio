@@ -24,25 +24,42 @@ function createProgram(gl: WebGL2RenderingContext, vs: string, fs: string) {
       `#version 300 es\nprecision highp float;\n${source}`,
     );
     gl.compileShader(shader);
-    if (
-      !gl.getShaderParameter(shader, gl.COMPILE_STATUS) &&
-      !gl.isContextLost()
-    )
-      console.error(gl.getShaderInfoLog(shader));
     gl.attachShader(program, shader);
   }
   gl.linkProgram(program);
-  gl.useProgram(program);
+  // Asking about a program that is still compiling freezes the page, so wait
+  const later = gl.getExtension("KHR_parallel_shader_compile");
+  let done = false;
   const cache: Record<string, WebGLUniformLocation | null> = {};
-  return (name: string) =>
-    (cache[name] ??= gl.getUniformLocation(program, name));
+  return {
+    u: (name: string) => (cache[name] ??= gl.getUniformLocation(program, name)),
+    ready() {
+      if (done) return true;
+      if (
+        later &&
+        !gl.getProgramParameter(program, later.COMPLETION_STATUS_KHR)
+      )
+        return false;
+      if (
+        !gl.getProgramParameter(program, gl.LINK_STATUS) &&
+        !gl.isContextLost()
+      )
+        console.error(gl.getProgramInfoLog(program));
+      gl.useProgram(program);
+      return (done = true);
+    },
+  };
 }
 
 /** Matches the canvas to the screen. Returns its size. */
-function fit(gl: WebGL2RenderingContext, density: number): [number, number] {
-  const c = gl.canvas as HTMLCanvasElement;
-  const w = Math.max(1, Math.round(c.clientWidth * density));
-  const h = Math.max(1, Math.round(c.clientHeight * density));
+function fit(
+  gl: WebGL2RenderingContext,
+  size: { w: number; h: number },
+  density: number,
+): [number, number] {
+  const c = gl.canvas;
+  const w = Math.max(1, Math.round(size.w * density));
+  const h = Math.max(1, Math.round(size.h * density));
   if (c.width !== w || c.height !== h) {
     c.width = w;
     c.height = h;
@@ -52,6 +69,9 @@ function fit(gl: WebGL2RenderingContext, density: number): [number, number] {
 }
 
 export type View = {
+  /** Size on the page. Kept here, because measuring it every frame is slow */
+  w: number;
+  h: number;
   x: number;
   y: number;
   zoom: number;
@@ -71,7 +91,7 @@ export type View = {
 export function createLand(canvas: HTMLCanvasElement, layout: Layout) {
   const gl = canvas.getContext("webgl2", { antialias: false, alpha: false });
   if (!gl) return null;
-  const u = createProgram(
+  const { u, ready } = createProgram(
     gl,
     `out vec2 uv;void main(){vec2 v=vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.;uv=v;gl_Position=vec4(v,0.,1.);}`,
     `in vec2 uv;out vec4 o;
@@ -123,7 +143,7 @@ export function createLand(canvas: HTMLCanvasElement, layout: Layout) {
       }
       col*=1.+.10*dot(uv,L);col*=mix(.62,1.,rise);o=vec4(col,1.);}`,
   );
-  let ready = false;
+  let filled = false;
   let was = "";
   return {
     setRelief({ w, h, heights }: Relief) {
@@ -147,17 +167,17 @@ export function createLand(canvas: HTMLCanvasElement, layout: Layout) {
         [gl.TEXTURE_WRAP_T, gl.MIRRORED_REPEAT],
       ])
         gl.texParameteri(gl.TEXTURE_2D, k, v);
-      ready = true;
+      filled = true;
       was = "";
     },
-    /** Only repaints when something changed. */
+    /** Only repaints when something changed. False while there is nothing to show yet. */
     draw(s: View) {
-      if (!ready) return;
+      if (!filled || !ready()) return false;
       const density =
         Math.min(devicePixelRatio || 1, 1.5) * Math.max(0.7, s.sharp);
       const key = [
-        canvas.clientWidth,
-        canvas.clientHeight,
+        s.w,
+        s.h,
         density,
         s.x,
         s.y,
@@ -170,9 +190,9 @@ export function createLand(canvas: HTMLCanvasElement, layout: Layout) {
       ]
         .map((v) => v.toFixed(4))
         .join();
-      if (key === was) return;
+      if (key === was) return true;
       was = key;
-      const [w, h] = fit(gl, density);
+      const [w, h] = fit(gl, s, density);
       gl.uniform2f(u("cam"), s.x, s.y);
       gl.uniform2f(u("tilt"), s.tiltX, s.tiltY);
       gl.uniform2f(u("bnd"), ...layout.bounds);
@@ -182,6 +202,7 @@ export function createLand(canvas: HTMLCanvasElement, layout: Layout) {
       gl.uniform1f(u("focus"), s.focus);
       gl.uniform1f(u("night"), s.night);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
+      return true;
     },
   };
 }
@@ -207,7 +228,7 @@ export function createPaper(canvas: HTMLCanvasElement, max: number) {
     premultipliedAlpha: true,
   });
   if (!gl) return null;
-  const u = createProgram(
+  const { u, ready } = createProgram(
     gl,
     `layout(location=0) in vec4 a;layout(location=1) in vec4 b;
     uniform float t,asp,zoom,size,sort,night;uniform vec2 cam,mouse,hole,holeR;
@@ -268,7 +289,12 @@ export function createPaper(canvas: HTMLCanvasElement, max: number) {
       gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
     },
     draw(s: Scatter) {
-      const [w, h] = fit(gl, Math.min(devicePixelRatio || 1, 1.75) * s.sharp);
+      if (!ready()) return;
+      const [w, h] = fit(
+        gl,
+        s,
+        Math.min(devicePixelRatio || 1, 1.75) * s.sharp,
+      );
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
       if (s.sort >= 1) return;

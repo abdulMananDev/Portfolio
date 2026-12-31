@@ -164,6 +164,17 @@ p {
   transform: skewX(-9deg);
 }
 
+/* Sections still waiting to be laid out while the page opens. See lib/early.ts */
+[data-early] footer,
+[data-early="3"] main > :nth-child(n + 3),
+[data-early="4"] main > :nth-child(n + 4),
+[data-early="5"] main > :nth-child(n + 5),
+[data-early="6"] main > :nth-child(n + 6),
+[data-early="7"] main > :nth-child(n + 7) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1000px;
+}
+
 /* The menu speaks in the same wide voice as the posters */
 .nav-item {
   height: var(--nav);
