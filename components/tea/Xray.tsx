@@ -8,7 +8,7 @@ const rows: { kind: string; see: string; read: string }[] = [
     kind: "crumb",
     see: "Transparency / Batch No. 14",
     read: `"@type": "BreadcrumbList"
-Home > Transparency > Batch No. 14`,
+Home > Transparency > Batch No. 14…`,
   },
   {
     kind: "title",

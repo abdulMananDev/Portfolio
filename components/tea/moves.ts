@@ -32,9 +32,9 @@ export const moves: Move[] = [
   },
   {
     group: "Get found",
-    where: "every page",
+    where: "the main pages",
     title: "One true address for each page",
-    text: "Each page names its own address, so none of them passes itself off as the homepage by mistake.",
+    text: "The main pages and every article name their own address, so they don’t pass themselves off as the homepage.",
     code: `// app/faq/page.tsx
 alternates: { canonical: "/faq" },
 

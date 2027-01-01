@@ -368,7 +368,7 @@
   padding: clamp(9px, 0.9vw, 18px) 8px;
   background: #ffe3a3;
   color: #062a1d;
-  font-size: clamp(15px, 1.4vw, 26px);
+  font-size: clamp(14px, 1.4vw, 26px);
   font-weight: 850;
   font-stretch: 108%;
   letter-spacing: -0.03em;
@@ -502,6 +502,9 @@
   }
   .links ul {
     min-height: 250px;
+  }
+  .web button {
+    font-stretch: 100%;
   }
   .line > p,
   .line:not([data-kind="title"]) p {
