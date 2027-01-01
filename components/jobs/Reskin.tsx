@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { useWords } from "@/components/language/Speak";
 import { useSeen } from "./useSeen";
 import css from "./jobs.module.css";
 
@@ -16,6 +17,7 @@ const sections = [
 ];
 
 export default function Reskin() {
+  const { t } = useWords();
   const ref = useRef<HTMLDivElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const [second, setSecond] = useState(false);
@@ -30,13 +32,15 @@ export default function Reskin() {
     <div>
       <div ref={ref} className={css.board} data-second={second}>
         <p aria-live="polite">
-          {second
-            ? "Indonesia Digital Economy Dashboard"
-            : "ICDT Trade Dashboard"}
+          {t(
+            second
+              ? "Indonesia Digital Economy Dashboard"
+              : "ICDT Trade Dashboard",
+          )}
         </p>
         <div
           role="img"
-          aria-label="A dashboard of eight sections with maps and charts"
+          aria-label={t("A dashboard of eight sections with maps and charts")}
           className={css.sections}
         >
           {sections.map((d, i) => (
@@ -61,9 +65,9 @@ export default function Reskin() {
             setSecond(!second);
           }}
         >
-          {second ? "Back to the first" : "Re-skin it"}
+          {t(second ? "Back to the first" : "Re-skin it")}
         </button>
-        <p>Same eight sections, a new country.</p>
+        <p>{t("Same eight sections, a new country.")}</p>
       </div>
     </div>
   );

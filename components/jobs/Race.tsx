@@ -1,16 +1,19 @@
 "use client";
 import { useEffect, useRef } from "react";
+import { useWords } from "@/components/language/Speak";
+import { msg } from "@/lib/i18n/words";
 import { useSeen } from "./useSeen";
 import css from "./jobs.module.css";
 
 /** Sixty tiles per map. Played ten times faster than life. */
 const TILES = 60;
 const lanes = [
-  { name: "Before", seconds: 60 },
-  { name: "After", seconds: 10 },
+  { name: msg("Before"), seconds: 60 },
+  { name: msg("After"), seconds: 10 },
 ];
 
 export default function Race() {
+  const { t, rich } = useWords();
   const ref = useRef<HTMLDivElement>(null);
   const frame = useRef(0);
 
@@ -48,15 +51,17 @@ export default function Race() {
       <div
         ref={ref}
         role="img"
-        aria-label="Two maps loading side by side. The old one takes 60 seconds, the new one 10."
+        aria-label={t(
+          "Two maps loading side by side. The old one takes 60 seconds, the new one 10.",
+        )}
         className={css.race}
       >
         {lanes.map((lane) => (
           <div key={lane.name} data-lane data-done="true" className={css.lane}>
             <p>
-              <span>{lane.name}</span>
+              <span>{t(lane.name)}</span>
               <span className={css.clock}>
-                <b>{lane.seconds}</b> seconds
+                {rich("{n} seconds", { n: <b>{lane.seconds}</b> })}
               </span>
             </p>
             <div data-tiles className={css.tiles}>
@@ -69,9 +74,9 @@ export default function Race() {
       </div>
       <div className={css.under}>
         <button type="button" className="btn" onClick={run} data-needs-script>
-          Run it again
+          {t("Run it again")}
         </button>
-        <p>Shown at ten times the real speed.</p>
+        <p>{t("Shown at ten times the real speed.")}</p>
       </div>
     </div>
   );

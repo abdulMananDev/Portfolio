@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
+import { useWords } from "./language/Speak";
 import { art, type Pointer } from "@/lib/art";
 
 /** A project's drawing. It draws itself in, then follows the pointer. */
@@ -12,6 +13,7 @@ export default function ProjectArt({
 }) {
   const ref = useRef<SVGSVGElement>(null);
   const { alt, viewBox, fit, draw } = art[slug];
+  const { t } = useWords();
 
   useEffect(() => {
     const svg = ref.current;
@@ -81,11 +83,11 @@ export default function ProjectArt({
     <svg
       ref={ref}
       role="img"
-      aria-label={alt}
+      aria-label={t(alt)}
       viewBox={viewBox}
       preserveAspectRatio={fit}
       className={`art ${className}`}
-      dangerouslySetInnerHTML={{ __html: draw() }}
+      dangerouslySetInnerHTML={{ __html: draw(t) }}
     />
   );
 }

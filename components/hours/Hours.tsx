@@ -10,16 +10,15 @@ import {
 import {
   cities,
   cityOf,
-  clock,
   compare,
   DAY,
   FROM,
-  length,
   type Span,
   TO,
   total,
   visitorZone,
 } from "./time";
+import { useWords } from "@/components/language/Speak";
 import { useMinute } from "./useMinute";
 import css from "./hours.module.css";
 
@@ -32,10 +31,9 @@ const starts = Array.from(
 
 const place = ([a, b]: Span) =>
   ({ "--a": a / 24, "--w": (b - a) / 24 }) as CSSProperties;
-const list = (spans: Span[], to: (h: number) => number = (h) => h) =>
-  spans.map(([a, b]) => `${clock(to(a))} to ${clock(to(b))}`).join(" and ");
 
 export default function Hours() {
+  const { t, rich, list, clock, length } = useWords();
   const minute = useMinute();
   const [picked, setPicked] = useState<string>();
   const [start, setStart] = useState(9);
@@ -48,6 +46,12 @@ export default function Hours() {
   const day = compare(zone, new Date(minute * 60000));
   const shared = day.shared(start);
   const [amount, unit] = length(total(shared));
+  const spans = (to: (h: number) => number) =>
+    list(
+      shared.map(([a, b]) =>
+        t("{from} to {to}", { from: clock(to(a)), to: clock(to(b)) }),
+      ),
+    );
   const awake = day.delhi >= FROM && day.delhi < TO;
 
   // When little is shared, find the smallest change that helps most
@@ -91,12 +95,12 @@ export default function Hours() {
     <div data-needs-script className={minute ? css.tool : css.unset}>
       <div className={css.top}>
         <label className={css.pick}>
-          <span>Where you are</span>
+          <span>{t("Where you are")}</span>
           <select value={zone} onChange={(e) => setPicked(e.target.value)}>
-            {!known && <option value={here}>{cityOf(here)}</option>}
+            {!known && <option value={here}>{t(cityOf(here))}</option>}
             {cities.map(([name, z]) => (
               <option key={z} value={z}>
-                {name}
+                {t(name)}
               </option>
             ))}
           </select>
@@ -106,26 +110,31 @@ export default function Hours() {
           <span>
             {unit}
             <br />
-            together
+            {t("together")}
           </span>
         </p>
       </div>
 
       <div className={css.chart} data-dragging={dragging || undefined}>
         <p className={css.name}>
-          <b>You</b>, {clock(start)} to {clock(start + DAY)}
+          {rich("{who}, {from} to {to}", {
+            who: <b>{t("You")}</b>,
+            from: clock(start),
+            to: clock(start + DAY),
+          })}
         </p>
-        <div className={css.lanes}>
+        {/* Time runs left to right in every language */}
+        <div className={css.lanes} dir="ltr">
           <div
             className={css.you}
             style={place([start, start + DAY])}
             role="slider"
             tabIndex={0}
-            aria-label="When your day starts"
+            aria-label={t("When your day starts")}
             aria-valuemin={EARLIEST}
             aria-valuemax={LATEST}
             aria-valuenow={start}
-            aria-valuetext={`${clock(start)}, ${amount} ${unit} together`}
+            aria-valuetext={`${clock(start)}, ${amount} ${unit} ${t("together")}`}
             onKeyDown={onKeyDown}
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}
@@ -133,7 +142,7 @@ export default function Hours() {
             onPointerCancel={drop}
           >
             <MoveHorizontal aria-hidden size={26} strokeWidth={2.75} />
-            <span className={css.drag}>Drag your day</span>
+            <span className={css.drag}>{t("Drag your day")}</span>
           </div>
           {day.mine.map((s, i) => (
             <div key={i} className={css.me} style={place(s)} />
@@ -143,35 +152,44 @@ export default function Hours() {
           ))}
           <div className={css.now} style={place([day.now, day.now])}>
             <span data-late={day.now > 17 || undefined}>
-              Now, {clock(day.now)}
+              {t("Now, {time}", { time: clock(day.now) })}
             </span>
           </div>
         </div>
-        <div className={css.ticks} aria-hidden>
+        <div className={css.ticks} dir="ltr" aria-hidden>
           {[0, 6, 12, 18, 24].map((h) => (
             <span key={h}>{clock(h)}</span>
           ))}
         </div>
         <p className={css.name}>
-          <b>Me</b>, {clock(FROM)} to {clock(TO)} in Delhi
+          {rich("{who}, {from} to {to} in Delhi", {
+            who: <b>{t("Me")}</b>,
+            from: clock(FROM),
+            to: clock(TO),
+          })}
         </p>
       </div>
 
       <div className={css.foot}>
         <p>
           {shared.length
-            ? `We share ${list(shared)} your time. That's ${list(shared, day.toDelhi)} for me.`
-            : "Our days miss each other like this. Move yours and see."}
+            ? t("We share {yours} your time. That's {mine} for me.", {
+                yours: spans((h) => h),
+                mine: spans(day.toDelhi),
+              })
+            : t("Our days miss each other like this. Move yours and see.")}
           {total(shared) < 4 && gain >= 1 && (
             <button type="button" className="link" onClick={() => move(better)}>
-              Start at {clock(better)} and get{" "}
-              {length(total(day.shared(better))).join(" ")}
+              {t("Start at {time} and get {length}", {
+                time: clock(better),
+                length: length(total(day.shared(better))).join(" "),
+              })}
             </button>
           )}
         </p>
         <p>
-          It&rsquo;s {clock(day.delhi)} in Delhi.{" "}
-          {awake ? "That's inside my hours." : "I'm back from 7am."}
+          {t("It’s {time} in Delhi.", { time: clock(day.delhi) })}{" "}
+          {t(awake ? "That's inside my hours." : "I'm back from 7am.")}
         </p>
       </div>
     </div>

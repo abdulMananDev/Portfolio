@@ -1,10 +1,12 @@
 "use client";
 import { useState } from "react";
+import { useWords } from "@/components/language/Speak";
 import { groups, moves } from "./moves";
 import css from "./tea.module.css";
 
 /** A results page where every result is one SEO move, with its real code. */
 export default function Results() {
+  const { t } = useWords();
   const [group, setGroup] = useState<string>("All");
   const [open, setOpen] = useState(0);
   const shown = moves
@@ -28,12 +30,12 @@ export default function Results() {
             strokeWidth="3.4"
           />
         </svg>
-        how do you fix what search says about a brand?
+        {t("how do you fix what search says about a brand?")}
       </p>
       <div
         className={css.filters}
         role="group"
-        aria-label="Show"
+        aria-label={t("Show")}
         data-needs-script
       >
         {["All", ...groups].map((g) => (
@@ -43,7 +45,7 @@ export default function Results() {
             aria-pressed={group === g}
             onClick={() => pick(g)}
           >
-            {g}{" "}
+            {t(g)}{" "}
             <span>
               {g === "All"
                 ? moves.length
@@ -57,7 +59,7 @@ export default function Results() {
           {shown.map((m) => (
             <li key={m.title} data-open={m.i === open}>
               <p className={css.where}>
-                {m.where} <span>{m.group}</span>
+                <bdi>{t(m.where)}</bdi> <span>{t(m.group)}</span>
               </p>
               <h3>
                 <button
@@ -65,17 +67,25 @@ export default function Results() {
                   aria-expanded={m.i === open}
                   onClick={() => setOpen(m.i)}
                 >
-                  {m.title}
+                  {t(m.title)}
                 </button>
               </h3>
-              <p>{m.text}</p>
-              {m.i === open && <pre className={css.inline}>{m.code}</pre>}
+              <p>{t(m.text)}</p>
+              {m.i === open && (
+                <pre className={css.inline} dir="ltr" lang="en">
+                  {m.code}
+                </pre>
+              )}
             </li>
           ))}
         </ol>
         <div className={css.code} aria-hidden="true">
-          <p>{moves[open].where}</p>
-          <pre key={open}>{moves[open].code}</pre>
+          <p>
+            <bdi>{t(moves[open].where)}</bdi>
+          </p>
+          <pre key={open} dir="ltr" lang="en">
+            {moves[open].code}
+          </pre>
         </div>
       </div>
     </div>

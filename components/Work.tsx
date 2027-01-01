@@ -1,12 +1,14 @@
 "use client";
 import { projects } from "@/lib/projects";
+import { useWords } from "./language/Speak";
 import Poster from "./Poster";
 
 export default function Work() {
+  const { t } = useWords();
   return (
     <section id="work" aria-labelledby="work-title">
       <h2 id="work-title" className="sr-only">
-        Selected work
+        {t("Selected work")}
       </h2>
       {projects.map((p) => (
         <div key={p.slug} className="contents">

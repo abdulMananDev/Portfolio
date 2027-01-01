@@ -1,10 +1,12 @@
 "use client";
 import { useRef } from "react";
+import { useWords } from "@/components/language/Speak";
 import { useSeen } from "./useSeen";
 import css from "./jobs.module.css";
 
 /** A hundred visits, and the 35 that arrived after the move. */
 export default function Visits() {
+  const { t } = useWords();
   const ref = useRef<HTMLDivElement>(null);
   useSeen(
     ref,
@@ -16,7 +18,9 @@ export default function Visits() {
       <div
         ref={ref}
         role="img"
-        aria-label="135 dots: 100 for the visits before, and 35 more in blue"
+        aria-label={t(
+          "135 dots: 100 for the visits before, and 35 more in blue",
+        )}
         className={css.visits}
       >
         {Array.from({ length: 135 }, (_, i) => (
@@ -28,7 +32,7 @@ export default function Visits() {
         ))}
       </div>
       <p className={css.under}>
-        For every 100 visits from search before, 135 after.
+        {t("For every 100 visits from search before, 135 after.")}
       </p>
     </div>
   );

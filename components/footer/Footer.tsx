@@ -1,3 +1,4 @@
+import Languages from "@/components/language/Languages";
 import BuiltWith from "./BuiltWith";
 import DelhiNow from "./DelhiNow";
 import ToTop from "./ToTop";
@@ -11,9 +12,10 @@ export default function Footer() {
           <BuiltWith />
           <ToTop />
         </div>
-        <p className="mt-10 md:mt-14 text-base font-extrabold">
-          Abdul Manan Malik
-        </p>
+        <div className="mt-10 md:mt-14 flex flex-wrap items-center justify-between gap-x-10 gap-y-4 text-base">
+          <p className="font-extrabold">Abdul Manan Malik</p>
+          <Languages className="flex flex-wrap max-md:-ms-4 md:-me-4" />
+        </div>
       </div>
     </footer>
   );

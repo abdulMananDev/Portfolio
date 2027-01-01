@@ -253,12 +253,13 @@
 }
 .found li {
   position: relative;
-  padding: clamp(14px, 1.2vw, 22px) 0 clamp(14px, 1.2vw, 22px) 22px;
+  padding-block: clamp(14px, 1.2vw, 22px);
+  padding-inline-start: 22px;
 }
 .found li[data-open="true"]::before {
   content: "";
   position: absolute;
-  left: 0;
+  inset-inline-start: 0;
   top: 18px;
   bottom: 18px;
   width: 8px;
@@ -281,7 +282,7 @@
 .found h3 button {
   position: static;
   padding-block: 3px;
-  text-align: left;
+  text-align: start;
   font-size: clamp(20px, 1.75vw, 32px);
   font-weight: 850;
   font-stretch: 112%;
@@ -436,7 +437,7 @@
   align-items: flex-start;
   width: 100%;
   padding: 22px var(--x);
-  text-align: left;
+  text-align: start;
   font-size: clamp(18px, 1.5vw, 26px);
   font-weight: 900;
   font-stretch: 118%;

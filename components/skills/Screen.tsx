@@ -1,5 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { useWords } from "@/components/language/Speak";
+import { msg } from "@/lib/i18n/words";
 import type { SkillId } from "./skills-data";
 import StateMap from "./StateMap";
 import css from "./skills.module.css";
@@ -7,15 +9,14 @@ import css from "./skills.module.css";
 /** Made-up orders for one week */
 const online = [18, 24, 21, 30, 38, 52, 44];
 const shop = [12, 9, 14, 16, 22, 35, 31];
-const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-const channels = ["All", "Online", "Shop"] as const;
+const channels = ["All", "Online", "Shop"].map(msg);
 const places = [
-  ["Austin", "Texas"],
-  ["Seattle", "Washington"],
-  ["Chicago", "Illinois"],
-  ["Denver", "Colorado"],
-  ["Atlanta", "Georgia"],
-  ["Phoenix", "Arizona"],
+  [msg("Austin"), "Texas"],
+  [msg("Seattle"), "Washington"],
+  [msg("Chicago"), "Illinois"],
+  [msg("Denver"), "Colorado"],
+  [msg("Atlanta"), "Georgia"],
+  [msg("Phoenix"), "Arizona"],
 ];
 /** The same week by the hour, for when there is no chart */
 const hours = Array.from({ length: 84 }, (_, i) => {
@@ -32,7 +33,10 @@ const calm = () =>
 
 /** A small working product. Each missing skill breaks it in its own way. */
 export default function Screen({ off }: { off: Set<SkillId> }) {
-  const [channel, setChannel] = useState<(typeof channels)[number]>("All");
+  const words = useWords();
+  const { t, rich } = words;
+  const days = words.days();
+  const [channel, setChannel] = useState("All");
   const [extra, setExtra] = useState(0);
   const [arrived, setArrived] = useState(PIECES);
   const root = useRef<HTMLDivElement>(null);
@@ -86,8 +90,9 @@ export default function Screen({ off }: { off: Set<SkillId> }) {
     return (
       <div ref={root} className={`${css.screen} ${css.blank}`}>
         <p className="display">
-          This is why you hire a{" "}
-          <span className="whitespace-nowrap">front-end</span> developer.
+          {rich("This is why you hire a {kind} developer.", {
+            kind: <span className="whitespace-nowrap">{t("front-end")}</span>,
+          })}
         </p>
       </div>
     );
@@ -104,7 +109,7 @@ export default function Screen({ off }: { off: Set<SkillId> }) {
 
   // Without design, the page drops every class and falls back to the browser
   const raw = off.has("design");
-  const dayName = (i: number) => (broken && i === 3 ? "Wed" : days[i]);
+  const dayName = (i: number) => (broken && i === 3 ? days[2] : days[i]);
   const c = (name: string) => (raw ? undefined : name);
 
   return (
@@ -113,8 +118,12 @@ export default function Screen({ off }: { off: Set<SkillId> }) {
       className={`${css.screen} ${off.has("access") ? css.faint : ""} ${raw ? css.raw : ""}`}
     >
       <div className={c(css.head)}>
-        <h3 className={c(css.title)}>Orders this week</h3>
-        <div className={c(css.tabs)} role="group" aria-label="Show orders from">
+        <h3 className={c(css.title)}>{t("Orders this week")}</h3>
+        <div
+          className={c(css.tabs)}
+          role="group"
+          aria-label={t("Show orders from")}
+        >
           {channels.map((name) => (
             <button
               key={name}
@@ -122,7 +131,7 @@ export default function Screen({ off }: { off: Set<SkillId> }) {
               aria-pressed={channel === name}
               onClick={() => setChannel(name)}
             >
-              {name}
+              {t(name)}
             </button>
           ))}
         </div>
@@ -132,7 +141,7 @@ export default function Screen({ off }: { off: Set<SkillId> }) {
         <div className={c(css.left)}>
           {here(3) && (
             <p className={c(css.sum)}>
-              <b>{broken ? "NaN" : total}</b> orders
+              {rich("{n} orders", { n: <b>{broken ? "NaN" : total}</b> })}
             </p>
           )}
           {here(2) && !off.has("data") && !raw && (
@@ -153,7 +162,7 @@ export default function Screen({ off }: { off: Set<SkillId> }) {
             viewBox="0 0 700 440"
             width="46%"
             role="img"
-            aria-label="Orders by day"
+            aria-label={t("Orders by day")}
           >
             {rows.map((n, i) => (
               <g key={days[i]}>
@@ -199,10 +208,12 @@ export default function Screen({ off }: { off: Set<SkillId> }) {
 
       {here(5) ? (
         <p className={c(css.feed)} data-live={live || undefined}>
-          {live ? `New order from ${city}` : "Last updated yesterday"}
+          {live
+            ? t("New order from {city}", { city: t(city) })
+            : t("Last updated yesterday")}
         </p>
       ) : (
-        <p className={c(css.feed)}>Loading…</p>
+        <p className={c(css.feed)}>{t("Loading…")}</p>
       )}
     </div>
   );

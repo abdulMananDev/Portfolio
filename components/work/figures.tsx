@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
+import { fitText } from "@/lib/i18n/fit";
+import type { Words } from "@/lib/i18n/words";
 import Race from "@/components/jobs/Race";
 import Access from "./Access";
 import Figure from "./Figure";
@@ -25,6 +27,7 @@ function T({
   size = 28,
   fill = P,
   mid,
+  fit,
   children,
 }: {
   x: number;
@@ -32,8 +35,11 @@ function T({
   size?: number;
   fill?: string;
   mid?: boolean;
+  /** The room there is. Translations can be longer, so their letters shrink */
+  fit?: number;
   children: ReactNode;
 }) {
+  if (fit && typeof children === "string") size = fitText(children, size, fit);
   return (
     <text
       x={x}
@@ -149,12 +155,12 @@ export type Figures = {
   outcome: ReactNode;
 };
 
-export const figures: Record<string, Figures> = {
-  sayline: {
+export const figures: Record<string, (words: Words) => Figures> = {
+  sayline: ({ t }) => ({
     overview: (
       <Figure
         box="0 0 640 540"
-        alt="A brand's pages go into Sayline, and answers come out in a chat widget on the brand's own site."
+        alt={t("A brand's pages go into Sayline, and answers come out in a chat widget on the brand's own site.")}
       >
         {many(3, (i) => (
           <g key={i}>
@@ -191,17 +197,17 @@ export const figures: Record<string, Figures> = {
         <rect x="36" y="414" width="145" height="26" fill={P} opacity=".3" />
         <g className="pop" style={wait(0.7)}>
           <path d="M290 322H606V376H290Z" fill={P} />
-          <T x={308} y={359} fill={B}>
-            Can I return this?
+          <T x={308} y={359} fill={B} fit={280}>
+            {t("Can I return this?")}
           </T>
         </g>
         <g className="pop" style={wait(1.1)}>
           <path d="M240 394H606V482H282L240 512Z" fill={H} />
-          <T x={260} y={431} fill={OH}>
-            Yes. Returns are free
+          <T x={260} y={431} fill={OH} fit={330}>
+            {t("Yes. Returns are free")}
           </T>
-          <T x={260} y={466} fill={OH}>
-            for 30 days.
+          <T x={260} y={466} fill={OH} fit={330}>
+            {t("for 30 days.")}
           </T>
         </g>
       </Figure>
@@ -209,7 +215,7 @@ export const figures: Record<string, Figures> = {
     problem: (
       <Figure
         box="0 0 640 480"
-        alt="A page of neat script, with one line wandering off the page to promise 90% off."
+        alt={t("A page of neat script, with one line wandering off the page to promise 90% off.")}
       >
         <rect width="400" height="480" fill={P} />
         {many(9, (i) =>
@@ -230,8 +236,8 @@ export const figures: Record<string, Figures> = {
         />
         <g className="pop" style={wait(0.8)}>
           <rect x="424" y="36" width="216" height="64" fill={H} />
-          <T x={532} y={80} size={34} fill={OH} mid>
-            “90% off!”
+          <T x={532} y={80} size={34} fill={OH} mid fit={196}>
+            {t("“90% off!”")}
           </T>
         </g>
       </Figure>
@@ -239,20 +245,20 @@ export const figures: Record<string, Figures> = {
     built: [
       <Access
         key="a"
-        label="Ask as"
-        people={["Brand A", "Brand B", "Brand C"]}
+        label={t("Ask as")}
+        people={[..."ABC"].map((letter) => t("Brand {letter}", { letter }))}
         rows={[
-          { text: "Brand A’s returns policy", who: 0 },
-          { text: "Brand B’s price list", who: 1 },
-          { text: "Brand A’s product pages", who: 0 },
-          { text: "Brand C’s approved claims", who: 2 },
+          { text: t("Brand A’s returns policy"), who: 0 },
+          { text: t("Brand B’s price list"), who: 1 },
+          { text: t("Brand A’s product pages"), who: 0 },
+          { text: t("Brand C’s approved claims"), who: 2 },
         ]}
-        note="Same query, different brand. The database decides what comes back."
+        note={t("Same query, different brand. The database decides what comes back.")}
       />,
       <Figure
         key="b"
         box="0 0 640 420"
-        alt="Three brands' daily use as bars. The busiest one stops at the cap."
+        alt={t("Three brands' daily use as bars. The busiest one stops at the cap.")}
       >
         {[190, 120, 290].map((h, i) => (
           <g key={i}>
@@ -265,8 +271,8 @@ export const figures: Record<string, Figures> = {
               height={h}
               fill={i === 2 ? H : P}
             />
-            <T x={i * 220} y={410}>
-              Brand {"ABC"[i]}
+            <T x={i * 220} y={410} fit={200}>
+              {t("Brand {letter}", { letter: "ABC"[i] })}
             </T>
           </g>
         ))}
@@ -280,18 +286,18 @@ export const figures: Record<string, Figures> = {
           strokeWidth="6"
           strokeDasharray="14 10"
         />
-        <T x={540} y={50} mid>
-          Blocked
-        </T>
+        <T x={540} y={50} mid fit={176}>
+            {t("Blocked")}
+          </T>
         <rect y="74" width="640" height="10" fill={P} />
-        <T x={0} y={58} size={34}>
-          Daily cap
-        </T>
+        <T x={0} y={58} size={34} fit={420}>
+            {t("Daily cap")}
+          </T>
       </Figure>,
       <Figure
         key="c"
         box="0 0 640 420"
-        alt="Tidy pages go through Cheerio and messy pages through Gemini. Both come out as clean knowledge."
+        alt={t("Tidy pages go through Cheerio and messy pages through Gemini. Both come out as clean knowledge.")}
       >
         <rect width="150" height="150" fill={P} />
         {many(4, (i) => (
@@ -334,37 +340,37 @@ export const figures: Record<string, Figures> = {
         </T>
         <g className="pop" style={wait(0.6)}>
           <rect x="400" y="90" width="240" height="160" fill={H} />
-          <T x={520} y={164} size={33} fill={OH} mid>
-            Clean
+          <T x={520} y={164} size={33} fill={OH} mid fit={220}>
+            {t("Clean")}
           </T>
-          <T x={520} y={200} size={33} fill={OH} mid>
-            knowledge
+          <T x={520} y={200} size={33} fill={OH} mid fit={220}>
+            {t("knowledge")}
           </T>
         </g>
-        <T x={0} y={395}>
-          Tidy or messy, it reads both.
-        </T>
+        <T x={0} y={395} fit={640}>
+            {t("Tidy or messy, it reads both.")}
+          </T>
       </Figure>,
     ],
     outcome: (
       <Shot
         slug="sayline"
-        alt="Sayline's homepage: Your brand's claims, cleared before they ship"
+        alt={t("Sayline's homepage: Your brand's claims, cleared before they ship")}
       />
     ),
-  },
+  }),
 
-  "territory-intelligence": {
+  "territory-intelligence": ({ t }) => ({
     overview: (
       <Figure
         box="0 0 640 500"
-        alt="Excel files, APIs and CRM exports flow into one screen of maps, charts and dashboards."
+        alt={t("Excel files, APIs and CRM exports flow into one screen of maps, charts and dashboards.")}
       >
-        {["Excel", "API", "CRM"].map((t, i) => (
-          <g key={t}>
+        {["Excel", "API", "CRM"].map((name, i) => (
+          <g key={name}>
             <rect x={i * 220} width="200" height="76" fill={P} />
             <T x={i * 220 + 100} y={50} size={36} fill={B} mid>
-              {t}
+              {name}
             </T>
             <Line
               d={`M${i * 220 + 100} 76V${i === 1 ? 170 : 122}${i === 1 ? "" : "H320V170"}`}
@@ -404,7 +410,7 @@ export const figures: Record<string, Figures> = {
     problem: (
       <Figure
         box="0 0 640 480"
-        alt="A browser window buried in map markers, with a message saying the page isn't responding."
+        alt={t("A browser window buried in map markers, with a message saying the page isn't responding.")}
       >
         <Win x={0} y={0} w={640} h={480} />
         {scatter.map(([x, y], i) => (
@@ -420,11 +426,11 @@ export const figures: Record<string, Figures> = {
             stroke={B}
             strokeWidth="8"
           />
-          <T x={320} y={244} size={36} fill={OH} mid>
-            Page not responding
+          <T x={320} y={244} size={36} fill={OH} mid fit={410}>
+            {t("Page not responding")}
           </T>
-          <T x={320} y={298} size={36} fill={OH} mid>
-            60 seconds…
+          <T x={320} y={298} size={36} fill={OH} mid fit={410}>
+            {t("60 seconds…")}
           </T>
         </g>
       </Figure>
@@ -433,11 +439,11 @@ export const figures: Record<string, Figures> = {
       <Figure
         key="a"
         box="0 0 640 400"
-        alt="Before, heavy maths blocked the main thread. After, it runs in a worker and the page stays free."
+        alt={t("Before, heavy maths blocked the main thread. After, it runs in a worker and the page stays free.")}
       >
-        <T x={0} y={28}>
-          Before
-        </T>
+        <T x={0} y={28} fit={640}>
+            {t("Before")}
+          </T>
         <rect y="46" width="640" height="84" fill={P} opacity=".16" />
         <rect
           className="grow"
@@ -446,12 +452,12 @@ export const figures: Record<string, Figures> = {
           height="84"
           fill={P}
         />
-        <T x={20} y={99} fill={B}>
-          Page frozen
-        </T>
-        <T x={0} y={190}>
-          After
-        </T>
+        <T x={20} y={99} fill={B} fit={520}>
+            {t("Page frozen")}
+          </T>
+        <T x={0} y={190} fit={640}>
+            {t("After")}
+          </T>
         <rect y="208" width="640" height="84" fill={P} opacity=".16" />
         {many(9, (i) => (
           <rect
@@ -474,20 +480,20 @@ export const figures: Record<string, Figures> = {
           height="84"
           fill={H}
         />
-        <T x={20} y={353} fill={OH}>
-          Web Worker does the maths
-        </T>
+        <T x={20} y={353} fill={OH} fit={440}>
+            {t("Web Worker does the maths")}
+          </T>
       </Figure>,
       <Figure
         key="b"
         box="0 0 640 400"
-        alt="Three products, Optimize, Visualize and Route, standing on one codebase."
+        alt={t("Three products, Optimize, Visualize and Route, standing on one codebase.")}
       >
-        {["Optimize", "Visualize", "Route"].map((t, i) => (
-          <g key={t}>
+        {[t("Optimize"), t("Visualize"), t("Route")].map((name, i) => (
+          <g key={name}>
             <rect x={i * 220} y="44" width="200" height="220" fill={P} />
-            <T x={i * 220} y={28}>
-              {t}
+            <T x={i * 220} y={28} fit={205}>
+              {name}
             </T>
           </g>
         ))}
@@ -519,14 +525,14 @@ export const figures: Record<string, Figures> = {
           />
         ))}
         <rect y="276" width="640" height="104" fill={H} />
-        <T x={320} y={344} size={48} fill={OH} mid>
-          One codebase
-        </T>
+        <T x={320} y={344} size={48} fill={OH} mid fit={600}>
+            {t("One codebase")}
+          </T>
       </Figure>,
       <Figure
         key="c"
         box="0 0 640 420"
-        alt="A scoreboard of four reports. One is still loading in its own frame while the others already work."
+        alt={t("A scoreboard of four reports. One is still loading in its own frame while the others already work.")}
       >
         <rect width="640" height="420" fill={P} />
         {many(4, (i) => (
@@ -564,22 +570,22 @@ export const figures: Record<string, Figures> = {
             fill={P}
           />
         ))}
-        <T x={475} y={304} size={34} fill={OH} mid>
-          Still loading,
-        </T>
-        <T x={475} y={344} size={34} fill={OH} mid>
-          alone
-        </T>
+        <T x={475} y={304} size={34} fill={OH} mid fit={280}>
+            {t("Still loading,")}
+          </T>
+        <T x={475} y={344} size={34} fill={OH} mid fit={280}>
+            {t("alone")}
+          </T>
       </Figure>,
     ],
     outcome: <Race />,
-  },
+  }),
 
-  leadvector: {
+  leadvector: ({ t }) => ({
     overview: (
       <Figure
         box="0 0 640 500"
-        alt="Two browser windows: the marketing site at leadvector.ai and the app at app.leadvector.ai."
+        alt={t("Two browser windows: the marketing site at leadvector.ai and the app at app.leadvector.ai.")}
       >
         <Win x={0} y={0} w={460} h={300} url="leadvector.ai" />
         <rect x="36" y="82" width="300" height="34" fill={P} />
@@ -605,7 +611,7 @@ export const figures: Record<string, Figures> = {
     problem: (
       <Figure
         box="0 0 640 480"
-        alt="A wall of decimal scores, with one good lead lost somewhere in the middle."
+        alt={t("A wall of decimal scores, with one good lead lost somewhere in the middle.")}
       >
         {many(60, (i) => {
           const x = (i % 5) * 131;
@@ -637,14 +643,14 @@ export const figures: Record<string, Figures> = {
       <Figure
         key="b"
         box="0 0 640 380"
-        alt="A client's own tools connect through Membrane into LeadVector."
+        alt={t("A client's own tools connect through Membrane into LeadVector.")}
       >
-        {["Companies", "Deals", "Contacts"].map((t, i) => (
-          <g key={t}>
+        {[t("Companies"), t("Deals"), t("Contacts")].map((name, i) => (
+          <g key={name}>
             <Line d={`M180 ${46 + i * 124}H300V170H420`} at={i * 0.1} />
             <rect y={i * 124} width="200" height="92" fill={P} />
-            <T x={100} y={56 + i * 124} size={28} fill={B} mid>
-              {t}
+            <T x={100} y={56 + i * 124} size={28} fill={B} fit={185} mid>
+              {name}
             </T>
           </g>
         ))}
@@ -666,7 +672,7 @@ export const figures: Record<string, Figures> = {
       <Figure
         key="c"
         box="0 0 640 400"
-        alt="The same dashboard on a desktop, a tablet and a phone."
+        alt={t("The same dashboard on a desktop, a tablet and a phone.")}
       >
         {(
           [
@@ -708,16 +714,16 @@ export const figures: Record<string, Figures> = {
     outcome: (
       <Shot
         slug="leadvector"
-        alt="LeadVector's homepage: Generate, Score and Close, with the dashboard below"
+        alt={t("LeadVector's homepage: Generate, Score and Close, with the dashboard below")}
       />
     ),
-  },
+  }),
 
-  "indonesia-dashboard": {
+  "indonesia-dashboard": ({ t, number }) => ({
     overview: (
       <Figure
         box="0 0 640 262"
-        alt="A paper map of Indonesia, from Sumatra to Papua."
+        alt={t("A paper map of Indonesia, from Sumatra to Papua.")}
       >
         {isles.map((d, i) => (
           <path
@@ -733,7 +739,7 @@ export const figures: Record<string, Figures> = {
     problem: (
       <Figure
         box="0 0 640 480"
-        alt="A sheet with row after row of data, far more than a screen can hold. Only a small frame of it is in view."
+        alt={t("A sheet with row after row of data, far more than a screen can hold. Only a small frame of it is in view.")}
       >
         {many(40, (r) => (
           <path
@@ -755,10 +761,10 @@ export const figures: Record<string, Figures> = {
             strokeWidth="12"
           />
           <T x={320} y={248} size={82} fill={OH} mid>
-            50,000
+            {number(50000)}
           </T>
-          <T x={320} y={298} size={34} fill={OH} mid>
-            rows in one list
+          <T x={320} y={298} size={34} fill={OH} mid fit={380}>
+            {t("rows in one list")}
           </T>
         </g>
       </Figure>
@@ -767,7 +773,7 @@ export const figures: Record<string, Figures> = {
       <Figure
         key="a"
         box="0 0 640 420"
-        alt="One island picked on the map opens into its own chart."
+        alt={t("One island picked on the map opens into its own chart.")}
       >
         <g transform="scale(.62)">
           {isles.map((d, i) => (
@@ -777,8 +783,8 @@ export const figures: Record<string, Figures> = {
         <Line d="M232 104V230H300" at={0.1} to={H} />
         <g className="pop" style={wait(0.5)}>
           <rect x="290" y="160" width="350" height="260" fill={H} />
-          <T x={312} y={204} size={32} fill={OH}>
-            Sulawesi
+          <T x={312} y={204} size={32} fill={OH} fit={300}>
+            {t("Sulawesi")}
           </T>
         </g>
         {[64, 104, 82, 160, 122].map((h, i) => (
@@ -798,7 +804,7 @@ export const figures: Record<string, Figures> = {
       <Figure
         key="c"
         box="0 0 640 330"
-        alt="A line chart whose newest point has just arrived."
+        alt={t("A line chart whose newest point has just arrived.")}
       >
         {many(4, (i) => (
           <rect key={i} y={80 + i * 80} width="640" height="5" fill={P} opacity=".3" />
@@ -807,15 +813,15 @@ export const figures: Record<string, Figures> = {
         <g className="pop" style={wait(0.8)}>
           <circle cx="570" cy="70" r="26" fill={H} />
           <rect x="390" y="0" width="140" height="56" fill={H} />
-          <T x={460} y={38} size={32} fill={OH} mid>
-            Just in
+          <T x={460} y={38} size={32} fill={OH} mid fit={124}>
+            {t("Just in")}
           </T>
         </g>
       </Figure>,
       <Figure
         key="d"
         box="0 0 640 380"
-        alt="The Tab and Enter keys, a button with a clear focus ring, and letters at a readable contrast."
+        alt={t("The Tab and Enter keys, a button with a clear focus ring, and letters at a readable contrast.")}
       >
         <rect width="200" height="110" fill={P} />
         <T x={22} y={70} size={42} fill={B}>
@@ -837,22 +843,22 @@ export const figures: Record<string, Figures> = {
           strokeWidth="14"
         />
         <rect x="30" y="172" width="356" height="86" fill={P} />
-        <T x={208} y={228} size={40} fill={B} mid>
-          Open the map
-        </T>
+        <T x={208} y={228} size={40} fill={B} mid fit={330}>
+            {t("Open the map")}
+          </T>
         <rect x="440" width="200" height="288" fill={H} />
         <T x={540} y={172} size={110} fill={OH} mid>
           Aa
         </T>
-        <T x={0} y={345}>
-          Keyboard, screen reader, contrast.
-        </T>
+        <T x={0} y={345} fit={640}>
+            {t("Keyboard, screen reader, contrast.")}
+          </T>
       </Figure>,
     ],
     outcome: (
       <Figure
         box="0 0 640 430"
-        alt="The address idie.bappenas.go.id above 34 tiles, one for each province."
+        alt={t("The address idie.bappenas.go.id above 34 tiles, one for each province.")}
       >
         <rect width="640" height="96" fill={P} />
         <T x={24} y={64} size={46} fill={B}>
@@ -870,18 +876,18 @@ export const figures: Record<string, Figures> = {
             fill={H}
           />
         ))}
-        <T x={0} y={424} size={30}>
-          One tile for each province.
-        </T>
+        <T x={0} y={424} size={30} fit={640}>
+            {t("One tile for each province.")}
+          </T>
       </Figure>
     ),
-  },
+  }),
 
-  upliftarray: {
+  upliftarray: ({ t, days }) => ({
     overview: (
       <Figure
         box="0 0 640 460"
-        alt="A student looks at four counselors and chooses one."
+        alt={t("A student looks at four counselors and chooses one.")}
       >
         {many(4, (i) => (
           <g key={i} transform={`translate(${i * 164} 0)`}>
@@ -898,7 +904,7 @@ export const figures: Record<string, Figures> = {
     problem: (
       <Figure
         box="0 0 640 480"
-        alt="A circle cut into three separate slices, one each for student, counselor and admin."
+        alt={t("A circle cut into three separate slices, one each for student, counselor and admin.")}
       >
         <path d="M312 222V2A238 238 0 0 0 106 346Z" fill={P} />
         <path d="M328 222V2A238 238 0 0 1 534 346Z" fill={H} />
@@ -908,38 +914,38 @@ export const figures: Record<string, Figures> = {
           stroke={P}
           strokeWidth="10"
         />
-        <T x={208} y={196} size={34} fill={B} mid>
-          Student
-        </T>
-        <T x={424} y={196} size={29} fill={OH} mid>
-          Counselor
-        </T>
-        <T x={320} y={392} size={34} mid>
-          Admin
-        </T>
+        <T x={208} y={196} size={34} fill={B} mid fit={150}>
+            {t("Student")}
+          </T>
+        <T x={424} y={196} size={29} fill={OH} mid fit={160}>
+            {t("Counselor")}
+          </T>
+        <T x={320} y={392} size={34} mid fit={240}>
+            {t("Admin")}
+          </T>
       </Figure>
     ),
     built: [
       <Access
         key="a"
-        label="Sign in as"
-        people={["Student", "Counselor", "Admin"]}
+        label={t("Sign in as")}
+        people={[t("Student"), t("Counselor"), t("Admin")]}
         rows={[
-          { text: "Choose a counselor", who: 0 },
-          { text: "Set availability", who: 1 },
-          { text: "Write session notes", who: 1 },
-          { text: "Manage the system", who: 2 },
+          { text: t("Choose a counselor"), who: 0 },
+          { text: t("Set availability"), who: 1 },
+          { text: t("Write session notes"), who: 1 },
+          { text: t("Manage the system"), who: 2 },
         ]}
-        note="Checked on the screen and again on the server."
+        note={t("Checked on the screen and again on the server.")}
       />,
       <Figure
         key="b"
         box="0 0 640 400"
-        alt="A week of open times with one booked."
+        alt={t("A week of open times with one booked.")}
       >
-        {["Mon", "Tue", "Wed", "Thu", "Fri"].map((t, i) => (
-          <T key={t} x={i * 130} y={28}>
-            {t}
+        {days().slice(0, 5).map((day, i) => (
+          <T key={day} x={i * 130} y={28} fit={122}>
+            {day}
           </T>
         ))}
         {many(20, (i) => {
@@ -958,15 +964,15 @@ export const figures: Record<string, Figures> = {
         })}
         <g className="pop" style={wait(0.5)}>
           <rect x="260" y="136" width="120" height="78" fill={H} />
-          <T x={320} y={183} size={23} fill={OH} mid>
-            Booked
+          <T x={320} y={183} size={23} fill={OH} mid fit={110}>
+            {t("Booked")}
           </T>
         </g>
       </Figure>,
       <Figure
         key="c"
         box="0 0 640 380"
-        alt="Two people in two video frames, joined by a live connection."
+        alt={t("Two people in two video frames, joined by a live connection.")}
       >
         {[0, 370].map((x, i) => (
           <g key={x}>
@@ -985,13 +991,13 @@ export const figures: Record<string, Figures> = {
       <Figure
         key="d"
         box="0 0 640 372"
-        alt="Three flows, sign up, book and call, each with a tick."
+        alt={t("Three flows, sign up, book and call, each with a tick.")}
       >
-        {["Sign up", "Book a session", "Join the call"].map((t, i) => (
-          <g key={t}>
+        {[t("Sign up"), t("Book a session"), t("Join the call")].map((name, i) => (
+          <g key={name}>
             <rect y={i * 128} width="640" height="116" fill={P} />
-            <T x={28} y={i * 128 + 74} size={44} fill={B}>
-              {t}
+            <T x={28} y={i * 128 + 74} size={44} fill={B} fit={480}>
+              {name}
             </T>
             <rect x="524" y={i * 128} width="116" height="116" fill={H} />
             <Line
@@ -1006,7 +1012,7 @@ export const figures: Record<string, Figures> = {
     outcome: (
       <Figure
         box="0 0 640 440"
-        alt="Two people talking inside a room with its door shut."
+        alt={t("Two people talking inside a room with its door shut.")}
       >
         <path
           d="M8 440V8H632V440"
@@ -1028,7 +1034,7 @@ export const figures: Record<string, Figures> = {
         <Person x={480} y={440} fill={H} />
       </Figure>
     ),
-  },
+  }),
 };
 
 /** A tea packet with a cup on its label */
@@ -1065,11 +1071,11 @@ function Packet({
 }
 
 /** New Fast Tea has a page of its own, so its drawings are placed by hand there */
-export const teaFigures = {
+export const teaFigures = ({ t }: Words) => ({
   doubt: (
     <Figure
       box="0 0 640 490"
-      alt="A shelf of fifteen matching tea packets. Only one, Batch No. 10, was banned."
+      alt={t("A shelf of fifteen matching tea packets. Only one, Batch No. 10, was banned.")}
     >
       {many(15, (i) =>
         i === 7 ? null : (
@@ -1088,16 +1094,16 @@ export const teaFigures = {
   proof: (
     <Figure
       box="0 0 640 500"
-      alt="A packet of Batch No. 14 beside its lab report: seven dyes tested, none detected."
+      alt={t("A packet of Batch No. 14 beside its lab report: seven dyes tested, none detected.")}
     >
       <Line d="M170 250H270" to={H} />
       <g transform="translate(0 118) scale(1.7)">
         <Packet x={0} y={0} fill={H} label={OH} no="14" />
       </g>
       <rect x="250" width="390" height="500" fill={P} />
-      <T x={278} y={56} size={36} fill={B}>
-        Lab report
-      </T>
+      <T x={278} y={56} size={36} fill={B} fit={340}>
+            {t("Lab report")}
+          </T>
       {many(7, (i) => (
         <g key={i}>
           <rect
@@ -1114,9 +1120,9 @@ export const teaFigures = {
           />
         </g>
       ))}
-      <T x={278} y={464} size={36} fill={B}>
-        None detected
-      </T>
+      <T x={278} y={464} size={36} fill={B} fit={340}>
+            {t("None detected")}
+          </T>
     </Figure>
   ),
-};
+});

@@ -1,5 +1,6 @@
 "use client";
 import { type CSSProperties, useState } from "react";
+import { useWords } from "@/components/language/Speak";
 import css from "./tea.module.css";
 
 /** One article on the live site, line by line: what it shows, and what it tells Google */
@@ -51,22 +52,25 @@ Home > Transparency > Batch No. 14…`,
 ];
 
 export default function Xray() {
+  const { t } = useWords();
   const [at, setAt] = useState(50);
   return (
     <div
       className={css.xray}
+      // The article and its code are English, so they stay left to right
+      dir="ltr"
       style={{ "--at": `${at}%` } as CSSProperties}
       data-needs-script
     >
       <div className={css.sheet}>
         <p className={css.sides} aria-hidden="true">
-          <b>You see</b>
-          <b>Google reads</b>
+          <b>{t("You see")}</b>
+          <b>{t("Google reads")}</b>
         </p>
         {rows.map((r) => (
           <div key={r.read} className={css.line} data-kind={r.kind}>
-            <p>{r.see}</p>
-            <pre>{r.read}</pre>
+            <p lang="en">{r.see}</p>
+            <pre lang="en">{r.read}</pre>
           </div>
         ))}
         <i className={css.beam} aria-hidden="true" />
@@ -75,8 +79,8 @@ export default function Xray() {
           min={0}
           max={100}
           value={at}
-          aria-label="Slide between what you see and what Google reads"
-          aria-valuetext={`${at}% of the page as you see it`}
+          aria-label={t("Slide between what you see and what Google reads")}
+          aria-valuetext={t("{n}% of the page as you see it", { n: at })}
           onChange={(e) => setAt(+e.target.value)}
         />
       </div>

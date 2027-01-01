@@ -9,6 +9,55 @@
  *   Night    the same posters after dark, each in a deeper version of itself
  *   Motion   one curve: quick to start, firm to stop, nothing bounces
  */
+/*
+ * Letters Archivo's trimmed cut lacks. A browser fetches one only when the page
+ * uses it, and English pages never name these fonts at all.
+ */
+@font-face {
+  font-family: "Archivo Europe";
+  src: url("/fonts/archivo-europe.woff2") format("woff2");
+  font-weight: 400 900;
+  font-stretch: 100% 125%;
+  font-display: swap;
+  unicode-range: U+00A1-00FF, U+0131, U+0152-0153, U+201A, U+201E, U+20AC;
+}
+@font-face {
+  font-family: "Roboto Flex Cyrillic";
+  src: url("/fonts/cyrillic.woff2") format("woff2");
+  font-weight: 400 900;
+  font-stretch: 100% 125%;
+  font-display: swap;
+  unicode-range: U+0401, U+0410-044F, U+0451, U+2116;
+}
+@font-face {
+  font-family: "Poppins Devanagari";
+  src: url("/fonts/devanagari-500.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+  unicode-range: U+0900-097F, U+200C-200D, U+25CC;
+}
+@font-face {
+  font-family: "Poppins Devanagari";
+  src: url("/fonts/devanagari-700.woff2") format("woff2");
+  font-weight: 700 799;
+  font-display: swap;
+  unicode-range: U+0900-097F, U+200C-200D, U+25CC;
+}
+@font-face {
+  font-family: "Poppins Devanagari";
+  src: url("/fonts/devanagari-900.woff2") format("woff2");
+  font-weight: 800 900;
+  font-display: swap;
+  unicode-range: U+0900-097F, U+200C-200D, U+25CC;
+}
+@font-face {
+  font-family: "Alexandria Arabic";
+  src: url("/fonts/arabic.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+  unicode-range: U+0600-06FF;
+}
+
 @theme inline {
   --color-paper: var(--paper);
   --color-ink: #0e0e12;
@@ -47,6 +96,35 @@
   --on-art: var(--color-ink);
   --btn-base: var(--color-sun);
   --on-btn-base: var(--color-ink);
+}
+
+/* The extra letters go first: Archivo's stand-in would claim them otherwise */
+/* --fit shrinks the few headlines that run edge to edge on a single line */
+html:lang(es) {
+  --fit: 0.8;
+}
+html:is(:lang(ru), :lang(de)) {
+  --fit: 0.9;
+}
+html:is(:lang(hi), :lang(ar)) {
+  --fit: 0.84;
+}
+html:is(:lang(de), :lang(es)) {
+  --font-sans: "Archivo Europe", var(--font-archivo), system-ui, sans-serif;
+}
+html:lang(ru) {
+  --font-sans:
+    "Roboto Flex Cyrillic", "Archivo Europe", var(--font-archivo), system-ui,
+    sans-serif;
+}
+html:lang(hi) {
+  --font-sans:
+    "Poppins Devanagari", var(--font-archivo), system-ui, sans-serif;
+}
+html:lang(ar) {
+  --font-sans:
+    "Alexandria Arabic", "Archivo Europe", var(--font-archivo), system-ui,
+    sans-serif;
 }
 
 /* A block with its own day and night colours, set by lib/skin.ts */
@@ -128,7 +206,7 @@ p {
   font-stretch: 125%;
   letter-spacing: -0.05em;
   line-height: 0.86;
-  margin-left: -0.045em;
+  margin-inline-start: -0.045em;
   text-wrap: balance;
 }
 .huge {
@@ -141,6 +219,24 @@ p {
 .title {
   font-size: clamp(min(36px, 10vw), 5vw, 100px);
   line-height: 0.92;
+}
+
+/* Accents and umlauts need headroom that plain English capitals do not */
+.display:is(:lang(de), :lang(es), :lang(ru)) {
+  line-height: 0.96;
+}
+.display:lang(ru) {
+  font-stretch: 106%;
+}
+.display:lang(de) {
+  font-stretch: 114%;
+}
+/* These scripts stack marks above and below, and tight spacing would break their joins */
+:is(:lang(hi), :lang(ar)) {
+  letter-spacing: 0 !important;
+}
+:is(.display, .punch, dt, h3, button):is(:lang(hi), :lang(ar)) {
+  line-height: 1.25 !important;
 }
 
 /* A pitch line. Its payoff is pasted on a strip of coloured paper */
@@ -159,7 +255,7 @@ p {
   isolation: isolate;
   display: inline-block;
   padding: 0.14em 0.36em 0.2em;
-  margin-left: 0.07em;
+  margin-inline-start: 0.07em;
   color: var(--on-btn, var(--on-btn-base));
 }
 .punch .strip {
@@ -197,6 +293,36 @@ p {
   letter-spacing: -0.02em;
   text-decoration-thickness: 0.2em;
   text-underline-offset: 0.35em;
+}
+/* The full bar is a tight fit on tablets, more so in longer languages */
+@media (min-width: 768px) and (max-width: 939px) {
+  .nav-item {
+    padding-inline: 9px !important;
+  }
+  .nav-item:not(:lang(en)) {
+    font-size: 14px;
+  }
+}
+/* A language named in its own letters, which the page's fonts may not have */
+.tongue {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 16px;
+  font-family: system-ui, sans-serif;
+  font-weight: 700;
+}
+.tongue:hover,
+.tongue[aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 0.14em;
+  text-underline-offset: 0.3em;
+}
+.tongue[aria-current] {
+  color: var(--color-sun);
+}
+.tongue:focus-visible {
+  outline-offset: -4px;
 }
 .nav-item:hover {
   text-decoration-line: underline;
@@ -253,6 +379,9 @@ p {
   overflow: visible;
 }
 .art text {
+  /* Drawings keep their left and right; only the words inside read the other way */
+  direction: ltr;
+  unicode-bidi: plaintext;
   font-weight: 850;
   font-stretch: 112%;
 }
@@ -352,7 +481,7 @@ p {
   }
   .poster-art {
     position: absolute;
-    right: 0;
+    inset-inline-end: 0;
     bottom: 0;
     width: 60%;
     height: calc(

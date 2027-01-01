@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { useWords } from "@/components/language/Speak";
 import css from "./skills.module.css";
 
 type States = [name: string, path: string][];
@@ -37,6 +38,7 @@ type Props = {
 
 /** Orders by state. The outlines load on their own, so the page opens without them. */
 export default function StateMap({ total, fresh, shift, lit, plain }: Props) {
+  const { t, rich } = useWords();
   const [states, setStates] = useState(loaded);
   const [at, setAt] = useState<string>();
   useEffect(() => {
@@ -61,7 +63,9 @@ export default function StateMap({ total, fresh, shift, lit, plain }: Props) {
       <svg
         viewBox="0 0 975 610"
         role="img"
-        aria-label="Map of the United States, darker where there are more orders"
+        aria-label={t(
+          "Map of the United States, darker where there are more orders",
+        )}
         className={plain ? undefined : css.map}
         {...(plain && { width: "46%" })}
         onPointerOver={(e) =>
@@ -83,10 +87,10 @@ export default function StateMap({ total, fresh, shift, lit, plain }: Props) {
       <p className={plain ? undefined : css.which}>
         {at ? (
           <>
-            <b>{at}</b> {n} {n === 1 ? "order" : "orders"}
+            <b>{t(at)}</b> {rich(n === 1 ? "{n} order" : "{n} orders", { n })}
           </>
         ) : (
-          "Pick a state"
+          t("Pick a state")
         )}
       </p>
     </div>

@@ -1,7 +1,9 @@
+"use client";
 import { ViewTransition } from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Project } from "@/lib/projects";
+import { useWords } from "./language/Speak";
 import { skin } from "@/lib/skin";
 import ProjectArt from "./ProjectArt";
 import Punch from "./Punch";
@@ -26,6 +28,7 @@ export default function Poster({
   summary?: string;
 }) {
   const lines = breaks[p.slug] ?? [p.title];
+  const { t, to } = useWords();
   const home = Title === "h3";
   return (
     <ViewTransition name={`poster-${p.slug}`} share="morph" default="none">
@@ -41,7 +44,7 @@ export default function Poster({
         }
       >
         <ViewTransition name={`title-${p.slug}`} share="morph" default="none">
-          <Title className="display poster-title">
+          <Title lang="en" className="display poster-title">
             {lines.map((l, i) => (
               <span key={l} className="block">
                 {l}
@@ -56,18 +59,23 @@ export default function Poster({
           </div>
         </ViewTransition>
         <div className="poster-text">
-          <Punch lines={p.punch} />
-          <p className="mt-5">{summary ?? p.description}</p>
+          <Punch lines={[t(p.punch[0]), t(p.punch[1])]} />
+          <p className="mt-5">{summary ?? t(p.description)}</p>
           <p className="mt-4 text-[0.86em] leading-snug">
-            <b className="font-extrabold">{p.kind}</b>
-            <span className="block">{p.role}</span>
+            <b className="font-extrabold">{t(p.kind)}</b>
+            <span className="block">{t(p.role)}</span>
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
             {home && (
-              <Link href={`/work/${p.slug}`} className="btn">
-                Read the case study
+              <Link href={to(`/work/${p.slug}`)} className="btn">
+                {t("Read the case study")}
                 <span className="sr-only">: {p.title}</span>
-                <ArrowRight size={18} strokeWidth={3} aria-hidden="true" />
+                <ArrowRight
+                  className="rtl:-scale-x-100"
+                  size={18}
+                  strokeWidth={3}
+                  aria-hidden="true"
+                />
               </Link>
             )}
             {p.links.map((l) => (
@@ -78,12 +86,17 @@ export default function Poster({
                 rel="noopener noreferrer"
                 className="link inline-flex items-center gap-1 py-3 font-bold"
               >
-                {l.label}
+                {t(l.label)}
                 <span className="sr-only">
                   {" "}
-                  of {p.title}, opens in a new tab
+                  {t("of {title}, opens in a new tab", { title: p.title })}
                 </span>
-                <ArrowUpRight size={18} strokeWidth={2.6} aria-hidden="true" />
+                <ArrowUpRight
+                  className="rtl:-scale-x-100"
+                  size={18}
+                  strokeWidth={2.6}
+                  aria-hidden="true"
+                />
               </a>
             ))}
           </div>

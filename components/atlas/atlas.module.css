@@ -26,7 +26,7 @@
 
 .words {
   position: absolute;
-  left: var(--x);
+  inset-inline-start: var(--x);
   top: calc(var(--nav) + (100% - var(--nav) - 84px) / 2);
   transform: translateY(-50%);
   width: fit-content;
@@ -70,7 +70,7 @@
   grid-template-columns: 10.5em minmax(0, 1fr);
   align-items: center;
   gap: 20px;
-  padding-left: var(--x) !important;
+  padding-inline-start: var(--x) !important;
 }
 .amount input {
   appearance: none;
@@ -148,7 +148,7 @@
 
 .key {
   position: absolute;
-  left: var(--x);
+  inset-inline-start: var(--x);
   bottom: var(--x);
   width: 27vw;
   visibility: hidden;
@@ -176,7 +176,7 @@
   padding: 0.5em 0.6em 0.55em;
   width: max-content;
   max-width: 9.5em;
-  text-align: left;
+  text-align: start;
   font-size: clamp(15px, 1.5vw, 30px);
   font-weight: 900;
   font-stretch: 118%;
@@ -274,13 +274,14 @@
     display: contents;
   }
   .amount span {
-    padding: 10px 0 0 var(--x);
+    padding-block: 10px 0;
+    padding-inline-start: var(--x);
   }
   .fps {
     min-height: 0 !important;
     min-width: 0;
     padding: 10px var(--x) 0 !important;
-    text-align: right;
+    text-align: end;
     grid-column: 2;
     grid-row: 1;
   }
@@ -306,7 +307,7 @@
   }
   .key {
     width: auto;
-    right: var(--x);
+    inset-inline-end: var(--x);
   }
   .key h2 {
     font-size: 12vw;

@@ -36,7 +36,7 @@
   font-stretch: 114%;
   letter-spacing: -0.035em;
   line-height: 1.1;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
 }
 .switches button:hover span {
@@ -129,7 +129,7 @@
   box-shadow: inset 0 0 0 3px var(--ink);
 }
 .tabs button + button {
-  margin-left: -3px;
+  margin-inline-start: -3px;
 }
 .tabs button[aria-pressed="true"] {
   background: var(--ink);

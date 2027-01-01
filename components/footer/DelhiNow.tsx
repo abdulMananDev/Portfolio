@@ -1,7 +1,8 @@
 "use client";
 import type { CSSProperties } from "react";
+import { useWords } from "@/components/language/Speak";
 import { skin } from "@/lib/skin";
-import { clock, compare, FROM, TO } from "../hours/time";
+import { compare, FROM, TO } from "../hours/time";
 import { useMinute } from "../hours/useMinute";
 import Kite from "./Kite";
 import Skyline from "./Skyline";
@@ -21,6 +22,7 @@ function skyAt(h: number) {
 }
 
 export default function DelhiNow() {
+  const { t, clock } = useWords();
   const minute = useMinute();
   // Noon until the real time is known
   const h = minute
@@ -51,17 +53,19 @@ export default function DelhiNow() {
         <p className="display">
           {minute ? (
             <>
-              <span className="block">{clock(h)}</span> in Delhi
+              <span className="block">{clock(h)}</span> {t("in Delhi")}
             </>
           ) : (
-            "Delhi, India"
+            t("Delhi, India")
           )}
         </p>
         {minute > 0 && (
           <p className={css.status}>
-            {h >= FROM && h < TO
-              ? "Good time to write to me."
-              : "I'm back at 7am. Your message will be waiting."}
+            {t(
+              h >= FROM && h < TO
+                ? "Good time to write to me."
+                : "I'm back at 7am. Your message will be waiting.",
+            )}
           </p>
         )}
       </div>

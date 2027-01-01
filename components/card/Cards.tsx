@@ -7,6 +7,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { useWords } from "@/components/language/Speak";
 import { art } from "@/lib/art";
 import { projects } from "@/lib/projects";
 import { SOCIAL_LINKS } from "@/lib/site";
@@ -17,6 +18,7 @@ const EMAIL = "malikmanan97@gmail.com";
 const FIRST = "leadvector";
 
 export default function Cards() {
+  const { t, to, rich } = useWords();
   // Front card first
   const [hand, setHand] = useState(() => [
     FIRST,
@@ -112,8 +114,12 @@ export default function Cards() {
               >
                 <div className={css.words}>
                   <div>
-                    <p className={`display ${css.name}`}>Abdul Manan Malik</p>
-                    <p className={css.role}>Senior Front-End Developer</p>
+                    <p lang="en" className={`display ${css.name}`}>
+                      Abdul Manan Malik
+                    </p>
+                    <p className={css.role}>
+                      {t("Senior Front-End Developer")}
+                    </p>
                   </div>
                   <div>
                     <a
@@ -131,7 +137,7 @@ export default function Cards() {
                         data-needs-script
                       >
                         <span aria-live="polite">
-                          {copied && rank === 0 ? "Copied" : "Copy email"}
+                          {t(copied && rank === 0 ? "Copied" : "Copy email")}
                         </span>
                       </button>
                       <a
@@ -152,7 +158,7 @@ export default function Cards() {
                       </a>
                     </div>
                     <p className={css.place}>
-                      Delhi, India. Remote, 7am to 11pm.
+                      {t("Delhi, India. Remote, 7am to 11pm.")}
                     </p>
                   </div>
                 </div>
@@ -162,7 +168,7 @@ export default function Cards() {
                       viewBox={viewBox}
                       className="art"
                       aria-hidden
-                      dangerouslySetInnerHTML={{ __html: draw() }}
+                      dangerouslySetInnerHTML={{ __html: draw(t) }}
                     />
                   )}
                 </div>
@@ -173,8 +179,12 @@ export default function Cards() {
       </div>
 
       <div className={css.picker} data-needs-script>
-        <p className="font-extrabold">Pick a card</p>
-        <div className={css.swatches} role="group" aria-label="Pick a card">
+        <p className="font-extrabold">{t("Pick a card")}</p>
+        <div
+          className={css.swatches}
+          role="group"
+          aria-label={t("Pick a card")}
+        >
           {projects.map((p) => (
             <button
               key={p.slug}
@@ -188,10 +198,13 @@ export default function Cards() {
           ))}
         </div>
         <p>
-          Colours from{" "}
-          <Link href={`/work/${front.slug}`} className="link">
-            {front.title}
-          </Link>
+          {rich("Colours from {project}", {
+            project: (
+              <Link href={to(`/work/${front.slug}`)} className="link">
+                {front.title}
+              </Link>
+            ),
+          })}
         </p>
       </div>
     </>

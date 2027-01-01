@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { useWords } from "@/components/language/Speak";
 import { isNight, onNightChange } from "@/lib/night";
 import { projects } from "@/lib/projects";
 import { skin } from "@/lib/skin";
@@ -25,7 +26,6 @@ type Controls = {
 let started = false;
 
 const START = 27;
-const number = new Intl.NumberFormat("en-US");
 
 /**
  * The opening screen. Loose paper is drawn one call at a time until the page
@@ -33,6 +33,7 @@ const number = new Intl.NumberFormat("en-US");
  * sorts it into a map of the projects.
  */
 export default function Atlas() {
+  const { t, rich, to, number } = useWords();
   const root = useRef<HTMLElement>(null);
   const landCanvas = useRef<HTMLCanvasElement>(null);
   const paperCanvas = useRef<HTMLCanvasElement>(null);
@@ -392,23 +393,24 @@ export default function Atlas() {
         inert={!early && stage !== "plain"}
       >
         <h1 className="display">
-          <span className="block">I make heavy </span>
-          <span className="block">data feel light.</span>
+          <span className="block">{t("I make heavy")} </span>
+          <span className="block">{t("data feel light.")}</span>
         </h1>
         <p>
           {stage === "fixed" ? (
-            <>
-              Same {number.format(count)} pieces. The browser was handed one job
-              for each, every frame. Now it gets a single one.
-            </>
+            t(
+              "Same {n} pieces. The browser was handed one job for each, every frame. Now it gets a single one.",
+              { n: number(count) },
+            )
           ) : (
             <>
-              I&rsquo;m Abdul Manan Malik, a senior front-end developer.
+              {t("I’m Abdul Manan Malik, a senior front-end developer.")}
               {stage !== "plain" && (
                 <span data-needs-script>
                   {" "}
-                  Every scrap of paper here is live. Keep adding more until this
-                  page struggles, then fix it.
+                  {t(
+                    "Every scrap of paper here is live. Keep adding more until this page struggles, then fix it.",
+                  )}
                 </span>
               )}
             </>
@@ -418,16 +420,14 @@ export default function Atlas() {
 
       <div className={css.bench} inert={!early} data-needs-script>
         <label className={css.amount}>
-          <span>
-            <b>{number.format(count)}</b> pieces
-          </span>
+          <span>{rich("{n} pieces", { n: <b>{number(count)}</b> })}</span>
           <input
             type="range"
             min={0}
             max={100}
             value={amount}
             disabled={stage === "fixed"}
-            aria-valuetext={`${number.format(count)} pieces`}
+            aria-valuetext={t("{n} pieces", { n: number(count) })}
             onChange={(e) => {
               setAmount(+e.target.value);
               controls.current?.amount(+e.target.value);
@@ -435,7 +435,7 @@ export default function Atlas() {
           />
         </label>
         <p className={css.fps} data-bad={fps > 0 && fps < 30}>
-          <b>{fps || "–"}</b> frames a second
+          {rich("{n} frames a second", { n: <b>{fps || "–"}</b> })}
         </p>
         <button
           type="button"
@@ -446,14 +446,14 @@ export default function Atlas() {
             controls.current?.pause(!paused);
           }}
         >
-          {paused ? "Play" : "Pause"}
+          {t(paused ? "Play" : "Pause")}
         </button>
         <button
           type="button"
           className={css.quiet}
           onClick={() => controls.current?.sort()}
         >
-          Skip to my work
+          {t("Skip to my work")}
         </button>
         <button
           type="button"
@@ -462,19 +462,19 @@ export default function Atlas() {
             stage === "loose" ? controls.current?.optimize() : undefined
           }
         >
-          {stage === "fixed" ? "Optimized" : "Optimize"}
+          {t(stage === "fixed" ? "Optimized" : "Optimize")}
         </button>
       </div>
 
       <div className={css.key} inert={stage !== "map" || focus >= 0}>
-        <h2 className="display">Pick an island.</h2>
-        <p>Six projects, one map. Or keep scrolling.</p>
+        <h2 className="display">{t("Pick an island.")}</h2>
+        <p>{t("Six projects, one map. Or keep scrolling.")}</p>
         <button
           type="button"
           className="btn"
           onClick={() => controls.current?.scatter()}
         >
-          Scatter it again
+          {t("Scatter it again")}
         </button>
       </div>
 
@@ -484,6 +484,7 @@ export default function Atlas() {
             <button
               type="button"
               aria-expanded={k === focus}
+              lang="en"
               className="skin"
               style={skin([p.bg, p.fg], p.night.bg)}
               onClick={() => controls.current?.open(k)}
@@ -508,15 +509,17 @@ export default function Atlas() {
             open.onAccent,
           ])}
         >
-          <h2 className="display">{open.title}</h2>
+          <h2 lang="en" className="display">
+            {open.title}
+          </h2>
           <div className={css.picture}>
             <ProjectArt slug={open.slug} />
           </div>
           <div>
-            <Punch lines={open.punch} />
-            <p className="mt-4 max-w-[40ch]">{open.description}</p>
-            <Link href={`/work/${open.slug}`} className="btn mt-5">
-              Read the case study
+            <Punch lines={[t(open.punch[0]), t(open.punch[1])]} />
+            <p className="mt-4 max-w-[40ch]">{t(open.description)}</p>
+            <Link href={to(`/work/${open.slug}`)} className="btn mt-5">
+              {t("Read the case study")}
             </Link>
             <div className="mt-3 flex gap-6">
               <button
@@ -526,14 +529,14 @@ export default function Atlas() {
                   controls.current?.open((focus + 1) % projects.length)
                 }
               >
-                Next island
+                {t("Next island")}
               </button>
               <button
                 type="button"
                 className="link py-3 font-bold cursor-pointer"
                 onClick={() => controls.current?.open(-1)}
               >
-                Whole map
+                {t("Whole map")}
               </button>
             </div>
           </div>

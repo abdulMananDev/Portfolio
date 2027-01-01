@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { useWords } from "./language/Speak";
 import { onNightChange } from "@/lib/night";
 
 const ROWS = 200_000;
@@ -143,6 +144,7 @@ function start(canvas: HTMLCanvasElement) {
 export default function Rows() {
   const ref = useRef<HTMLCanvasElement>(null);
   const [works, setWorks] = useState(true);
+  const { t, number } = useWords();
 
   // Set up only when someone scrolls near it
   useEffect(() => {
@@ -167,15 +169,17 @@ export default function Rows() {
   return (
     <div data-needs-script className="mt-16 md:mt-[8vw]">
       <p className="gutter flex flex-wrap items-end gap-x-[2vw] gap-y-2">
-        <b className="display text-[clamp(64px,13vw,270px)]">200,000</b>{" "}
+        <b className="display text-[calc(clamp(64px,13vw,270px)*var(--fit,1))]">
+          {number(200000)}
+        </b>{" "}
         <span className="max-w-[15ch] pb-[0.2em] text-[clamp(20px,1.9vw,36px)] font-extrabold leading-[1.08] tracking-[-0.025em]">
-          rows, one dot each. Run across them.
+          {t("rows, one dot each. Run across them.")}
         </span>
       </p>
       <canvas
         ref={ref}
         role="img"
-        aria-label="200,000 dots settling into a live bar chart"
+        aria-label={t("200,000 dots settling into a live bar chart")}
         className="mt-6 block w-full h-[clamp(260px,46svh,560px)]"
       />
     </div>

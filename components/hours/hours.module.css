@@ -35,7 +35,8 @@
 .pick select {
   appearance: none;
   width: 100%;
-  padding: 4px 1.2em 10px 0;
+  padding-block: 4px 10px;
+  padding-inline: 0 1.2em;
   background: linear-gradient(currentColor 0 0) left bottom / 100% 4px no-repeat;
   color: inherit;
   font-size: clamp(28px, 3.4vw, 64px);
@@ -48,7 +49,7 @@
 .pick::after {
   content: "";
   position: absolute;
-  right: 4px;
+  inset-inline-end: 4px;
   bottom: clamp(24px, 2.5vw, 44px);
   border: solid transparent;
   border-width: 11px 10px 0;
@@ -203,7 +204,7 @@
   display: block;
   padding-block: 10px;
   font-weight: 800;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
 }
 

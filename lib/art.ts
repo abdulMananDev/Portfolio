@@ -1,3 +1,6 @@
+import { fitText, textWidth } from "./i18n/fit";
+import { msg } from "./i18n/words";
+
 /**
  * One drawing per project, each built from a fact about it. `draw` returns the
  * SVG markup the server sends; `play` moves the same shapes in the browser.
@@ -9,7 +12,8 @@ export type Art = {
   viewBox: string;
   /** SVG preserveAspectRatio on wide screens; "slice" art fills its space to the edge */
   fit: string;
-  draw: () => string;
+  /** `t` translates any words in the drawing */
+  draw: (t: (english: string) => string) => string;
   /** near runs from 0 (no pointer) to 1. t is in seconds. */
   play: (svg: SVGSVGElement, p: Pointer, t: number) => void;
 };
@@ -30,27 +34,75 @@ const stroke = (d: string, color: string, delay: number, width = 13) =>
 /* Sayline: one question, asked five ways, comes back as one answer */
 const asks = [
   {
-    say: "can i send it back??",
+    say: msg("can i send it back??"),
     bg: "#ff5a3c",
     x: -46,
     y: 84,
     tilt: -4,
     to: 3,
   },
-  { say: "REFUND???", bg: "#ffc72e", x: 14, y: 172, tilt: 3, to: 0 },
+  { say: msg("REFUND???"), bg: "#ffc72e", x: 14, y: 172, tilt: 3, to: 0 },
   {
-    say: "wrong size lol help",
+    say: msg("wrong size lol help"),
     bg: "#f7b6cf",
     x: -52,
     y: 258,
     tilt: -2,
     to: 4,
   },
-  { say: "hw do i return ths", bg: "#8ccbe6", x: -6, y: 346, tilt: 4, to: 1 },
-  { say: "returns policy?", bg: "#f4f1e6", x: -44, y: 434, tilt: -3, to: 2 },
+  {
+    say: msg("hw do i return ths"),
+    bg: "#8ccbe6",
+    x: -6,
+    y: 346,
+    tilt: 4,
+    to: 1,
+  },
+  {
+    say: msg("returns policy?"),
+    bg: "#f4f1e6",
+    x: -44,
+    y: 434,
+    tilt: -3,
+    to: 2,
+  },
 ];
 const askWidth = (say: string) =>
   say.length * (say === say.toUpperCase() ? 17 : 13.2) + 34;
+/** One question on its slip of paper, in the visitor's language */
+const ANSWER = msg("Yes.|Returns|are free|for 30|days.");
+/** The answer in the blue bubble, one short line per "|" */
+function answer(english: string, say: string) {
+  const lines = say.split("|");
+  // Arabic reads from the right, and its tall letters need more air, as Hindi's do
+  const arabic = /[\u0600-\u06ff]/.test(say);
+  const most = arabic || /[\u0900-\u097f]/.test(say) ? 46 : 56;
+  const size =
+    say === english
+      ? 56
+      : Math.min(...lines.map((line) => fitText(line, most, 240)));
+  const place = arabic ? 'x="612" text-anchor="end"' : 'x="376"';
+  return lines
+    .map(
+      (line, i) =>
+        `<text ${place} y="${132 + i * 62}" font-size="${size}" fill="#fff" letter-spacing="-2.4">${line}</text>`,
+    )
+    .join("");
+}
+
+function slip(english: string, say: string) {
+  if (say === english) {
+    const w = askWidth(say);
+    return { w, text: `textLength="${n1(w - 32)}">${say}` };
+  }
+  return {
+    w:
+      textWidth(say) *
+        (say === say.toUpperCase() && /[A-Z]/.test(say) ? 29 : 24) +
+      36,
+    text: `>${say}`,
+  };
+}
 function voice(i: number, t: number, tangle: number) {
   const { x: left, y, to } = asks[i];
   const from = left + 60;
@@ -186,10 +238,12 @@ const arches = (x: number, color: string) =>
 
 export const art: Record<string, Art> = {
   sayline: {
-    alt: "One question asked five messy ways, tangling into a single clear answer: Yes. Returns are free for 30 days.",
+    alt: msg(
+      "One question asked five messy ways, tangling into a single clear answer: Yes. Returns are free for 30 days.",
+    ),
     viewBox: "-60 40 700 480",
     fit: "xMaxYMax meet",
-    draw: () =>
+    draw: (t) =>
       asks
         .map(
           (a, i) =>
@@ -197,17 +251,13 @@ export const art: Record<string, Art> = {
         )
         .join("") +
       `<path d="M350 60H660V440H466L404 506V440H350Z" fill="${COBALT}"/>` +
-      ["Yes.", "Returns", "are free", "for 30", "days."]
-        .map(
-          (line, i) =>
-            `<text x="376" y="${132 + i * 62}" font-size="56" fill="#fff" letter-spacing="-2.4">${line}</text>`,
-        )
-        .join("") +
+      // Five short lines. Translations choose their own breaks
+      answer(ANSWER, t(ANSWER)) +
       asks
-        .map(
-          (a) =>
-            `<g class="ask" transform="translate(${a.x} ${a.y}) rotate(${a.tilt})"><rect y="-25" width="${n1(askWidth(a.say))}" height="50" fill="${a.bg}"/><text x="16" y="8" font-size="23" fill="#0e0e12" textLength="${n1(askWidth(a.say) - 32)}">${a.say}</text></g>`,
-        )
+        .map((a) => {
+          const { w, text } = slip(a.say, t(a.say));
+          return `<g class="ask" transform="translate(${a.x} ${a.y}) rotate(${a.tilt})"><rect y="-25" width="${n1(w)}" height="50" fill="${a.bg}"/><text x="16" y="8" font-size="23" fill="#0e0e12" ${text}</text></g>`;
+        })
         .join(""),
     play: (svg, p, t) => {
       // The closer the pointer gets to the answer, the calmer the questions
@@ -228,7 +278,7 @@ export const art: Record<string, Art> = {
     },
   },
   "territory-intelligence": {
-    alt: "Map of sixty territories with ten lit in orange",
+    alt: msg("Map of sixty territories with ten lit in orange"),
     // Cropped a little, so the gaps around the outer cells stay out of sight
     viewBox: `6 6 ${MAP_W - 12} ${MAP_H - 12}`,
     fit: "xMidYMid slice",
@@ -254,7 +304,7 @@ export const art: Record<string, Art> = {
     },
   },
   "new-fast-tea": {
-    alt: "Glass of milky tea with seven plumes of steam",
+    alt: msg("Glass of milky tea with seven plumes of steam"),
     viewBox: "130 14 380 500",
     fit: "xMidYMax meet",
     draw: () =>
@@ -274,7 +324,7 @@ export const art: Record<string, Art> = {
     },
   },
   leadvector: {
-    alt: "Field of arrows all pointing at one blue dot",
+    alt: msg("Field of arrows all pointing at one blue dot"),
     viewBox: "0 0 730 570",
     fit: "xMinYMin slice",
     draw: () =>
@@ -296,7 +346,7 @@ export const art: Record<string, Art> = {
     },
   },
   "indonesia-dashboard": {
-    alt: "Thirty-four lines radiating from the number 34",
+    alt: msg("Thirty-four lines radiating from the number 34"),
     viewBox: "60 26 520 508",
     fit: "xMaxYMax meet",
     draw: () =>
@@ -314,7 +364,7 @@ export const art: Record<string, Art> = {
     },
   },
   upliftarray: {
-    alt: "Two figures joined by three arcs",
+    alt: msg("Two figures joined by three arcs"),
     viewBox: "30 40 580 470",
     fit: "xMidYMax meet",
     draw: () =>

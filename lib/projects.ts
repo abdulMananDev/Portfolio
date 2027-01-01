@@ -1,3 +1,5 @@
+import { msg } from "./i18n/words";
+
 type Pair = [background: string, text: string];
 
 export type Project = {
@@ -30,11 +32,12 @@ export const projects: Project[] = [
   {
     slug: "sayline",
     title: "Sayline",
-    kind: "AI SaaS",
-    role: "Founder, solo full stack",
-    punch: ["However they ask,", "one clear answer."],
-    description:
+    kind: msg("AI SaaS"),
+    role: msg("Founder, solo full stack"),
+    punch: [msg("However they ask,"), msg("one clear answer.")],
+    description: msg(
       "An AI chat assistant that keeps every reply in the brand’s approved voice.",
+    ),
     tech: ["Next.js", "TypeScript", "Supabase", "Gemini", "Upstash Redis"],
     bg: INK,
     fg: "#ffffff",
@@ -50,7 +53,7 @@ export const projects: Project[] = [
     island: ["#17171d", "#f4f4f8"],
     links: [
       {
-        label: "Live app",
+        label: msg("Live app"),
         href: "https://mcp-server-ai-powered-chat-bot.vercel.app/",
       },
     ],
@@ -58,11 +61,12 @@ export const projects: Project[] = [
   {
     slug: "new-fast-tea",
     title: "New Fast Tea",
-    kind: "Food brand",
-    role: "Whole UI, online brand, SEO and AI search",
-    punch: ["One batch was banned.", "Trust came back."],
-    description:
+    kind: msg("Food brand"),
+    role: msg("Whole UI, online brand, SEO and AI search"),
+    punch: [msg("One batch was banned."), msg("Trust came back.")],
+    description: msg(
       "One bad batch hurt the whole brand. I built the site and the SEO that give Google and AI the right facts.",
+    ),
     tech: ["Next.js", "TypeScript", "MDX", "Zod"],
     bg: "#0d4a35",
     fg: "#ffe3a3",
@@ -76,16 +80,17 @@ export const projects: Project[] = [
       deep: ["#031710", "#ffe3a3"],
     },
     island: ["#0d4a35", "#f2c25a"],
-    links: [{ label: "Live site", href: "https://newfasttea.com" }],
+    links: [{ label: msg("Live site"), href: "https://newfasttea.com" }],
   },
   {
     slug: "territory-intelligence",
     title: "Territory Intelligence",
-    kind: "Enterprise maps",
-    role: "Frontend lead, client project",
-    punch: ["60 seconds to load.", "Now it’s 10."],
-    description:
+    kind: msg("Enterprise maps"),
+    role: msg("Frontend lead, client project"),
+    punch: [msg("60 seconds to load."), msg("Now it’s 10.")],
+    description: msg(
       "I sped up a sales map for enterprise teams. Sixty territories, and ten stay lit: one for each second left.",
+    ),
     tech: ["D3.js", "Leaflet.js", "jQuery", "Bootstrap", ".NET Core"],
     bg: "#bfe3f2",
     fg: INK,
@@ -104,11 +109,12 @@ export const projects: Project[] = [
   {
     slug: "leadvector",
     title: "LeadVector AI",
-    kind: "AI sales platform",
-    role: "Marketing site and production app",
-    punch: ["Every arrow points to", "the lead worth calling."],
-    description:
+    kind: msg("AI sales platform"),
+    role: msg("Marketing site and production app"),
+    punch: [msg("Every arrow points to"), msg("the lead worth calling.")],
+    description: msg(
       "Dashboards that turn AI lead scores into pictures a sales team can act on.",
+    ),
     tech: ["Next.js", "React", "Membrane"],
     bg: "#ffc72e",
     fg: INK,
@@ -123,18 +129,19 @@ export const projects: Project[] = [
     },
     island: ["#e09a00", "#fff0b8"],
     links: [
-      { label: "Marketing site", href: "https://leadvector.ai" },
-      { label: "App", href: "https://app.leadvector.ai" },
+      { label: msg("Marketing site"), href: "https://leadvector.ai" },
+      { label: msg("App"), href: "https://app.leadvector.ai" },
     ],
   },
   {
     slug: "indonesia-dashboard",
     title: "Indonesia Digital Economy",
-    kind: "Government data",
-    role: "Live at Bappenas",
-    punch: ["34 provinces.", "One dashboard."],
-    description:
+    kind: msg("Government data"),
+    role: msg("Live at Bappenas"),
+    punch: [msg("34 provinces."), msg("One dashboard.")],
+    description: msg(
       "It tracks Indonesia’s digital economy for the government. One line for each province.",
+    ),
     tech: ["React", "D3.js", "Leaflet.js", "REST APIs"],
     bg: "#c8102e",
     fg: "#ffffff",
@@ -148,16 +155,17 @@ export const projects: Project[] = [
       deep: ["#2e020a", "#ffd9de"],
     },
     island: ["#a80a24", "#ffc4cc"],
-    links: [{ label: "Live app", href: "https://idie.bappenas.go.id/" }],
+    links: [{ label: msg("Live app"), href: "https://idie.bappenas.go.id/" }],
   },
   {
     slug: "upliftarray",
     title: "UpliftArray",
-    kind: "Student wellbeing",
-    role: "Onboarding, access control, live video",
-    punch: ["Two people.", "One private call."],
-    description:
+    kind: msg("Student wellbeing"),
+    role: msg("Onboarding, access control, live video"),
+    punch: [msg("Two people."), msg("One private call.")],
+    description: msg(
       "A campus platform where students and counselors meet over live video.",
+    ),
     tech: ["React", "WebRTC", "Playwright"],
     bg: "#f7b6cf",
     fg: INK,

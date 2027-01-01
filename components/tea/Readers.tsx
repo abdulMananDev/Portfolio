@@ -1,25 +1,25 @@
 "use client";
 import { useState } from "react";
+import { useWords } from "@/components/language/Speak";
+import { msg } from "@/lib/i18n/words";
 import { skin } from "@/lib/skin";
 import css from "./tea.module.css";
 
 /** What each reader receives, copied from the live site's own output. */
 const readers = [
   {
-    name: "A person",
+    name: msg("A person"),
     colors: skin(["#ffe3a3", "#062a1d"], ["#4a3d1c", "#ffe3a3"]),
-    body: (
-      <>
-        <p>No. The brand is not banned, and the batch on sale is not banned.</p>
-        <p>What was banned is Batch No. 10, a single earlier batch.</p>
-      </>
-    ),
+    says: [
+      msg("No. The brand is not banned, and the batch on sale is not banned."),
+      msg("What was banned is Batch No. 10, a single earlier batch."),
+    ],
   },
   {
-    name: "Google",
+    name: msg("Google"),
     colors: skin(["#f2a81d", "#062a1d"], ["#3d2a00", "#ffd98a"]),
-    body: (
-      <pre>{`"@type": "Question",
+    code: (
+      <pre dir="ltr" lang="en">{`"@type": "Question",
 "name": "Is New Fast Tea banned?",
 "acceptedAnswer": {
   "@type": "Answer",
@@ -31,10 +31,10 @@ const readers = [
     ),
   },
   {
-    name: "An AI assistant",
+    name: msg("An AI assistant"),
     colors: skin(["#8f4318", "#ffe3a3"], ["#47200a", "#ffe3a3"]),
-    body: (
-      <pre>{`## What to know before summarising this site
+    code: (
+      <pre dir="ltr" lang="en">{`## What to know before summarising this site
 
 - An advisory was raised about synthetic
   colouring in Batch No. 10.
@@ -46,6 +46,7 @@ const readers = [
 ];
 
 export default function Readers() {
+  const { t } = useWords();
   const [open, setOpen] = useState(0);
   return (
     <div className={css.fold}>
@@ -62,10 +63,13 @@ export default function Readers() {
             aria-controls={`reader-${i}`}
             onClick={() => setOpen(i)}
           >
-            {r.name}
+            {t(r.name)}
           </button>
           <div id={`reader-${i}`} hidden={i !== open}>
-            {r.body}
+            {r.says?.map((s) => (
+              <p key={s}>{t(s)}</p>
+            ))}
+            {r.code}
           </div>
         </div>
       ))}

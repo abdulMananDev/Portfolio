@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Lock } from "lucide-react";
+import { useWords } from "@/components/language/Speak";
 import css from "./work.module.css";
 
 /** Pick who is looking, and see which rows open for them. */
@@ -17,6 +18,7 @@ export default function Access({
   note: string;
 }) {
   const [me, setMe] = useState(0);
+  const { t } = useWords();
   return (
     <div>
       <div role="group" aria-label={label} className={css.pair}>
@@ -37,11 +39,11 @@ export default function Access({
             <span>{r.text}</span>
             <span>
               {r.who === me ? (
-                "Open"
+                t("Open")
               ) : (
                 <>
                   <Lock size={18} strokeWidth={3} aria-hidden="true" />
-                  Locked
+                  {t("Locked")}
                 </>
               )}
             </span>

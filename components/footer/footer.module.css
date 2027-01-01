@@ -13,12 +13,19 @@
   font-size: clamp(54px, 9vw, 200px);
   font-variant-numeric: tabular-nums;
 }
+.words p:first-child:is(:lang(hi), :lang(ar)) {
+  font-size: clamp(46px, 7.4vw, 166px);
+  line-height: 1.1 !important;
+}
 .status {
   margin-top: 1em;
   max-width: 24ch;
   font-size: clamp(18px, 1.7vw, 36px);
   font-weight: 800;
   line-height: 1.25;
+}
+.status:lang(ar) {
+  margin-top: 1.7em;
 }
 
 /* Crosses the right half of the sky, so it never sits behind the words */
@@ -69,6 +76,13 @@
   translate: -3vw 5vw;
 }
 
+/* Right to left, the words take the right half, so the sky moves to the left */
+[dir="rtl"] .orb {
+  left: calc(44% - var(--across) * 42%);
+}
+[dir="rtl"] .stars {
+  transform: scaleX(-1);
+}
 .kite {
   position: absolute;
   z-index: -1;
@@ -80,6 +94,9 @@
   .kite {
     animation: sway 7s ease-in-out infinite alternate;
   }
+}
+[dir="rtl"] .kite {
+  left: 34%;
 }
 @keyframes sway {
   from {
@@ -112,9 +129,15 @@
     left: calc(8% + var(--across) * 66%);
     bottom: calc(12% + var(--up) * 28%);
   }
+  [dir="rtl"] .orb {
+    left: calc(70% - var(--across) * 66%);
+  }
   .kite {
     left: 79%;
     top: 38%;
+  }
+  [dir="rtl"] .kite {
+    left: 12%;
   }
   .city {
     height: 34%;
@@ -135,7 +158,7 @@
   position: relative;
   display: inline-block;
   flex: none;
-  padding-right: clamp(46px, 4.6vw, 100px);
+  padding-inline-end: clamp(46px, 4.6vw, 100px);
   font-size: clamp(min(22px, 5.8vw), 2.1vw, 48px);
   font-weight: 850;
   font-stretch: 118%;
@@ -154,7 +177,7 @@
 .flight {
   position: absolute;
   z-index: 1;
-  right: 0;
+  inset-inline-end: 0;
   bottom: 0.3em;
   pointer-events: none;
 }

@@ -1,3 +1,5 @@
+import { msg } from "@/lib/i18n/words";
+
 /** When Manan can work, in Delhi time. He set these limits himself. */
 export const FROM = 7;
 export const TO = 23;
@@ -9,17 +11,17 @@ export const DAY = 8;
 export type Span = [start: number, end: number];
 
 export const cities: [name: string, zone: string][] = [
-  ["San Francisco", "America/Los_Angeles"],
-  ["Chicago", "America/Chicago"],
-  ["New York", "America/New_York"],
-  ["Toronto", "America/Toronto"],
-  ["London", "Europe/London"],
-  ["Berlin", "Europe/Berlin"],
-  ["Dubai", "Asia/Dubai"],
-  ["Delhi", "Asia/Kolkata"],
-  ["Singapore", "Asia/Singapore"],
-  ["Tokyo", "Asia/Tokyo"],
-  ["Sydney", "Australia/Sydney"],
+  [msg("San Francisco"), "America/Los_Angeles"],
+  [msg("Chicago"), "America/Chicago"],
+  [msg("New York"), "America/New_York"],
+  [msg("Toronto"), "America/Toronto"],
+  [msg("London"), "Europe/London"],
+  [msg("Berlin"), "Europe/Berlin"],
+  [msg("Dubai"), "Asia/Dubai"],
+  [msg("Delhi"), "Asia/Kolkata"],
+  [msg("Singapore"), "Asia/Singapore"],
+  [msg("Tokyo"), "Asia/Tokyo"],
+  [msg("Sydney"), "Australia/Sydney"],
 ];
 
 export function visitorZone() {
@@ -70,16 +72,3 @@ export function compare(zone: string, at: Date) {
 
 export const total = (spans: Span[]) =>
   spans.reduce((n, [a, b]) => n + b - a, 0);
-
-/** 14.5 becomes 2:30pm */
-export function clock(h: number) {
-  const minutes = Math.round(wrap(h) * 60) % 1440;
-  const hour = Math.floor(minutes / 60);
-  const rest = minutes % 60;
-  return `${hour % 12 || 12}${rest ? `:${String(rest).padStart(2, "0")}` : ""}${hour < 12 ? "am" : "pm"}`;
-}
-
-export function length(h: number): [amount: string, unit: string] {
-  if (h > 0 && h < 1) return [String(Math.round(h * 60)), "minutes"];
-  return [String(+h.toFixed(2)), h === 1 ? "hour" : "hours"];
-}

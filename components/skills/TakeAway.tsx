@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
+import { useWords } from "@/components/language/Speak";
 import { getProject } from "@/lib/projects";
 import { skin } from "@/lib/skin";
 import { icons } from "./icons";
@@ -9,6 +10,7 @@ import { daily, type SkillId, skills } from "./skills-data";
 import css from "./skills.module.css";
 
 export default function TakeAway({ heading }: { heading: React.ReactNode }) {
+  const { t, rich, to } = useWords();
   const [off, setOff] = useState<Set<SkillId>>(new Set());
   const [last, setLast] = useState(skills[0]);
   // An empty page hides whatever else is missing, so the note explains that first
@@ -32,7 +34,7 @@ export default function TakeAway({ heading }: { heading: React.ReactNode }) {
     >
       {heading}
       <div data-needs-script className={css.play}>
-        <div className={css.switches} role="group" aria-label="Skills">
+        <div className={css.switches} role="group" aria-label={t("Skills")}>
           {skills.map((s) => (
             <button
               key={s.id}
@@ -41,10 +43,10 @@ export default function TakeAway({ heading }: { heading: React.ReactNode }) {
               aria-checked={!off.has(s.id)}
               onClick={() => flip(s.id)}
             >
-              <span>{s.name}</span>
+              <span>{t(s.name)}</span>
               <i aria-hidden>
-                <b>On</b>
-                <b>Off</b>
+                <b>{t("On")}</b>
+                <b>{t("Off")}</b>
               </i>
             </button>
           ))}
@@ -54,27 +56,25 @@ export default function TakeAway({ heading }: { heading: React.ReactNode }) {
           <div className={css.note}>
             <p className="punch" aria-live="polite">
               {off.size === skills.length
-                ? "All seven are gone. Switch one back on."
-                : off.has(said.id)
-                  ? said.off
-                  : said.on}
+                ? t("All seven are gone. Switch one back on.")
+                : t(off.has(said.id) ? said.off : said.on)}
             </p>
             <p>
               {said.seen.length > 0 && (
                 <>
-                  See it in{" "}
-                  {said.seen.map((slug, i) => (
-                    <span key={slug}>
-                      {i > 0 && " and "}
-                      <Link href={`/work/${slug}`} className="link">
-                        {getProject(slug)!.title}
-                      </Link>
-                    </span>
-                  ))}
-                  .{" "}
+                  {rich("See it in {projects}.", {
+                    projects: said.seen.map((slug, i) => (
+                      <span key={slug}>
+                        {i > 0 && ` ${t("and")} `}
+                        <Link href={to(`/work/${slug}`)} className="link">
+                          {getProject(slug)!.title}
+                        </Link>
+                      </span>
+                    )),
+                  })}{" "}
                 </>
               )}
-              The orders are made up.
+              {t("The orders are made up.")}
               {off.size > 0 && (
                 <button
                   type="button"
@@ -84,7 +84,7 @@ export default function TakeAway({ heading }: { heading: React.ReactNode }) {
                     setLast(skills[0]);
                   }}
                 >
-                  Put everything back
+                  {t("Put everything back")}
                 </button>
               )}
             </p>
@@ -104,7 +104,7 @@ export default function TakeAway({ heading }: { heading: React.ReactNode }) {
               style={skin(pair(s.day), pair(s.night))}
             >
               <dt>
-                {s.name}
+                {t(s.name)}
                 <svg viewBox="0 0 64 64" aria-hidden>
                   {icons[s.id]}
                 </svg>

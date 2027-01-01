@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { useWords } from "@/components/language/Speak";
 import css from "./work.module.css";
 
 const ROWS = 50_000;
@@ -8,6 +9,7 @@ const SHOWN = 14;
 
 /** A real 50,000-row list. Only the rows in view are ever on the page. */
 export default function LongList() {
+  const { t, number } = useWords();
   const [first, setFirst] = useState(0);
   return (
     <div>
@@ -15,7 +17,7 @@ export default function LongList() {
         className={css.list}
         tabIndex={0}
         role="region"
-        aria-label="A list of 50,000 made-up rows"
+        aria-label={t("A list of 50,000 made-up rows")}
         onScroll={(e) =>
           setFirst(
             Math.min(
@@ -30,7 +32,7 @@ export default function LongList() {
             const i = first + k;
             return (
               <p key={i} style={{ top: i * TALL }}>
-                <span>Row {(i + 1).toLocaleString("en")}</span>
+                <span>{t("Row {n}", { n: number(i + 1) })}</span>
                 <i style={{ width: `${12 + ((i * 7919) % 43)}%` }} />
               </p>
             );
@@ -38,7 +40,9 @@ export default function LongList() {
         </div>
       </div>
       <p className={css.note}>
-        Scroll it. 50,000 rows, and only {SHOWN} are on the page at once.
+        {t("Scroll it. 50,000 rows, and only {n} are on the page at once.", {
+          n: SHOWN,
+        })}
       </p>
     </div>
   );
