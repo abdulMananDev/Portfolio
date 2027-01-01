@@ -11,7 +11,7 @@ export default function Skills() {
             <span className="block">What I work with. </span>
             <span
               data-needs-script
-              className={`strip whitespace-nowrap mt-[0.12em] ml-[0.045em] ${css.strip}`}
+              className={`strip whitespace-nowrap mt-[0.16em] ml-[0.12em] ${css.strip}`}
             >
               <span>Take one away.</span>
             </span>

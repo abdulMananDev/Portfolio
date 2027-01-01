@@ -72,6 +72,14 @@ export default function Screen({ off }: { off: Set<SkillId> }) {
   const most = Math.max(...rows);
   const total = rows.reduce((a, b) => a + b, 0);
   const [city, state] = places[extra % places.length];
+  // Where each new order came from. The shop's own numbers don't move.
+  const fresh =
+    channel === "Shop"
+      ? []
+      : Array.from(
+          { length: extra },
+          (_, i) => places[(i + 1) % places.length][1],
+        );
   const broken = off.has("testing");
 
   if (off.size === 7)
@@ -81,6 +89,16 @@ export default function Screen({ off }: { off: Set<SkillId> }) {
           This is why you hire a{" "}
           <span className="whitespace-nowrap">front-end</span> developer.
         </p>
+      </div>
+    );
+
+  // Without React there is nothing to draw: this is all the browser gets
+  if (off.has("react"))
+    return (
+      <div ref={root} className={`${css.screen} ${css.blank}`}>
+        <pre className={css.empty}>
+          {'<body>\n  <div id="root">\n  </div>\n</body>'}
+        </pre>
       </div>
     );
 
@@ -102,7 +120,7 @@ export default function Screen({ off }: { off: Set<SkillId> }) {
               key={name}
               type="button"
               aria-pressed={channel === name}
-              onClick={() => !off.has("react") && setChannel(name)}
+              onClick={() => setChannel(name)}
             >
               {name}
             </button>
@@ -167,8 +185,9 @@ export default function Screen({ off }: { off: Set<SkillId> }) {
         )}
         {here(4) && !off.has("data") && (
           <StateMap
-            className={c(css.map)}
             plain={raw}
+            total={total}
+            fresh={fresh}
             shift={channels.indexOf(channel)}
             lit={live ? state : undefined}
           />

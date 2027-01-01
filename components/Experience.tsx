@@ -86,9 +86,9 @@ export default function Experience() {
               </Reveal>
             )}
             <div className="grid lg:grid-cols-[minmax(0,1fr)_25vw] gap-x-[4vw] gap-y-8 items-end">
-              <h3 className="display text-[8vw] lg:text-[clamp(38px,5.5vw,120px)]">
+              <h3 className="display text-[7.6vw] lg:text-[clamp(38px,5.5vw,120px)]">
                 <span className="block">{job.result[0]} </span>
-                <span className="strip whitespace-nowrap mt-[0.12em] ml-[0.045em]">
+                <span className="strip whitespace-nowrap mt-[0.2em] ml-[0.12em]">
                   {job.result[1]}
                 </span>
               </h3>

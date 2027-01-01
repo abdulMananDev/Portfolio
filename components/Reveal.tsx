@@ -13,14 +13,13 @@ export default function Reveal({
 
   useEffect(() => {
     const el = ref.current;
-    // Content already on screen stays put, and without script nothing is ever hidden
-    if (!el || el.getBoundingClientRect().top < window.innerHeight) return;
+    if (!el) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    el.classList.add("waiting");
     // Measured on the parent, because a clipped element never counts as visible
     const seen = new IntersectionObserver(
       ([e]) => {
-        if (!e.isIntersecting && e.boundingClientRect.top > 0) return;
+        const { top, width } = e.boundingClientRect;
+        if (!e.isIntersecting && (top > 0 || !width)) return;
         el.classList.remove("waiting");
         seen.disconnect();
       },
@@ -29,9 +28,20 @@ export default function Reveal({
     const mark = document.createElement("i");
     mark.setAttribute("aria-hidden", "true");
     mark.style.cssText = "display:block;height:1px;margin-bottom:-1px";
-    el.before(mark);
-    seen.observe(mark);
+    // The browser measures every block in one go here. Asking each one is slow.
+    // Content already on screen stays put, and without script nothing is hidden.
+    const first = new IntersectionObserver(([e]) => {
+      first.disconnect();
+      // No width means the section is not laid out yet, so it is further down
+      const { top, width } = e.boundingClientRect;
+      if (width && top < window.innerHeight) return;
+      el.classList.add("waiting");
+      el.before(mark);
+      seen.observe(mark);
+    });
+    first.observe(el);
     return () => {
+      first.disconnect();
       seen.disconnect();
       mark.remove();
       el.classList.remove("waiting");

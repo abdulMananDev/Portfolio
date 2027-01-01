@@ -30,9 +30,9 @@ export default function About() {
       className="bg-ink text-white gutter py-28 md:py-44 overflow-clip"
     >
       <Reveal>
-        <h2 className="display text-[min(9.4vw,200px)]" style={strip}>
+        <h2 className="display text-[min(9vw,200px)]" style={strip}>
           <span className="block">Based in Delhi, </span>
-          <span className="strip whitespace-nowrap mt-[0.1em] ml-[0.045em]">
+          <span className="strip whitespace-nowrap mt-[0.1em] ml-[0.12em]">
             built for remote
           </span>
         </h2>

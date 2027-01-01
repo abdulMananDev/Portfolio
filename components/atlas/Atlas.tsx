@@ -21,6 +21,9 @@ type Controls = {
   pause: (on: boolean) => void;
 };
 
+/** The map waits for the first view of the page, but only once per visit */
+let started = false;
+
 const START = 27;
 const number = new Intl.NumberFormat("en-US");
 
@@ -45,9 +48,26 @@ export default function Atlas() {
   const [paused, setPaused] = useState(false);
   // Goes up when the screen turns between wide and tall, which needs a new map
   const [turn, setTurn] = useState(0);
+  const [awake, setAwake] = useState(started);
   const kept = useRef({ stage: "loose" as Stage, focus: -1, amount: START });
 
   useEffect(() => {
+    if (started) return;
+    const start = () => {
+      started = true;
+      setAwake(true);
+    };
+    // Safari has no idle callback
+    if (!window.requestIdleCallback) {
+      const id = setTimeout(start, 200);
+      return () => clearTimeout(id);
+    }
+    const id = requestIdleCallback(start, { timeout: 800 });
+    return () => cancelIdleCallback(id);
+  }, []);
+
+  useEffect(() => {
+    if (!awake) return;
     const host = root.current!;
     const layout = layoutFor(host.clientWidth, host.clientHeight);
     const max = layout.tall ? 16000 : 40000;
@@ -59,12 +79,14 @@ export default function Atlas() {
     }
 
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const size = () => ({ w: host.clientWidth, h: host.clientHeight });
+    const box = { w: host.clientWidth, h: host.clientHeight };
+    const size = () => box;
     const wholeMap = () => {
       const a = size().w / size().h;
       return layout.tall ? Math.min(1, a / 0.56) : Math.min(1, a / 1.66);
     };
     const s: Scatter = {
+      ...box,
       x: 0,
       y: 0,
       zoom: wholeMap(),
@@ -98,6 +120,8 @@ export default function Atlas() {
     let frames = 0;
     let mark = 0;
     let visible = false;
+    let shown = false;
+    let placed = "";
     let timer: ReturnType<typeof setTimeout> | undefined;
 
     const go = (to: Stage) => {
@@ -151,9 +175,16 @@ export default function Atlas() {
     };
 
     const paint = () => {
-      land.draw(s);
+      const drawn = land.draw(s);
       paper.draw(s);
+      if (drawn && !shown) {
+        shown = true;
+        landCanvas.current?.classList.add(css.ready);
+      }
       const { w, h } = size();
+      const place = [w, h, s.x, s.y, s.zoom].join();
+      if (place === placed) return;
+      placed = place;
       for (const [k, el] of [...labels.current!.children].entries()) {
         const i = layout.islands[k];
         (el as HTMLElement).style.transform =
@@ -200,7 +231,7 @@ export default function Atlas() {
       }
       const drifting = s.sort < 1 && !still && !stopped;
       frame =
-        visible && (moving || drifting || sortStart)
+        visible && (moving || drifting || sortStart || (landed && !shown))
           ? requestAnimationFrame(tick)
           : 0;
     };
@@ -217,7 +248,6 @@ export default function Atlas() {
     worker.onmessage = (e: MessageEvent<Relief>) => {
       land.setRelief(e.data);
       paper.setLandings(e.data.landings);
-      landCanvas.current?.classList.add(css.ready);
       landed = true;
       worker.terminate();
       if (wantSort) sort();
@@ -247,6 +277,8 @@ export default function Atlas() {
       if (e.key === "Escape" && now === "map" && s.focus >= 0) openIsland(-1);
     };
     const onResize = () => {
+      box.w = s.w = host.clientWidth;
+      box.h = s.h = host.clientHeight;
       const { w, h } = size();
       if (h > w !== layout.tall) return setTurn((n) => n + 1);
       clearing();
@@ -318,7 +350,7 @@ export default function Atlas() {
       host.removeEventListener("pointerleave", onLeave);
       window.removeEventListener("keydown", onKey);
     };
-  }, [turn]);
+  }, [turn, awake]);
 
   // Keyboard focus follows the panel: in when an island opens, back to its name after
   const lastFocus = useRef(-1);

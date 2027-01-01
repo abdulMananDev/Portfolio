@@ -42,18 +42,18 @@ export default async function CaseStudyPage({ params }: Props) {
   return (
     <>
       <Nav />
-      <main>
+      <main className="work">
         <Poster project={project} as="h1" summary={study.summary} />
 
         {/* Calm: what it is */}
         <section
           style={deep}
-          className="skin gutter min-h-[86svh] grid md:grid-cols-2 items-center gap-x-[6vw] gap-y-14 py-24 md:py-28"
+          className="skin gutter min-h-[64svh] grid md:grid-cols-2 items-center gap-x-[6vw] gap-y-14 py-24"
         >
-          <div className="max-w-[27em] text-[clamp(20px,1.75vw,32px)] leading-[1.32]">
+          <div className="max-w-[27em] text-[clamp(19px,1.6vw,28px)] leading-[1.38]">
             <h2 className="sr-only">Overview</h2>
             <p>{study.overview}</p>
-            <p className="mt-8 text-[0.72em]">
+            <p className="mt-7 text-[0.8em]">
               Built with {project.tech.slice(0, -1).join(", ")} and{" "}
               {project.tech.at(-1)}.
             </p>
@@ -62,38 +62,35 @@ export default async function CaseStudyPage({ params }: Props) {
         </section>
 
         {/* Loud: what was wrong */}
-        <section
-          style={accent}
-          className="skin gutter pt-24 md:pt-36 pb-24 md:pb-40"
-        >
+        <section style={accent} className="skin gutter py-20 md:py-28">
           <Reveal>
-            <h2 className="display huge">{study.problemTitle}</h2>
+            <h2 className="display title">{study.problemTitle}</h2>
           </Reveal>
-          <div className="mt-12 md:mt-24 grid md:grid-cols-2 items-center gap-x-[6vw] gap-y-12">
+          <div className="mt-8 md:mt-14 grid md:grid-cols-2 items-center gap-x-[6vw] gap-y-12">
             <div>{drawn.problem}</div>
             <p className="max-w-[42ch]">{study.problem}</p>
           </div>
         </section>
 
         {slug === "territory-intelligence" && (
-          <section style={ground} className="skin overflow-clip pt-24 md:pt-40">
+          <section style={ground} className="skin overflow-clip pt-20 md:pt-28">
             <TryMap />
           </section>
         )}
 
         {/* Calm: how it was solved */}
-        <section style={ground} className="skin gutter py-24 md:py-44">
+        <section style={ground} className="skin gutter py-20 md:py-32">
           <Reveal>
-            <h2 className="display huge">What I built</h2>
+            <h2 className="display title">What I built</h2>
           </Reveal>
-          <div className="mt-14 md:mt-28 grid gap-24 md:gap-40">
+          <div className="mt-12 md:mt-20 grid gap-20 md:gap-28">
             {study.builtBlocks.map((block, i) => (
               <div
                 key={block.heading}
                 className="grid md:grid-cols-2 items-center gap-x-[6vw] gap-y-10"
               >
                 <div>
-                  <h3 className="text-[clamp(28px,3.2vw,60px)] font-extrabold leading-[1.02] tracking-[-0.035em] text-balance">
+                  <h3 className="text-[clamp(24px,2.4vw,42px)] font-extrabold leading-[1.02] tracking-[-0.035em] text-balance">
                     {block.heading}
                   </h3>
                   <div className="mt-6 grid gap-5 max-w-[46ch]">
@@ -114,14 +111,11 @@ export default async function CaseStudyPage({ params }: Props) {
         </section>
 
         {/* Loud: how it ended */}
-        <section
-          style={deep}
-          className="skin gutter pt-24 md:pt-36 pb-24 md:pb-40"
-        >
+        <section style={deep} className="skin gutter py-20 md:py-28">
           <Reveal>
-            <h2 className="display huge">{study.outcomeTitle}</h2>
+            <h2 className="display title">{study.outcomeTitle}</h2>
           </Reveal>
-          <div className="mt-12 md:mt-24 grid md:grid-cols-2 items-center gap-x-[6vw] gap-y-12">
+          <div className="mt-8 md:mt-14 grid md:grid-cols-2 items-center gap-x-[6vw] gap-y-12">
             <div>{drawn.outcome}</div>
             <p className="max-w-[42ch]">{study.outcome}</p>
           </div>

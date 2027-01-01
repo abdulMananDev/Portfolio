@@ -1,5 +1,5 @@
 .title {
-  font-size: clamp(min(46px, 12.4vw), 7vw, 180px);
+  font-size: clamp(min(36px, 10vw), 5vw, 100px);
   white-space: nowrap;
 }
 .place {

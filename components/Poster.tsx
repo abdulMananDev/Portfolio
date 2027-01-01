@@ -32,6 +32,7 @@ export default function Poster({
       <article
         data-art-area
         className="poster skin"
+        data-page={home ? undefined : ""}
         style={
           {
             ...skin([p.bg, p.fg], p.night.bg, [p.accent, p.onAccent]),

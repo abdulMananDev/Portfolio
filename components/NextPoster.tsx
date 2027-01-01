@@ -19,7 +19,7 @@ export default function NextPoster({ after }: { after: string }) {
           share="morph"
           default="none"
         >
-          <span className="display mt-10 md:mt-20 block text-[clamp(42px,9.6vw,190px)]">
+          <span className="display mt-8 md:mt-12 block text-[clamp(34px,6vw,112px)]">
             {next.title}
           </span>
         </ViewTransition>

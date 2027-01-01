@@ -16,7 +16,7 @@ export default function Statement() {
       <div className="gutter">
         <h2 className="display text-[clamp(42px,8.4vw,176px)]">
           Real data slows dashboards down.{" "}
-          <span className="strip mt-[0.1em]">Not mine.</span>
+          <span className="strip mt-[0.1em] ml-[0.12em]">Not mine.</span>
         </h2>
         <ul className="mt-14 md:mt-[7vw] grid md:grid-cols-3 gap-x-[3vw] gap-y-8">
           {promises.map((p) => (
