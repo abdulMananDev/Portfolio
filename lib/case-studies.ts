@@ -1,5 +1,5 @@
 export type BuiltBlock = {
-  heading?: string;
+  heading: string;
   paragraph?: string;
   bullets?: string[];
 };
@@ -14,11 +14,18 @@ export type CaseStudy = {
   problem: string;
   builtBlocks: BuiltBlock[];
   outcome: string;
+  /** Highlight and the text on it, for the drawings on each ground */
+  ink: Record<"ground" | "accent" | "deep", [string, string]>;
 };
+
+const BLUE: [string, string] = ["var(--art-blue)", "var(--on-art)"];
+const RED: [string, string] = ["var(--art-red)", "var(--on-art)"];
+const on = (paper: string): [string, string] => [paper, "#0e0e12"];
 
 export const caseStudies: CaseStudy[] = [
   {
     slug: "sayline",
+    ink: { ground: BLUE, accent: on("#ffc72e"), deep: BLUE },
     problemTitle: "An AI can’t go off-script",
     outcomeTitle: "Live, with its first brand on board.",
     summary:
@@ -54,6 +61,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "territory-intelligence",
+    ink: { ground: on("#ff4b1f"), accent: on("#bfe3f2"), deep: on("#ff4b1f") },
     problemTitle: "The map froze the browser",
     outcomeTitle: "From 60 seconds to 10.",
     summary:
@@ -94,6 +102,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "leadvector",
+    ink: { ground: BLUE, accent: on("#ffc72e"), deep: on("#ffc72e") },
     problemTitle: "Nobody acts on raw AI scores",
     outcomeTitle: "People act on pictures, not tables.",
     summary:
@@ -104,9 +113,20 @@ export const caseStudies: CaseStudy[] = [
       "The AI engine produced rich lead-scoring data, but raw model output isn't usable by business users. They needed clear, scannable infographics, not data tables. The challenge was designing dashboards that bridged the AI engine and non-technical users, and integrating third-party services (like Membrane) to extend client workflows without bloating the interface.",
     builtBlocks: [
       {
+        heading: "Scores you can see",
         bullets: [
           "Dashboards that transform complex AI-generated lead data into clear, actionable infographics for end users.",
+        ],
+      },
+      {
+        heading: "Plugs into their tools",
+        bullets: [
           "Third-party integrations (including Membrane) extending application functionality and streamlining client workflows.",
+        ],
+      },
+      {
+        heading: "Every screen size",
+        bullets: [
           "Responsive, user-friendly interfaces across both the marketing site and the production app, the layer that bridges the AI engine and business users.",
         ],
       },
@@ -116,6 +136,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "indonesia-dashboard",
+    ink: { ground: on("#ffb3bd"), accent: RED, deep: RED },
     problemTitle: "50,000 rows, usable by everyone",
     outcomeTitle: "Live, and used by the government.",
     summary:
@@ -126,10 +147,26 @@ export const caseStudies: CaseStudy[] = [
       "Visualizing 50,000+ row datasets in the browser without sacrificing interactivity, and doing it to WCAG 2.1 AA accessibility standards, since a government tool has to be usable by everyone. Choropleth maps at province granularity, real-time API feeds, and dataset sizes that would break a naive React render.",
     builtBlocks: [
       {
+        heading: "A map that opens up",
         bullets: [
           "D3.js choropleth maps at province granularity with interactive drill-downs.",
+        ],
+      },
+      {
+        heading: "Only the rows in view",
+        bullets: [
           "Virtualised rendering for 50,000+ row datasets, keeping the interface responsive at scale.",
+        ],
+      },
+      {
+        heading: "Live numbers",
+        bullets: [
           "Real-time REST API feeds for live KPI updates.",
+        ],
+      },
+      {
+        heading: "Usable without a mouse",
+        bullets: [
           "WCAG 2.1 AA compliance across the full interface: keyboard navigation, screen-reader support, contrast ratios.",
         ],
       },
@@ -139,6 +176,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "upliftarray",
+    ink: { ground: RED, accent: on("#f7b6cf"), deep: on("#f7b6cf") },
     problemTitle: "Three roles, no leaks",
     outcomeTitle: "A private place to ask for help.",
     summary:
@@ -149,11 +187,27 @@ export const caseStudies: CaseStudy[] = [
       "Three distinct user types (student, counselor, admin), each needing access to a different slice of the system. A counselor shouldn't see another counselor's session notes. A student shouldn't see the admin dashboard. Role enforcement had to be airtight on both UI and server. Layered on top of that: real-time video calls reliable enough for an actual counseling session.",
     builtBlocks: [
       {
+        heading: "Each role, its own doors",
         bullets: [
           "Role-based access enforced on both the UI and the server, scoping each role to only the resources their role permits.",
+        ],
+      },
+      {
+        heading: "From sign-up to a booked session",
+        bullets: [
           "Onboarding flows tailored to each role: students browse and select counselors, counselors set availability, admins manage the system.",
           "Session scheduling with calendar integration.",
+        ],
+      },
+      {
+        heading: "Calls that connect",
+        bullets: [
           "In-app video calls built on WebRTC, with signaling for reliable connection across networks.",
+        ],
+      },
+      {
+        heading: "Tested start to finish",
+        bullets: [
           "End-to-end test coverage with Playwright across the critical flows.",
         ],
       },

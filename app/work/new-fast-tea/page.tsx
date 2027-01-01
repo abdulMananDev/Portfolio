@@ -7,6 +7,7 @@ import Nav from "@/components/Nav";
 import NextPoster from "@/components/NextPoster";
 import Poster from "@/components/Poster";
 import Reveal from "@/components/Reveal";
+import { teaFigures } from "@/components/work/figures";
 import { getProject } from "@/lib/projects";
 import { workMetadata } from "@/lib/site";
 
@@ -97,6 +98,7 @@ export default function NewFastTea() {
               presence, its SEO, and how AI assistants describe it.
             </p>
           </div>
+          {teaFigures.doubt}
         </section>
 
         <section className={css.show}>
@@ -202,10 +204,13 @@ export default function NewFastTea() {
               People who wanted refunds came to trust it again.
             </h2>
           </Reveal>
-          <p>
-            That&rsquo;s what the client told me. Customers who had asked for
-            their money back could check the tea for themselves.
-          </p>
+          <div>
+            {teaFigures.proof}
+            <p>
+              That&rsquo;s what the client told me. Customers who had asked for
+              their money back could check the tea for themselves.
+            </p>
+          </div>
         </section>
 
         <NextPoster after={project.slug} />

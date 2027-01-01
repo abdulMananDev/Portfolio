@@ -4,6 +4,7 @@ import { caseStudies, getCaseStudy } from "@/lib/case-studies";
 import { getProject } from "@/lib/projects";
 import { skin } from "@/lib/skin";
 import { workMetadata } from "@/lib/site";
+import { figures } from "@/components/work/figures";
 import TryMap from "@/components/map/TryMap";
 import Footer from "@/components/footer/Footer";
 import Nav from "@/components/Nav";
@@ -33,9 +34,10 @@ export default async function CaseStudyPage({ params }: Props) {
   const project = getProject(slug);
   if (!study || !project) notFound();
 
-  const ground = skin([project.bg, project.fg], project.night.bg);
-  const accent = skin([project.accent, project.onAccent], project.night.accent);
-  const deep = skin([project.deep, project.onDeep], project.night.deep);
+  const ground = skin([project.bg, project.fg], project.night.bg, study.ink.ground);
+  const accent = skin([project.accent, project.onAccent], project.night.accent, study.ink.accent);
+  const deep = skin([project.deep, project.onDeep], project.night.deep, study.ink.deep);
+  const drawn = figures[slug];
 
   return (
     <>
@@ -46,9 +48,9 @@ export default async function CaseStudyPage({ params }: Props) {
         {/* Calm: what it is */}
         <section
           style={deep}
-          className="skin gutter min-h-[86svh] grid items-center py-28"
+          className="skin gutter min-h-[86svh] grid md:grid-cols-2 items-center gap-x-[6vw] gap-y-14 py-24 md:py-28"
         >
-          <div className="md:ml-[33vw] max-w-[27em] text-[clamp(20px,2.1vw,36px)] leading-[1.32]">
+          <div className="max-w-[27em] text-[clamp(20px,1.75vw,32px)] leading-[1.32]">
             <h2 className="sr-only">Overview</h2>
             <p>{study.overview}</p>
             <p className="mt-8 text-[0.72em]">
@@ -56,6 +58,7 @@ export default async function CaseStudyPage({ params }: Props) {
               {project.tech.at(-1)}.
             </p>
           </div>
+          {drawn.overview}
         </section>
 
         {/* Loud: what was wrong */}
@@ -66,9 +69,10 @@ export default async function CaseStudyPage({ params }: Props) {
           <Reveal>
             <h2 className="display huge">{study.problemTitle}</h2>
           </Reveal>
-          <p className="mt-12 md:mt-24 md:ml-[50vw] max-w-[42ch]">
-            {study.problem}
-          </p>
+          <div className="mt-12 md:mt-24 grid md:grid-cols-2 items-center gap-x-[6vw] gap-y-12">
+            <div>{drawn.problem}</div>
+            <p className="max-w-[42ch]">{study.problem}</p>
+          </div>
         </section>
 
         {slug === "territory-intelligence" && (
@@ -82,25 +86,28 @@ export default async function CaseStudyPage({ params }: Props) {
           <Reveal>
             <h2 className="display huge">What I built</h2>
           </Reveal>
-          <div className="mt-14 md:mt-28 grid gap-14 md:gap-20">
+          <div className="mt-14 md:mt-28 grid gap-24 md:gap-40">
             {study.builtBlocks.map((block, i) => (
               <div
-                key={i}
-                className="grid md:grid-cols-[33vw_minmax(0,1fr)] gap-4 md:gap-0"
+                key={block.heading}
+                className="grid md:grid-cols-2 items-center gap-x-[6vw] gap-y-10"
               >
-                <h3 className="md:pr-12 text-[clamp(24px,2.4vw,42px)] font-extrabold leading-[1.05] tracking-[-0.03em] text-balance">
-                  {block.heading ?? "The work"}
-                </h3>
-                <div className="grid gap-5 max-w-[52ch]">
-                  {block.paragraph && <p>{block.paragraph}</p>}
-                  {block.bullets && (
-                    <ul className="grid gap-5">
-                      {block.bullets.map((b) => (
-                        <li key={b}>{b}</li>
-                      ))}
-                    </ul>
-                  )}
+                <div>
+                  <h3 className="text-[clamp(28px,3.2vw,60px)] font-extrabold leading-[1.02] tracking-[-0.035em] text-balance">
+                    {block.heading}
+                  </h3>
+                  <div className="mt-6 grid gap-5 max-w-[46ch]">
+                    {block.paragraph && <p>{block.paragraph}</p>}
+                    {block.bullets && (
+                      <ul className="grid gap-5">
+                        {block.bullets.map((b) => (
+                          <li key={b}>{b}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
                 </div>
+                <div>{drawn.built[i]}</div>
               </div>
             ))}
           </div>
@@ -114,9 +121,10 @@ export default async function CaseStudyPage({ params }: Props) {
           <Reveal>
             <h2 className="display huge">{study.outcomeTitle}</h2>
           </Reveal>
-          <p className="mt-12 md:mt-24 md:ml-[50vw] max-w-[42ch]">
-            {study.outcome}
-          </p>
+          <div className="mt-12 md:mt-24 grid md:grid-cols-2 items-center gap-x-[6vw] gap-y-12">
+            <div>{drawn.outcome}</div>
+            <p className="max-w-[42ch]">{study.outcome}</p>
+          </div>
         </section>
 
         <NextPoster after={slug} />

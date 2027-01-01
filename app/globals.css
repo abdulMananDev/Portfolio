@@ -30,6 +30,7 @@
   --thumb: #1f35ff;
   --art-blue: #1f35ff;
   --art-red: #c8102e;
+  --on-art: #ffffff;
   --beam: #fff0a3;
   --btn-base: var(--color-ink);
   --on-btn-base: #ffffff;
@@ -43,6 +44,7 @@
   --thumb: #ffc72e;
   --art-blue: #6476ff;
   --art-red: #ff5468;
+  --on-art: var(--color-ink);
   --btn-base: var(--color-sun);
   --on-btn-base: var(--color-ink);
 }
@@ -226,6 +228,25 @@ p {
 }
 .art.undrawn .ink {
   stroke-dashoffset: 1.02;
+}
+/* Case study drawings: bars grow, pieces are put down */
+.art .grow,
+.art .rise {
+  transform-box: fill-box;
+  transform-origin: left bottom;
+  transition: transform 0.7s var(--cut) var(--d, 0s);
+}
+.art.undrawn .grow {
+  transform: scaleX(0);
+}
+.art.undrawn .rise {
+  transform: scaleY(0);
+}
+.art .pop {
+  transition: visibility 0s var(--d, 0s);
+}
+.art.undrawn .pop {
+  visibility: hidden;
 }
 .art .cell {
   fill: #8ccbe6;

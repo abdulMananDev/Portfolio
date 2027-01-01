@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import type { SkillId } from "./skills";
+import type { SkillId } from "./skills-data";
 import StateMap from "./StateMap";
 import css from "./skills.module.css";
 

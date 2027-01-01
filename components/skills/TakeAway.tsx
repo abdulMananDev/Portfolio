@@ -5,7 +5,7 @@ import { getProject } from "@/lib/projects";
 import { skin } from "@/lib/skin";
 import { icons } from "./icons";
 import Screen from "./Screen";
-import { daily, type SkillId, skills } from "./skills";
+import { daily, type SkillId, skills } from "./skills-data";
 import css from "./skills.module.css";
 
 export default function TakeAway({ heading }: { heading: React.ReactNode }) {
