@@ -132,6 +132,14 @@ p {
 .huge {
   font-size: clamp(46px, 10vw, 200px);
 }
+/* Inside a case study the work matters more than the headline */
+.work {
+  font-size: clamp(16px, 1.2vw, 20px);
+}
+.title {
+  font-size: clamp(min(36px, 10vw), 5vw, 100px);
+  line-height: 0.92;
+}
 
 /* A pitch line. Its payoff is pasted on a strip of coloured paper */
 .punch {
@@ -312,13 +320,14 @@ p {
 }
 @media (min-width: 900px) {
   .poster {
+    --title: min(9.6vw, 19svh);
     padding-top: calc(var(--nav) + 2vw);
     padding-bottom: var(--x);
     justify-content: space-between;
     min-height: max(100svh, 640px);
   }
   .poster-title {
-    font-size: min(9.6vw, 19svh);
+    font-size: var(--title);
   }
   .poster-art {
     position: absolute;
@@ -326,7 +335,7 @@ p {
     bottom: 0;
     width: 60%;
     height: calc(
-      100% - var(--nav) - 3vw - min(9.6vw, 19svh) * var(--lines) * 0.86 - 2.5vw
+      100% - var(--nav) - 3vw - var(--title) * var(--lines) * 0.86 - 2.5vw
     );
     margin: 0;
     min-height: 0;
@@ -340,6 +349,21 @@ p {
   .poster .punch {
     width: max-content;
     font-size: clamp(25px, min(2.75vw, 4.2svh), 56px);
+  }
+}
+/* The same poster, calmer, at the top of its case study */
+.poster[data-page] .poster-title {
+  font-size: clamp(36px, 11vw, 72px);
+}
+@media (min-width: 900px) {
+  .poster[data-page] {
+    --title: min(6.4vw, 13svh);
+  }
+  .poster[data-page] .poster-title {
+    font-size: var(--title);
+  }
+  .poster[data-page] .punch {
+    font-size: clamp(23px, min(2.1vw, 3.5svh), 42px);
   }
 }
 /* On the homepage each poster covers the last, where a whole one fits on screen */

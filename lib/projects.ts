@@ -62,7 +62,7 @@ export const projects: Project[] = [
     role: "Whole UI, online brand, SEO and AI search",
     punch: ["One batch was banned.", "Trust came back."],
     description:
-      "I built the site that shows the signed results. Seven dyes tested in Batch 14, none detected: one plume for each.",
+      "One bad batch hurt the whole brand. I built the site and the SEO that give Google and AI the right facts.",
     tech: ["Next.js", "TypeScript", "MDX", "Zod"],
     bg: "#0d4a35",
     fg: "#ffe3a3",
